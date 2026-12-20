@@ -1,0 +1,1500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pearls Place Montessori | Admin Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #244f9b;
+    --secondary: #3976cf;
+    --gold: #f5b928;
+    --pink: #ef85a9;
+    --green: #42a886;
+    --purple: #9270c9;
+    --dark: #233653;
+    --light: #f5f8ff;
+}
+
+body {
+    min-height: 100vh;
+    background: #f3f6fc;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.bg-decoration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.bg-decoration span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: .15;
+    animation: float 12s ease-in-out infinite;
+}
+
+.bg-decoration span:nth-child(1) {
+    width: 250px;
+    height: 250px;
+    background: #7ab5ff;
+    top: -80px;
+    right: 5%;
+}
+
+.bg-decoration span:nth-child(2) {
+    width: 180px;
+    height: 180px;
+    background: #ffc5d9;
+    bottom: 10%;
+    left: -70px;
+    animation-delay: 2s;
+}
+
+.bg-decoration span:nth-child(3) {
+    width: 130px;
+    height: 130px;
+    background: #ffe28c;
+    top: 45%;
+    right: 10%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-25px) rotate(15deg); }
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.dashboard {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 255px;
+    background: linear-gradient(180deg,#173c7b,#2859a6,#3675bd);
+    color: white;
+    padding: 25px 17px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    overflow-y: auto;
+    transition: .4s ease;
+    box-shadow: 5px 0 25px rgba(0,0,0,.08);
+}
+
+.brand {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+.brand img {
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 5px;
+    box-shadow: 0 0 20px rgba(255,255,255,.3);
+    animation: logoPulse 4s infinite;
+}
+
+@keyframes logoPulse {
+    50% { transform: scale(1.06); }
+}
+
+.brand h2 {
+    font-size: 16px;
+    margin-top: 12px;
+    font-weight: 700;
+}
+
+.brand p {
+    font-size: 10px;
+    opacity: .8;
+    margin-top: 4px;
+}
+
+.nav-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 25px 10px 12px;
+    opacity: .65;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    transition: .3s ease;
+}
+
+.nav-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255,255,255,.19);
+    transform: translateX(5px);
+}
+
+.nav-link.active {
+    border-left: 3px solid #ffd45a;
+}
+
+.sidebar-footer {
+    margin-top: 30px;
+    padding: 15px;
+    background: rgba(255,255,255,.1);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 25px 30px 40px;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: var(--primary);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.topbar h2 {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.topbar p {
+    color: #8995a9;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.clock {
+    font-size: 12px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg,#f5b928,#f28ba8);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+}
+
+.profile small {
+    display: block;
+    font-size: 10px;
+    color: #8995a9;
+}
+
+.profile strong {
+    font-size: 12px;
+}
+
+/* =========================
+   WELCOME BANNER
+========================= */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    border-radius: 22px;
+    background: linear-gradient(120deg,#204c96,#347bd0,#62a6e8);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: 0 15px 35px rgba(36,79,155,.2);
+    animation: slideUp .8s ease both;
+}
+
+.welcome::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 35px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    right: 8%;
+    top: -100px;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome h1 {
+    font-size: clamp(21px,3vw,30px);
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(255,255,255,.85);
+}
+
+.welcome-art {
+    font-size: 65px;
+    position: relative;
+    z-index: 2;
+    animation: welcomeFloat 4s ease-in-out infinite;
+}
+
+@keyframes welcomeFloat {
+    50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+/* =========================
+   QUICK STATS
+========================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 19px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+    transition: .35s;
+    animation: slideUp .8s ease both;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.09);
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.stat-card h3 {
+    font-size: 19px;
+}
+
+.stat-card p {
+    font-size: 10px;
+    color: #929bad;
+}
+
+/* =========================
+   SECTION HEADER
+========================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 30px 0 17px;
+}
+
+.section-heading h2 {
+    font-size: 17px;
+    color: var(--dark);
+}
+
+.section-heading p {
+    color: #929bad;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box {
+    position: relative;
+    max-width: 270px;
+}
+
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ba8ba;
+}
+
+.search-box input {
+    width: 100%;
+    border: 1px solid #e5eaf2;
+    outline: none;
+    padding: 11px 12px 11px 38px;
+    border-radius: 10px;
+    font-size: 11px;
+    background: white;
+}
+
+.search-box input:focus {
+    border-color: #3976cf;
+    box-shadow: 0 0 0 3px rgba(57,118,207,.1);
+}
+
+/* =========================
+   DASHBOARD BUTTON GRID
+========================= */
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 17px;
+}
+
+.portal-card {
+    position: relative;
+    min-height: 145px;
+    padding: 20px 14px;
+    background: white;
+    border-radius: 17px;
+    border: 1px solid #edf0f6;
+    text-decoration: none;
+    color: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0,0,0,.035);
+    transition: transform .35s ease, box-shadow .35s ease;
+    animation: cardAppear .7s ease both;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.portal-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 30px rgba(0,0,0,.1);
+}
+
+.portal-card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    right: -35px;
+    top: -35px;
+    background: var(--soft);
+    opacity: .65;
+    transition: .4s;
+}
+
+.portal-card:hover::after {
+    transform: scale(1.7);
+}
+
+.portal-icon {
+    position: relative;
+    z-index: 1;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: var(--soft);
+    color: var(--accent);
+    font-size: 20px;
+    margin-bottom: 13px;
+    transition: .4s;
+}
+
+.portal-card:hover .portal-icon {
+    transform: rotate(-8deg) scale(1.12);
+}
+
+.portal-card h3 {
+    position: relative;
+    z-index: 1;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.portal-card p {
+    position: relative;
+    z-index: 1;
+    font-size: 9px;
+    color: #99a3b4;
+    margin-top: 5px;
+}
+
+.portal-card .arrow {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    font-size: 11px;
+    color: #b6c0cf;
+    transition: .3s;
+}
+
+.portal-card:hover .arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+}
+
+/* =========================
+   COLOUR THEMES
+========================= */
+
+.blue {
+    --accent: #3976cf;
+    --soft: #e8f1ff;
+}
+
+.green {
+    --accent: #38a47c;
+    --soft: #e3f7ef;
+}
+
+.pink {
+    --accent: #e879a0;
+    --soft: #fff0f5;
+}
+
+.orange {
+    --accent: #e69a36;
+    --soft: #fff4e4;
+}
+
+.purple {
+    --accent: #9270c9;
+    --soft: #f2edff;
+}
+
+.teal {
+    --accent: #299d9b;
+    --soft: #e3f8f7;
+}
+
+/* =========================
+   BOTTOM INFORMATION
+========================= */
+
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 17px;
+    margin-top: 28px;
+}
+
+.info-panel {
+    background: white;
+    padding: 22px;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.info-panel h3 {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.notice:last-child {
+    border: none;
+}
+
+.notice i {
+    color: #3976cf;
+    margin-top: 3px;
+}
+
+.notice strong {
+    display: block;
+    font-size: 11px;
+}
+
+.notice p {
+    font-size: 10px;
+    color: #99a3b4;
+    margin-top: 4px;
+}
+
+.shortcut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.shortcut a {
+    text-decoration: none;
+    background: #edf4ff;
+    color: #2859a6;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 10px;
+    transition: .3s;
+}
+
+.shortcut a:hover {
+    background: #2859a6;
+    color: white;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #9ba5b5;
+    font-size: 10px;
+    padding-bottom: 10px;
+}
+
+footer strong {
+    color: var(--primary);
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.4);
+    z-index: 90;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1100px) {
+
+    .portal-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:800px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .overlay.show {
+        display: block;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .portal-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:550px) {
+
+    .main {
+        padding: 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .topbar h2 {
+        font-size: 15px;
+    }
+
+    .top-actions {
+        gap: 8px;
+    }
+
+    .clock {
+        display: none;
+    }
+
+    .profile strong {
+        font-size: 10px;
+    }
+
+    .profile small {
+        font-size: 9px;
+    }
+
+    .welcome {
+        padding: 23px 18px;
+        border-radius: 17px;
+    }
+
+    .welcome h1 {
+        font-size: 20px;
+    }
+
+    .welcome p {
+        font-size: 10px;
+    }
+
+    .welcome-art {
+        font-size: 43px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 13px 10px;
+        gap: 8px;
+    }
+
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 16px;
+    }
+
+    .stat-card p {
+        font-size: 9px;
+    }
+
+    .portal-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 11px;
+    }
+
+    .portal-card {
+        min-height: 130px;
+        padding: 15px 12px;
+    }
+
+    .portal-card h3 {
+        font-size: 11px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .search-box {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-decoration">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<div class="dashboard">
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+
+        <img src="data/logo.jpeg" alt="Pearls Place Logo">
+
+        <h2>PEARLS PLACE</h2>
+
+        <p>MONTESSORI SCHOOL</p>
+
+    </div>
+
+    <p class="nav-title">Main Menu</p>
+
+    <a href="./admin/Adnin-entry.html" class="nav-link active">
+        <i class="fas fa-house"></i> Administrative Dashboard
+    </a>
+
+    <a href="students.html" class="nav-link">
+        <i class="fas fa-user-graduate"></i> Students
+    </a>
+
+    <a href="staff.html" class="nav-link">
+        <i class="fas fa-users"></i> Staff Management
+    </a>
+
+    <a href="./portals/pearls-place-staff-portal.html" class="nav-link">
+        <i class="fas fa-chalkboard-teacher"></i> Teaching Staff
+    </a>
+
+    <a href="parents.html" class="nav-link">
+        <i class="fas fa-people-roof"></i> Parents & Guardians
+    </a>
+
+    <a href="attendance.html" class="nav-link">
+        <i class="fas fa-calendar-check"></i> Attendance
+    </a>
+
+    <p class="nav-title">Academic</p>
+
+    <a href="./admin/ReportsheetPortal.html" class="nav-link">
+        <i class="fas fa-file-circle-check"></i> Result Checker
+    </a>
+
+    <a href="timetable.html" class="nav-link">
+        <i class="fas fa-calendar-days"></i> Timetable
+    </a>
+
+    <a href="gallery.html" class="nav-link">
+        <i class="fas fa-images"></i> Gallery
+    </a>
+
+    <p class="nav-title">Administration</p>
+
+    <a href="pta.html" class="nav-link">
+        <i class="fas fa-handshake"></i> PTA
+    </a>
+
+    <a href="stationery.html" class="nav-link">
+        <i class="fas fa-book"></i> Stationery
+    </a>
+
+    <a href="fees.html" class="nav-link">
+        <i class="fas fa-money-bill-wave"></i> Fees & Payments
+    </a>
+
+    <a href="announcements.html" class="nav-link">
+        <i class="fas fa-bullhorn"></i> Announcements
+    </a>
+
+    <a href="messages.html" class="nav-link">
+        <i class="fas fa-envelope"></i> Messages
+    </a>
+
+    <a href="reports.html" class="nav-link">
+        <i class="fas fa-chart-line"></i> Reports
+    </a>
+
+    <a href="./admin/Adnin-entry.html" class="nav-link">
+        <i class="fas fa-user-lock"></i>(Recipts,Invoices,...) Schools Original books of entries
+    </a>
+
+    <a href="./portals/controler.html" class="nav-link">
+        <i class="fas fa-gear"></i> Settings
+    </a>
+
+    <div class="sidebar-footer">
+        <i class="fas fa-graduation-cap"></i>
+        <br>
+        Discovery. Direction. Distinction.
+        <br>
+        Pearls Place Montessori School
+    </div>
+
+</aside>
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div class="top-left">
+
+            <button class="menu-btn" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div>
+                <h2>Administrative Dashboard</h2>
+                <p>School Management & Control Centre</p>
+            </div>
+
+        </div>
+
+        <div class="top-actions">
+
+            <div class="clock" id="clock"></div>
+
+            <div class="profile">
+
+                <div class="profile-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>School Management</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- WELCOME -->
+
+    <section class="welcome">
+
+        <div>
+
+            <h1>Welcome to Pearls Place! 👋</h1>
+
+            <p>
+                Your central school management dashboard.
+                Manage students, teachers, parents, academics
+                and school administration all in one place.
+            </p>
+
+        </div>
+
+        <div class="welcome-art">
+            <i class="fas fa-school"></i>
+        </div>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <section class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+
+            <div>
+                <h3>Students</h3>
+                <p>Student Records</p>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class="fas fa-chalkboard-user"></i>
+            </div>
+
+            <div>
+                <h3>Teaching</h3>
+                <p>Staff Records</p>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon pink">
+                <i class="fas fa-people-group"></i>
+            </div>
+
+            <div>
+                <h3>Parents</h3>
+                <p>Parent Records</p>
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <div class="stat-icon orange">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+
+            <div>
+                <h3>Attendance</h3>
+                <p>Daily Monitoring</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PORTAL SECTION -->
+
+    <section>
+
+        <div class="section-heading">
+
+            <div>
+                <h2><i class="fas fa-th-large"></i> School Portals</h2>
+                <p>Choose a portal to access its management section.</p>
+            </div>
+
+            <div class="search-box">
+
+                <i class="fas fa-search"></i>
+
+                <input
+                    type="search"
+                    id="portalSearch"
+                    placeholder="Search school portals..."
+                >
+
+            </div>
+
+        </div>
+
+        <div class="portal-grid" id="portalGrid">
+
+            <!-- PTA -->
+
+            <a href="pta.html" class="portal-card blue">
+                <div class="portal-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>PTA Portal</h3>
+                <p>Parents and teachers association</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- STAFF -->
+
+            <a href="staff.html" class="portal-card green">
+                <div class="portal-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3>Staff Portal</h3>
+                <p>Manage school employees</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- GALLERY -->
+
+            <a href="gallery.html" class="portal-card pink">
+                <div class="portal-icon">
+                    <i class="fas fa-images"></i>
+                </div>
+                <h3>School Gallery</h3>
+                <p>Photos and school activities</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- RESULTS -->
+
+            <a href="./admin/ReportsheetPortal.html" class="portal-card purple">
+                <div class="portal-icon">
+                    <i class="fas fa-file-circle-check"></i>
+                </div>
+                <h3>Result Checker</h3>
+                <p>Academic results and reports</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- PARENTS -->
+
+            <a href="parents.html" class="portal-card orange">
+                <div class="portal-icon">
+                    <i class="fas fa-people-roof"></i>
+                </div>
+                <h3>Parents / Guardians</h3>
+                <p>Parent information and records</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- STUDENTS -->
+
+            <a href="students.html" class="portal-card blue">
+                <div class="portal-icon">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h3>Student Portal</h3>
+                <p>Student profiles and records</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- ATTENDANCE -->
+
+            <a href="attendance.html" class="portal-card green">
+                <div class="portal-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h3>Attendance</h3>
+                <p>Daily attendance monitoring</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- STATIONERY -->
+
+            <a href="stationery.html" class="portal-card pink">
+                <div class="portal-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3>Stationery</h3>
+                <p>School supplies and inventory</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- ADMINISTRATIVE PORTAL -->
+
+            <a href="./admin/Adnin-entry.html" class="portal-card purple">
+                <div class="portal-icon">
+                    <i class="fas fa-user-lock"></i>
+                </div>
+                <h3>Administrative Portal</h3>
+                <p>(Recipts,Invoices,...) Schools Original books of entries</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- TEACHING STAFF -->
+
+            <a href="./portals/pearls-place-staff-portal.html" class="portal-card teal">
+                <div class="portal-icon">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3>Teaching Staff</h3>
+                <p>Teachers and classroom management</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- TIMETABLE -->
+
+            <a href="timetable.html" class="portal-card orange">
+                <div class="portal-icon">
+                    <i class="fas fa-calendar-days"></i>
+                </div>
+                <h3>School Timetable</h3>
+                <p>Classes and lesson schedules</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- FEES -->
+
+            <a href="fees.html" class="portal-card green">
+                <div class="portal-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3>Fees & Payments</h3>
+                <p>School fees and payment records</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- ANNOUNCEMENTS -->
+
+            <a href="announcements.html" class="portal-card pink">
+                <div class="portal-icon">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3>Announcements</h3>
+                <p>School notices and updates</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- MESSAGES -->
+
+            <a href="messages.html" class="portal-card blue">
+                <div class="portal-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3>Messages</h3>
+                <p>School communication centre</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- REPORTS -->
+
+            <a href="reports.html" class="portal-card purple">
+                <div class="portal-icon">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3>Reports & Records</h3>
+                <p>School reports and analysis</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+            <!-- SETTINGS -->
+
+            <a href="./portals/controler.html" class="portal-card teal">
+                <div class="portal-icon">
+                    <i class="fas fa-gears"></i>
+                </div>
+                <h3>System Settings</h3>
+                <p>Configure school management</p>
+                <i class="fas fa-arrow-right arrow"></i>
+            </a>
+
+        </div>
+
+        <p id="noResults" style="display:none;text-align:center;padding:30px;color:#8995a9;font-size:12px;">
+            No matching portal found.
+        </p>
+
+    </section>
+
+    <!-- BOTTOM SECTION -->
+
+    <section class="bottom-grid">
+
+        <div class="info-panel">
+
+            <h3><i class="fas fa-bell"></i> School Updates</h3>
+
+            <div class="notice">
+                <i class="fas fa-graduation-cap"></i>
+                <div>
+                    <strong>Academic Management</strong>
+                    <p>Manage student records, classes and academic activities.</p>
+                </div>
+            </div>
+
+            <div class="notice">
+                <i class="fas fa-users"></i>
+                <div>
+                    <strong>Staff Administration</strong>
+                    <p>Access staff records and teaching personnel.</p>
+                </div>
+            </div>
+
+            <div class="notice">
+                <i class="fas fa-calendar-check"></i>
+                <div>
+                    <strong>Attendance Management</strong>
+                    <p>Monitor daily attendance and school activities.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info-panel">
+
+            <h3><i class="fas fa-bolt"></i> Quick Access</h3>
+
+            <div class="shortcut">
+
+                <a href="students.html">Students</a>
+
+                <a href="attendance.html">Attendance</a>
+
+                <a href="./admin/ReportsheetPortal.html">Results</a>
+
+                <a href="fees.html">Payments</a>
+
+                <a href="gallery.html">Gallery</a>
+
+                <a href="reports.html">Reports</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        © <span id="year"></span>
+
+        <strong>Pearls Place Montessori School</strong>.
+
+        All Rights Reserved.
+
+        <br>
+
+        Discovery. Direction. Distinction.
+
+    </footer>
+
+</main>
+
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* =========================
+   SIDEBAR
+========================= */
+
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+function toggleSidebar() {
+    sidebar.classList.toggle("open");
+    overlay.classList.toggle("show");
+}
+
+function closeSidebar() {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+}
+
+/* Close sidebar after clicking a link */
+
+document.querySelectorAll(".sidebar .nav-link").forEach(link => {
+
+    link.addEventListener("click", () => {
+        document.querySelectorAll(".sidebar .nav-link")
+            .forEach(item => item.classList.remove("active"));
+
+        link.classList.add("active");
+
+        closeSidebar();
+    });
+
+});
+
+/* =========================
+   LIVE CLOCK
+========================= */
+
+function updateClock() {
+
+    const now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }) + " | " +
+        now.toLocaleTimeString("en-GB", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+/* =========================
+   YEAR
+========================= */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* =========================
+   PORTAL SEARCH
+========================= */
+
+const searchInput = document.getElementById("portalSearch");
+const cards = document.querySelectorAll(".portal-card");
+const noResults = document.getElementById("noResults");
+
+searchInput.addEventListener("input", function() {
+
+    const searchValue = this.value.toLowerCase().trim();
+
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+
+        const content = card.textContent.toLowerCase();
+
+        const matches = content.includes(searchValue);
+
+        card.style.display = matches ? "flex" : "none";
+
+        if(matches) visibleCount++;
+
+    });
+
+    noResults.style.display =
+        visibleCount === 0 ? "block" : "none";
+
+});
+
+/* =========================
+   CARD ENTRANCE ANIMATION
+========================= */
+
+const portalCards = document.querySelectorAll(".portal-card");
+
+portalCards.forEach((card, index) => {
+
+    card.style.animationDelay = `${(index % 8) * 0.07}s`;
+
+});
+
+</script>
+
+</body>
+</html>
