@@ -1,0 +1,205 @@
+{
+  "fields": {
+    "pupilName": "ADEYEMI - ADEMOLA",
+    "sex": "Male",
+    "admission": "PPMS / 21 / 178",
+    "dob": "2025-07-28",
+    "age": "1",
+    "className": "PRE-NURSERY",
+    "timesOpened": "100",
+    "nextSession": "11th January,2027",
+    "instructor": "MRS. OKEKE",
+    "timesPresent": "92",
+    "timesAbsent": "8",
+    "term": "First Term",
+    "session": "2026/2027",
+    "reportDate": "2026-12-15",
+    "teacherComment": "Ademola is helpful and friendly to everyone in class. He has improved greatly in his identification, but needs to put in more effort to improve his writing skills.",
+    "headComment": "A good performance. Keep it up!"
+  },
+  "ratings": [
+    {
+      "key": "PRACTICAL LIFE |I can close my shoe velcro ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "PRACTICAL LIFE |I can roll the mat  (age appropriate) ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "PRACTICAL LIFE |I can zip up my bag ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "PRACTICAL LIFE | can carry a tray without objects ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "PRACTICAL LIFE |I can identify bag",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "SENSORIAL|I can identify the primary colours",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "SENSORIAL|I can identify sharp objects",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "SENSORIAL|I can identify some parts of plants",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "CULTURAL |I can identify some fruits ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "CULTURAL |I can identify parts of the body ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "CULTURAL |I can identify the traffic light ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "MATHEMATICS |I can clap and count 1- 30  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "MATHEMATICS |I can mention simple ways of taking care of my body ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "MATHEMATICS |I can copy 1-10 with assistance  ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "MATHEMATICS |I can identify big objects  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "MATHEMATICS |I can identify 2d shapes ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  CREATIVE ART|I can  colour properly  ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  CREATIVE ART|I can trace on the dot ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  CREATIVE ART|I can make a curve  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  CREATIVE ART|I can do collage activity ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  CREATIVE ART|I explore with crayons  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  LANGUAGE|I can sound and demonstrate a - k ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  LANGUAGE|I can identify letter sound a - k ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  LANGUAGE|I can trace letter sounds  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  LANGUAGE|I have learnt new nursery rhymes   ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "  SOCIAL HABITS|I participate well in sports",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  SOCIAL HABITS|I can introduce myself ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  SOCIAL HABITS|I can say my magic words ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  SOCIAL HABITS|I obey simple instructions",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  SOCIAL HABITS|I can say the name of my teacher ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": " MORAL STUDIES|I can say the lunch time prayer ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": " MORAL STUDIES|I share my toys with my friends ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I avoid bad habits  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I take turns",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I play with my friends ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I pack up toys after playing with them",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    }
+  ],
+  "version": 2,
+  "savedAt": "2026-12-16T10:42:07.039Z",
+  "school": "Pearls' Place Montessori"
+}

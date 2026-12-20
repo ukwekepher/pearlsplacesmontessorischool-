@@ -1,0 +1,170 @@
+{
+  "fields": {
+    "pupilName": "CHUKUEBUKA - INCREASE",
+    "sex": "Male",
+    "admission": "PPMS / 21 / 175",
+    "dob": "2022-04-05",
+    "age": "4",
+    "className": "Reception",
+    "timesOpened": "100",
+    "nextSession": "11th January,2027.",
+    "instructor": "Mrs CHUKWUEBUKA ",
+    "timesPresent": "100",
+    "timesAbsent": "",
+    "term": "First Term",
+    "session": "2026/2027",
+    "reportDate": "2026-12-14",
+    "teacherComment": "Increase is an outstanding and intelligent pupil. You have made your teacher and parents very proud.",
+    "headComment": "A good performance, keep it up!"
+  },
+  "ratings": [
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting  |I can identify the vowel sounds  ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting  | I can read sentences with four letter words ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting  |I can identify and write upper and lower case letters Aa - Zz ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting  | I can write about myself with assistance  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting  |I can mention the characters in a story ( The little animals and the lost cake ) ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": " Numeracy/Quantitative/Reasoning|I can count numbers 1 - 200",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": " Numeracy/Quantitative/Reasoning| I can write numbers 1 - 150 ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": " Numeracy/Quantitative/Reasoning| I can identify odd numbers 1 - 50 ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": " Numeracy/Quantitative/Reasoning|I can count backward 20 - 1",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": " Numeracy/Quantitative/Reasoning| I can solve simple additions",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": " Numeracy/Quantitative/Reasoning| I can recite multiplication tables of 2 and 3",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": " Numeracy/Quantitative/Reasoning| I can write numbers in words 1 - 20",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": " Numeracy/Quantitative/Reasoning|I can identify the even numbers 1 50 ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Nursery science/ Computer/ Food & Nutrition  |I can say the name of my country  ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Nursery science/ Computer/ Food & Nutrition  | I can introduce myself ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Nursery science/ Computer/ Food & Nutrition  |I can mention the five sense organs ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Nursery science/ Computer/ Food & Nutrition  |I can mention different things we use computer to do",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Nursery science/ Computer/ Food & Nutrition  |  can identify different parts of a computer ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Nursery science/ Computer/ Food & Nutrition  | I can mention the uses of computer",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits| I can define the term  food ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits|I can mention the uses of the five sense organs  ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits| I can mention the items found in the first aid box ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits|I can mention simple ways we can take care of our body ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits| I can list the natural sources of water and their uses",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": " Social Habits/ Civic/ Creative | I can define family ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": " Social Habits/ Civic/ Creative | I can collage the Nigerian flag ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": " Social Habits/ Civic/ Creative | I can say the name of my school ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": " Social Habits/ Civic/ Creative |I can say my responsibilities at home ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": " Social Habits/ Civic/ Creative |I can mention roles of the members of the family ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    }
+  ],
+  "version": 2,
+  "savedAt": "2026-12-16T15:12:51.358Z",
+  "school": "Pearls' Place Montessori"
+}

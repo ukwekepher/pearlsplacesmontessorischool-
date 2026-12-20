@@ -1,0 +1,24 @@
+{
+  "fields": {
+    "pupilName": "CHUKWUEBUKA - HANIEL",
+    "sex": "Female",
+    "admission": "PPMS / 21 / 182",
+    "dob": "2024-09-06",
+    "age": "2",
+    "className": "PRE-NURSERY",
+    "timesOpened": "100",
+    "nextSession": "11th January,2027",
+    "instructor": "MRS. OKEKE",
+    "timesPresent": "100",
+    "timesAbsent": "",
+    "term": "First Term",
+    "session": "2026/2027",
+    "reportDate": "2026-12-15",
+    "teacherComment": "",
+    "headComment": ""
+  },
+  "ratings": [],
+  "version": 2,
+  "savedAt": "2026-12-15T00:44:16.157Z",
+  "school": "Pearls' Place Montessori"
+}

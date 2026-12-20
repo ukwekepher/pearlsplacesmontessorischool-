@@ -1,0 +1,197 @@
+{
+  "fields": {
+    "pupilName": "ADESUYI - BLESSED MIKE",
+    "sex": "Male",
+    "admission": "PPMS / 21 / 193",
+    "dob": "2021-05-16",
+    "age": "5",
+    "className": "Reception",
+    "timesOpened": "100",
+    "nextSession": "11th January,2027",
+    "instructor": "Mrs CHUKWUEBUKA ",
+    "timesPresent": "80",
+    "timesAbsent": "22",
+    "term": "First Term",
+    "session": "2026/2027",
+    "reportDate": "",
+    "teacherComment": "MIKE is an exceptionally brilliant and well-behaved pupil. He is very neat, intelligent, and is always eager to learn",
+    "headComment": "A Good Perfomance, keep it up!"
+  },
+  "ratings": [
+    {
+      "key": "PRACTICAL LIFE|I can close my shoe velcro",
+      "value": ""
+    },
+    {
+      "key": "PRACTICAL LIFE|I can roll the mat (age appropriate)",
+      "value": ""
+    },
+    {
+      "key": "PRACTICAL LIFE|I can pack up after eating",
+      "value": ""
+    },
+    {
+      "key": "PRACTICAL LIFE|I can carry a chair properly",
+      "value": ""
+    },
+    {
+      "key": "PRACTICAL LIFE|I can zip up my bag",
+      "value": ""
+    },
+    {
+      "key": "PRACTICAL LIFE|I can carry a tray without objects",
+      "value": ""
+    },
+    {
+      "key": "PRACTICAL LIFE|I can identify bag",
+      "value": ""
+    },
+    {
+      "key": "SENSORIAL|I can identify the primary colours",
+      "value": ""
+    },
+    {
+      "key": "SENSORIAL|I can identify sharp objects",
+      "value": ""
+    },
+    {
+      "key": "SENSORIAL|I can identify some parts of plants",
+      "value": ""
+    },
+    {
+      "key": "CULTURAL|I can identify some fruits",
+      "value": ""
+    },
+    {
+      "key": "CULTURAL|I can identify parts of the body",
+      "value": ""
+    },
+    {
+      "key": "CULTURAL|I can identify the traffic light",
+      "value": ""
+    },
+    {
+      "key": "MATHEMATICS|I can clap and count 1- 30",
+      "value": ""
+    },
+    {
+      "key": "MATHEMATICS|I can identify numbers 1- 5",
+      "value": ""
+    },
+    {
+      "key": "MATHEMATICS|I can copy 1-10 with assistance",
+      "value": ""
+    },
+    {
+      "key": "MATHEMATICS|I can identify big objects",
+      "value": ""
+    },
+    {
+      "key": "MATHEMATICS|I can identify 2d shapes",
+      "value": ""
+    },
+    {
+      "key": "CREATIVE ART|I can colour properly",
+      "value": ""
+    },
+    {
+      "key": "CREATIVE ART|I can trace on the dot",
+      "value": ""
+    },
+    {
+      "key": "CREATIVE ART|I can make a curve",
+      "value": ""
+    },
+    {
+      "key": "CREATIVE ART|I can do collage activity",
+      "value": ""
+    },
+    {
+      "key": "CREATIVE ART|I explore with crayons",
+      "value": ""
+    },
+    {
+      "key": "LANGUAGE|I can sound and demonstrate a - k",
+      "value": ""
+    },
+    {
+      "key": "LANGUAGE|I can identify letter sound a - k",
+      "value": ""
+    },
+    {
+      "key": "LANGUAGE|I can trace letter sounds",
+      "value": ""
+    },
+    {
+      "key": "LANGUAGE|I have learnt new nursery rhymes",
+      "value": ""
+    },
+    {
+      "key": "SOCIAL HABITS|I can tell the name of my classmates",
+      "value": ""
+    },
+    {
+      "key": "SOCIAL HABITS|I respond to corrections",
+      "value": ""
+    },
+    {
+      "key": "SOCIAL HABITS|I relate well with my teacher",
+      "value": ""
+    },
+    {
+      "key": "SOCIAL HABITS|I participate well in sports",
+      "value": ""
+    },
+    {
+      "key": "SOCIAL HABITS|I can introduce myself",
+      "value": ""
+    },
+    {
+      "key": "SOCIAL HABITS|I can say my magic words",
+      "value": ""
+    },
+    {
+      "key": "SOCIAL HABITS|I obey simple instructions",
+      "value": ""
+    },
+    {
+      "key": "SOCIAL HABITS|I can say the name of my teacher",
+      "value": ""
+    },
+    {
+      "key": "MORAL STUDIES|I can say the lunch time prayer",
+      "value": ""
+    },
+    {
+      "key": "MORAL STUDIES|I share my toys with my friends",
+      "value": ""
+    },
+    {
+      "key": "MORAL STUDIES|I obey the ground rules of the classroom",
+      "value": ""
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I participate well in group activities",
+      "value": ""
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I avoid bad habits",
+      "value": ""
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I take turns",
+      "value": ""
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I play with my friends",
+      "value": ""
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I pack up toys after playing with them",
+      "value": ""
+    }
+  ],
+  "version": 2,
+  "savedAt": "2026-12-14T16:54:20.851Z",
+  "school": "Pearls' Place Montessori"
+}

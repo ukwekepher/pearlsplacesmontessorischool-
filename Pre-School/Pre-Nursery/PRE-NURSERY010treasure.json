@@ -1,0 +1,230 @@
+{
+  "fields": {
+    "pupilName": "NWAWUO - TREASURE",
+    "sex": "Female",
+    "admission": "PPMS / 21 / 180",
+    "dob": "2022-09-29",
+    "age": "4",
+    "className": "PRE-NURSERY",
+    "timesOpened": "100",
+    "nextSession": "11th January,2027.",
+    "instructor": "MRS. OKEKE",
+    "timesPresent": "90",
+    "timesAbsent": "10",
+    "term": "First Term",
+    "session": "2026/2027",
+    "reportDate": "2026-12-14",
+    "teacherComment": "Treasure is an intelligent child. She has made wonderful progress in her sound and writing this term. She needs to focus more to bring out her best next term.",
+    "headComment": "A good performance, keep it up!"
+  },
+  "ratings": [
+    {
+      "key": "PRACTICAL LIFE |I can close my shoe velcro ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "PRACTICAL LIFE |I can roll the mat  (age appropriate) ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "PRACTICAL LIFE |I can zip up my bag ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "PRACTICAL LIFE | can carry a tray without objects ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "PRACTICAL LIFE |I can identify bag",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "SENSORIAL|I can identify the primary colours",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "SENSORIAL|I can identify sharp objects",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "SENSORIAL|I can identify some parts of plants",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "CULTURAL |I can identify some fruits ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "CULTURAL |I can identify parts of the body ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "CULTURAL |I can identify the traffic light ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "MATHEMATICS |I can clap and count 1- 30  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "MATHEMATICS |I can mention simple ways of taking care of my body ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "MATHEMATICS |I can copy 1-10 with assistance  ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "MATHEMATICS |I can identify big objects  ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "MATHEMATICS |I can identify 2d shapes ",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "  CREATIVE ART|I can  colour properly  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  CREATIVE ART|I can trace on the dot ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  CREATIVE ART|I can make a curve  ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "  CREATIVE ART|I can do collage activity ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  CREATIVE ART|I explore with crayons  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  LANGUAGE|I can sound and demonstrate a - k ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  LANGUAGE|I can identify letter sound a - k ",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "  LANGUAGE|I can trace letter sounds  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  LANGUAGE|I have learnt new nursery rhymes   ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "  SOCIAL HABITS|I can tell the name of my classmates  ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  SOCIAL HABITS|I respond to corrections  ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "  SOCIAL HABITS|I relate well with my teacher ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  SOCIAL HABITS|I participate well in sports",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "  SOCIAL HABITS|I can introduce myself ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "  SOCIAL HABITS|I can say my magic words ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  SOCIAL HABITS|I obey simple instructions",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "  SOCIAL HABITS|I can say the name of my teacher ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": " MORAL STUDIES|I can say the lunch time prayer ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": " MORAL STUDIES|I relate well with my teacher ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": " MORAL STUDIES|I share my toys with my friends ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN| I participate well in group activities ",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I avoid bad habits  ",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I take turns",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I play with my friends ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "AFFECTIVE/PSYCHOMOTOR DOMAIN|I pack up toys after playing with them",
+      "value": "Excellent at it",
+      "colIndex": 0
+    }
+  ],
+  "version": 2,
+  "savedAt": "2026-12-18T15:01:52.181Z",
+  "school": "Pearls' Place Montessori"
+}

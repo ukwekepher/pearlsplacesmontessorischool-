@@ -1,0 +1,180 @@
+{
+  "fields": {
+    "pupilName": "POPOOLA - SEKIINAT",
+    "sex": "Female",
+    "admission": "PPMS / 21 / 115",
+    "dob": "2021-01-19",
+    "age": "5",
+    "className": "NURSERY",
+    "timesOpened": "100",
+    "nextSession": "11th January,2027.",
+    "instructor": "Mrs Odiete ",
+    "timesPresent": "98",
+    "timesAbsent": "2",
+    "term": "First Term",
+    "session": "2026/2027",
+    "reportDate": "2026-12-16",
+    "teacherComment": "Sekina is a good and quiet girl who did well in her work this term, but she should be encouraged to be strong and outspoken during lesson time.",
+    "headComment": "A Good performance, please keep it up"
+  },
+  "ratings": [
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can sound a - z",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can spell words with three letters",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can identify and write upper and lower case letters Aa - Zz",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can identify the five vowel sounds a, e, i, o, u",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can write and identify the consonant sounds",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can perform simple addition",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can count in two's",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can identify even numbers",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can perform simple subtraction",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can count numbers (1 - 100)",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can identify odd numbers (1 - 50)",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can count and write in words (1 - 10)",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can mention the main parts of a computer",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can define a computer",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can mention the uses of water",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can define habitat",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can mention the five sense organs",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can define energy",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can introduce myself",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can mention simple ways of taking care of my body",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can mention animals that live both on land and sea",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can define exercise",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can give some examples of exercise",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I know the meaning of compost",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can mention the uses of compost",
+      "value": "Progressing",
+      "colIndex": 3
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can mention reasons why we eat food",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Social Habits/ Civic/ Creativity |I can draw and colour the Nigerian flag",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Social Habits/ Civic/ Creativity |I can explain the meaning of public places",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Social Habits/ Civic/ Creativity |I can say the meaning of responsibility",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    },
+    {
+      "key": "Social Habits/ Civic/ Creativity |I can mention some responsibilities at home",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Social Habits/ Civic/ Creativity |I can draw and colour different kinds of shapes",
+      "value": "Average – little effort needed",
+      "colIndex": 2
+    }
+  ],
+  "version": 2,
+  "savedAt": "2026-12-18T12:09:26.038Z",
+  "school": "Pearls' Place Montessori"
+}

@@ -1,0 +1,180 @@
+{
+  "fields": {
+    "pupilName": "JERRY - JETHRO ",
+    "sex": "Male",
+    "admission": "PPMS / 21 / 162",
+    "dob": "2022-08-29",
+    "age": "4",
+    "className": "NURSERY",
+    "timesOpened": "100",
+    "nextSession": "11th January,2027.",
+    "instructor": "Mrs Odiete ",
+    "timesPresent": "",
+    "timesAbsent": "",
+    "term": "First Term",
+    "session": "2026/2027",
+    "reportDate": "2026-12-15",
+    "teacherComment": "Jethro is bright, intelligent, and polite when working with others. He should keep the candle burning.",
+    "headComment": "A good result, keep it up!"
+  },
+  "ratings": [
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can sound a - z",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can spell words with three letters ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can identify and write upper and lower case letters Aa - Zz",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can identify the five vowel sounds a, e, i, o, u",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Literacy/Verbal Reasoning/ Handwriting |I can write and identity the consonant sounds b, c, d, f, g, h, j, k, l, m, n, p, q, r, s, t, v, w, x, y and z",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can perform simple addition ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can identify sharp objects",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can identify even numbers ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can perform simple subtraction ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can count numbers ( 1 - 100 )",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can identify odd numbers ( 1 - 50 )",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Numeracy/Quantitative Reasoning |I can count and write in words ( 1 - 10 ) ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can mention the main parts of a computer",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can define a computer ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can mention the uses of water ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can define habitat ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can mention the five sense organs ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Nursery Science/Computer/ Food & Nutrition |I can define energy ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can introduce myself ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can mention simple ways of taking care of my body ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can mention animals that lives both on land and sea ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can define exercise ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can give some examples of exercise ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I know the meaning of compost ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can mention the uses of compost ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "Physical/ Personal Development/ Health Habits |I can mention reasons why we eat food ",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  Social Habits/   Civic/ Creativity |I can draw and colour the Nigerian frag ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "  Social Habits/   Civic/ Creativity |I can explain the meaning of public places ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "  Social Habits/   Civic/ Creativity |I can say the meaning of responsibility ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    },
+    {
+      "key": "  Social Habits/   Civic/ Creativity |I can do collage activity",
+      "value": "Good, can be great",
+      "colIndex": 1
+    },
+    {
+      "key": "  Social Habits/   Civic/ Creativity |I can mention some responsibilities at home ",
+      "value": "Excellent at it",
+      "colIndex": 0
+    }
+  ],
+  "version": 2,
+  "savedAt": "2026-12-15T12:37:05.719Z",
+  "school": "Pearls' Place Montessori"
+}
