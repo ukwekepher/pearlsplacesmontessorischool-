@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearls Place Montessori | Staff Portal</title>
+<style>
+:root {
+  --navy: #14284b;
+  --blue: #2563a8;
+  --gold: #f6cf65;
+  --rose: #e88ca5;
+  --ink: #1e2f4a;
+  --muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 12px 32px rgba(20, 40, 75, 0.08), 0 2px 8px rgba(232, 140, 165, 0.08);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(252, 224, 232, 0.9) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(220, 236, 255, 0.9) 0%, transparent 42%),
+    radial-gradient(circle at 80% 85%, rgba(255, 240, 200, 0.75) 0%, transparent 38%),
+    radial-gradient(circle at 20% 88%, rgba(238, 225, 255, 0.65) 0%, transparent 40%),
+    linear-gradient(135deg, #f9f6fb 0%, #f2f7fd 50%, #fff7f9 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 700; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+button:hover { transform: translateY(-1px); }
+
+.emoji-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+.float-emoji {
+  position: absolute; bottom: -60px; font-size: var(--size, 26px); opacity: 0;
+  filter: drop-shadow(0 6px 12px rgba(20, 40, 75, 0.08));
+  animation: floatUp var(--dur, 18s) linear infinite; animation-delay: var(--delay, 0s);
+  user-select: none;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
+  10%  { opacity: var(--op, 0.3); }
+  50%  { transform: translateY(-55vh) translateX(var(--drift, 24px)) rotate(16deg) scale(1); opacity: var(--op, 0.3); }
+  90%  { opacity: var(--op, 0.26); }
+  100% { transform: translateY(-115vh) translateX(calc(var(--drift, 24px) * -0.6)) rotate(-12deg) scale(0.95); opacity: 0; }
+}
+
+.login-screen {
+  position: relative; z-index: 1; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(232, 140, 165, 0.38) 0%, transparent 38%),
+    radial-gradient(circle at 82% 78%, rgba(246, 207, 101, 0.28) 0%, transparent 36%),
+    radial-gradient(circle at 50% 0%, rgba(59, 130, 210, 0.45) 0%, transparent 45%),
+    linear-gradient(135deg, #0b1f3f 0%, #163e6c 55%, #2b355c 100%);
+}
+.login-card {
+  position: relative; width: min(100%, 430px); padding: 36px 32px 30px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 28px;
+  box-shadow: 0 28px 80px rgba(7, 18, 38, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  text-align: center; animation: cardIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.login-card::before { content: "✿  ·  ✦  ·  ✿"; position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 3px; color: var(--rose); opacity: 0.75; }
+.logo { width: 92px; height: 92px; object-fit: contain; border-radius: 50%; padding: 5px; background: #fff; border: 3px solid var(--gold); box-shadow: 0 0 0 6px rgba(232, 140, 165, 0.22), 0 10px 24px rgba(20, 40, 75, 0.14); margin: 8px 0 14px; }
+.login-card h1 { margin: 4px 0; color: var(--navy); font-size: 25px; letter-spacing: 0.8px; }
+.muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.field { text-align: left; margin: 15px 0; }
+.field label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.7px; color: #354b69; margin-bottom: 7px; }
+.field input { width: 100%; padding: 13px 14px; border: 1px solid rgba(20, 40, 75, 0.14); border-radius: 12px; background: rgba(255, 255, 255, 0.88); outline: none; }
+.field input:focus { background: #fff; border-color: var(--rose); box-shadow: 0 0 0 4px rgba(232, 140, 165, 0.18); }
+.password-input-wrap { position: relative; }
+.password-input-wrap input { padding-right: 54px; }
+.password-toggle { position: absolute; top: 50%; right: 7px; transform: translateY(-50%); width: 38px; height: 38px; padding: 8px; border-radius: 8px; background: transparent; color: var(--muted); display: grid; place-items: center; transition: none; }
+.password-toggle:hover { transform: translateY(-50%); background: rgba(37, 99, 168, 0.08); box-shadow: none; }
+.password-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.password-toggle .eye-closed { display: none; }
+.password-toggle[aria-pressed="true"] .eye-open { display: none; }
+.password-toggle[aria-pressed="true"] .eye-closed { display: block; }
+
+.primary { background: linear-gradient(135deg, #f8d675 0%, #f1b94e 100%); color: #182f4c; width: 100%; padding: 13px; box-shadow: 0 8px 20px rgba(241, 185, 78, 0.35); }
+.secondary { background: rgba(255, 255, 255, 0.85); color: var(--navy); border: 1px solid rgba(20, 40, 75, 0.1); }
+.danger { background: #ffe4e8; color: #9f1239; }
+.success { background: #dcfce7; color: #166534; }
+.notice { margin-top: 14px; font-size: 12px; color: #5b6d84; }
+.error { color: #b42318; font-weight: 700; min-height: 18px; font-size: 12px; margin-top: 10px; }
+
+.app { display: none; min-height: 100vh; position: relative; z-index: 1; }
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  background: rgba(20, 40, 75, 0.86);
+  backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(246, 207, 101, 0.3); color: white;
+  padding: 14px 26px; display: flex; align-items: center; justify-content: space-between; gap: 15px;
+}
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 800; }
+.brand img { width: 44px; height: 44px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(232, 140, 165, 0.35); }
+.topbar small { display: block; font-weight: 400; color: #e2d4e4; margin-top: 2px; font-size: 12px; }
+.wrap { max-width: 1160px; margin: 32px auto; padding: 0 22px 48px; }
+
+.welcome {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 26px; padding: 20px 24px;
+  background: var(--glass-bg); backdrop-filter: blur(18px); border: 1px solid var(--glass-border);
+  border-radius: 22px; box-shadow: var(--glass-shadow);
+}
+.welcome h1 { margin: 0 0 5px; color: var(--navy); font-size: clamp(22px, 3vw, 28px); }
+.welcome h1::after { content: " ✿"; color: var(--rose); font-size: 0.85em; }
+.pill { background: linear-gradient(135deg, #fce7f0, #e6f0ff); color: #1d4072; border: 1px solid rgba(232, 140, 165, 0.35); border-radius: 30px; padding: 8px 15px; font-size: 11px; font-weight: 800; letter-spacing: 0.8px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+.portal {
+  position: relative; overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 245, 249, 0.56) 100%);
+  backdrop-filter: blur(18px) saturate(170%); -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.9); border-radius: 22px; padding: 22px;
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+  animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i, 0) * 60ms);
+}
+.portal::before {
+  content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.65) 50%, transparent 100%);
+  transform: skewX(-18deg); transition: left 0.65s ease; pointer-events: none;
+}
+.portal::after { content: "✦"; position: absolute; top: 16px; right: 18px; font-size: 13px; color: var(--rose); opacity: 0.45; transition: transform 0.35s ease, opacity 0.35s ease; }
+.portal:hover { transform: translateY(-6px); border-color: rgba(232, 140, 165, 0.55); box-shadow: 0 20px 44px rgba(20, 40, 75, 0.13), 0 4px 16px rgba(232, 140, 165, 0.2); }
+.portal:hover::before { left: 150%; }
+.portal:hover::after { transform: rotate(90deg) scale(1.25); opacity: 0.9; }
+.portal .symbol { width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(135deg, #fff0f5 0%, #e7f1ff 100%); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 6px 16px rgba(232, 140, 165, 0.18); display: grid; place-items: center; font-size: 24px; }
+.portal h3 { margin: 15px 0 5px; color: var(--navy); font-size: 17px; }
+.portal p { font-size: 12.5px; color: var(--muted); margin: 0 0 18px; }
+.portal a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; background: linear-gradient(135deg, #1b4f8c 0%, #2a6db3 100%); color: #fff; padding: 10px 16px; border-radius: 11px; font-size: 12px; font-weight: 700; }
+.portal a:hover { background: linear-gradient(135deg, #2563a8 0%, #d97693 100%); }
+.portal.closed { border-color: rgba(230, 170, 178, 0.65); background: linear-gradient(145deg, rgba(255, 245, 246, 0.72), rgba(255, 236, 238, 0.56)); }
+.portal.closed a { display: none; }
+.closed-label { display: none; color: #a61b34; font-size: 11.5px; font-weight: 800; padding: 8px 12px; border-radius: 10px; background: rgba(255, 224, 230, 0.75); }
+.portal.closed .closed-label { display: inline-block; }
+
+.admin-panel { margin-top: 30px; background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 24px; padding: 24px; box-shadow: var(--glass-shadow); }
+.admin-panel h2 { margin: 0 0 6px; color: var(--navy); }
+.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 18px; }
+.box { background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.85); border-radius: 18px; padding: 18px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.portal-control, .staff-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(20, 40, 75, 0.08); font-size: 13px; }
+.portal-control:last-child, .staff-row:last-child { border: 0; }
+.staff-meta { min-width: 0; overflow-wrap: anywhere; }
+.staff-meta small { display: block; color: var(--muted); margin-top: 4px; }
+.staff-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.staff-actions button { padding: 8px 10px; font-size: 11px; }
+
+.closed-wallpaper {
+  display: none; min-height: calc(100vh - 74px);
+  background: radial-gradient(circle at 30% 25%, rgba(232, 140, 165, 0.28), transparent 40%), radial-gradient(circle at 50% 30%, #164b7e, #061b36 78%);
+  color: white; align-items: center; justify-content: center; text-align: center; padding: 30px;
+}
+.closed-wallpaper img { width: 115px; height: 115px; object-fit: contain; background: white; border-radius: 50%; padding: 8px; border: 4px solid var(--gold); }
+.closed-wallpaper h1 { font-size: clamp(30px, 6vw, 52px); letter-spacing: 2px; margin: 20px 0 8px; }
+.hidden { display: none !important; }
+.toast { position: fixed; right: 20px; bottom: 20px; background: rgba(20, 40, 75, 0.92); color: #fff; padding: 13px 18px; border-radius: 12px; border: 1px solid rgba(246, 207, 101, 0.4); display: none; z-index: 20; }
+@keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 700px) { .admin-grid { grid-template-columns: 1fr; } .welcome { align-items: flex-start; flex-direction: column; } .staff-row { align-items: flex-start; flex-direction: column; } .staff-actions { width: 100%; } .staff-actions button { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .float-emoji, .portal, .login-card { animation: none !important; } .float-emoji { display: none; } }
+</style>
+</head>
+<body>
+<div class="emoji-bg" id="emojiBg" aria-hidden="true"></div>
+
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <img class="logo" src="../data/logo.jpeg" alt="Pearls Place Montessori School logo" onerror="this.style.display='none'">
+    <h1>STAFF PORTAL</h1>
+    <p class="muted">Pearls Place Montessori School<br>Secure staff and administrator access</p>
+    <div class="field"><label for="username">USERNAME</label><input id="username" autocomplete="username" placeholder="Enter your username"></div>
+    <div class="field"><label for="password">PASSWORD</label><div class="password-input-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Enter the password given by the administrator"><button type="button" class="password-toggle" id="toggleLoginPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 3.2-.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></button></div></div>
+    <button class="primary" id="loginButton">SIGN IN</button>
+    <div class="error" id="loginError" role="alert"></div>
+    <p class="notice">Staff passwords are assigned and managed by the school administrator.</p>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <header class="topbar">
+    <div class="brand"><img src="../data/logo.jpeg" alt="School logo" onerror="this.style.display='none'"><div>Pearls Place Montessori<small>Staff Result Portal</small></div></div>
+    <div class="row"><span id="signedInAs"></span><button class="secondary" id="logoutButton">Log out</button></div>
+  </header>
+  <main class="wrap" id="mainContent">
+    <div class="welcome">
+      <div><h1>Welcome to the Staff Portal</h1><p class="muted">Choose your class to access its result portal.</p></div>
+      <span class="pill" id="rolePill"></span>
+    </div>
+    <div class="grid" id="portalGrid"></div>
+    <section class="admin-panel hidden" id="adminPanel">
+      <h2>Administrator Control Centre</h2>
+      <p class="muted">Manage class portal availability and assign each staff member a password.</p>
+      <div class="admin-grid">
+        <div class="box"><h3>Class portal access</h3><div id="portalControls"></div></div>
+        <div class="box">
+          <h3>Create or update staff access</h3>
+          <div class="field"><label for="staffUsername">STAFF USERNAME</label><input id="staffUsername" placeholder="e.g. Mrs Okeke"></div>
+          <div class="field"><label for="staffPassword">PASSWORD TO ASSIGN</label><div class="password-input-wrap"><input id="staffPassword" type="password" autocomplete="new-password" placeholder="Type a new password"><button type="button" class="password-toggle" id="toggleStaffPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 3.2-.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></button></div></div>
+          <button class="primary" id="saveStaff">Save staff access</button>
+          <h3 style="margin-top:20px">Staff accounts</h3><div id="staffList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <section class="closed-wallpaper" id="closedWallpaper">
+    <div><img src="../data/logo.jpeg" alt="Pearls Place Montessori School logo" onerror="this.style.display='none'"><h1>PORTAL CLOSED</h1><p>All result portals are temporarily closed by the administrator.</p><p>Please check back later or contact the school administrator.</p><button class="secondary" id="backToDashboard">Back to dashboard</button></div>
+  </section>
+</section>
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_USERNAME = "Admin Officer";
+const ADMIN_PASSWORD = "Yimsas";
+const STAFF_KEY = "pearls_staff_accounts_v2";
+const STATUS_KEY = "pearls_portal_status_v2";
+const SYNC_CHANNEL = "pearls_portal_sync_v2";
+
+const PORTALS = [
+  {name:"Pre-Nursery", file:"../staff/prenusery.html", icon:"🧸"},
+  {name:"Nursery", file:"../staff/nursery.html", icon:"🌸"},
+  {name:"Reception", file:"../staff/reception.html", icon:"🎨"},
+  {name:"Primary One", file:"../staff/result-portal-for-one.html", icon:"📘"},
+  {name:"Primary Two", file:"../staff/result-portal-two.html", icon:"✏️"},
+  {name:"Primary Three", file:"../staff/result-portal-three.html", icon:"🔬"},
+  {name:"Primary Four", file:"../staff/result-portal-four.html", icon:"🧮"},
+  {name:"Primary Five", file:"../staff/result-portal-five.html", icon:"🎓"}
+];
+
+let currentUser = null;
+const $ = id => document.getElementById(id);
+const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(SYNC_CHANNEL) : null;
+
+function broadcastSync() {
+  try {
+    if (bc) bc.postMessage({ type: "updated", ts: Date.now() });
+    localStorage.setItem("pearls_last_sync", String(Date.now()));
+  } catch (e) {}
+}
+
+(function initEmojis(){
+  const bg = $("emojiBg");
+  const emojis = ["📚","✏️","🎨","🎓","🌟","🌸","🧸","📐","🔬","💡","🦋","📝","✨","🎀"];
+  for(let i = 0; i < 18; i++){
+    const span = document.createElement("span");
+    span.className = "float-emoji";
+    span.textContent = emojis[i % emojis.length];
+    span.style.left = (Math.random() * 96) + "%";
+    span.style.setProperty("--size", (20 + Math.random() * 18) + "px");
+    span.style.setProperty("--dur", (15 + Math.random() * 14) + "s");
+    span.style.setProperty("--delay", (-Math.random() * 22) + "s");
+    span.style.setProperty("--drift", ((Math.random() - 0.5) * 60) + "px");
+    span.style.setProperty("--op", (0.18 + Math.random() * 0.22).toFixed(2));
+    bg.appendChild(span);
+  }
+})();
+
+function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } }
+function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); broadcastSync(); }
+function getStaff() { return read(STAFF_KEY, []); }
+function getStatuses() {
+  let s = read(STATUS_KEY, {});
+  PORTALS.forEach(p => { if (typeof s[p.file] !== "boolean") s[p.file] = true; });
+  return s;
+}
+function notify(message) {
+  const t = $("toast");
+  t.textContent = message;
+  t.style.display = "block";
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => t.style.display = "none", 2800);
+}
+function setPasswordVisibility(inputId, buttonId, visible) {
+  const input = $(inputId), button = $(buttonId);
+  input.type = visible ? "text" : "password";
+  button.setAttribute("aria-pressed", String(visible));
+  button.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+  button.title = visible ? "Hide password" : "Show password";
+}
+function setupPasswordToggle(inputId, buttonId) {
+  $(buttonId).addEventListener("click", () => {
+    setPasswordVisibility(inputId, buttonId, $(inputId).type === "password");
+    $(inputId).focus();
+  });
+}
+function login() {
+  const u = $("username").value.trim(), p = $("password").value;
+  $("loginError").textContent = "";
+  if (u.toLowerCase() === ADMIN_USERNAME.toLowerCase() && p === ADMIN_PASSWORD) {
+    enter({ username: ADMIN_USERNAME, role: "admin" });
+    return;
+  }
+  const account = getStaff().find(a => a.username.toLowerCase() === u.toLowerCase());
+  if (!account || !account.password || account.password !== p) {
+    $("loginError").textContent = "Login failed. Check your username and current password, or contact the administrator.";
+    return;
+  }
+  enter({ username: account.username, role: "staff" });
+}
+function enter(user) {
+  currentUser = user;
+  $("loginScreen").style.display = "none";
+  $("app").style.display = "block";
+  $("signedInAs").textContent = user.username;
+  $("rolePill").textContent = user.role === "admin" ? "ADMINISTRATOR" : "STAFF MEMBER";
+  $("adminPanel").classList.toggle("hidden", user.role !== "admin");
+  renderAll();
+  checkAllClosedView();
+}
+function logout() {
+  currentUser = null;
+  $("app").style.display = "none";
+  $("loginScreen").style.display = "grid";
+  $("username").value = "";
+  $("password").value = "";
+  setPasswordVisibility("password", "toggleLoginPassword", false);
+  $("loginError").textContent = "";
+}
+function checkAllClosedView() {
+  const s = getStatuses();
+  const anyOpen = PORTALS.some(p => s[p.file]);
+  if (currentUser?.role === "staff" && !anyOpen) {
+    $("mainContent").style.display = "none";
+    $("closedWallpaper").style.display = "flex";
+  } else {
+    $("closedWallpaper").style.display = "none";
+    $("mainContent").style.display = "block";
+  }
+}
+function renderAll() {
+  renderPortals();
+  if (currentUser?.role === "admin") {
+    renderPortalControls();
+    renderStaffList();
+  }
+  checkAllClosedView();
+}
+function renderPortals() {
+  const statuses = getStatuses();
+  $("portalGrid").innerHTML = PORTALS.map((p, i) => `
+    <article class="portal ${statuses[p.file] ? "" : "closed"}" style="--i:${i}">
+      <div class="symbol">${p.icon}</div>
+      <h3>${p.name}</h3>
+      <p>Student result management</p>
+      <a href="${p.file}" target="_blank" rel="noopener">Open result portal ↗</a>
+      <div class="closed-label">PORTAL CLOSED BY ADMIN</div>
+    </article>`).join("");
+}
+function renderPortalControls() {
+  const s = getStatuses();
+  $("portalControls").innerHTML = PORTALS.map(p => `<div class="portal-control"><strong>${p.icon} ${p.name}</strong><button class="${s[p.file]?"danger":"success"}" data-file="${p.file}" data-open="${!s[p.file]}">${s[p.file]?"Close portal":"Open portal"}</button></div>`).join("");
+  $("portalControls").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const x = getStatuses();
+    x[b.dataset.file] = b.dataset.open === "true";
+    write(STATUS_KEY, x);
+    renderAll();
+    notify(x[b.dataset.file] ? "Portal opened" : "Portal closed");
+  }));
+}
+function renderStaffList() {
+  const list = getStaff();
+  $("staffList").innerHTML = list.length
+    ? list.map((a, i) => `<div class="staff-row"><div class="staff-meta"><strong>${escapeHtml(a.username)}</strong><small>${a.password?"Password assigned — account active":"No password — login disabled"}</small></div><div class="staff-actions"><button class="secondary" data-reset="${i}">Set password</button><button class="danger" data-clear="${i}">Clear password</button><button class="danger" data-delete="${i}">Delete</button></div></div>`).join("")
+    : '<p class="muted">No staff accounts created yet.</p>';
+  $("staffList").querySelectorAll("[data-reset]").forEach(b => b.onclick = () => { const a = getStaff()[+b.dataset.reset]; $("staffUsername").value = a.username; $("staffPassword").focus(); });
+  $("staffList").querySelectorAll("[data-clear]").forEach(b => b.onclick = () => { const a = getStaff(); a[+b.dataset.clear].password = ""; write(STAFF_KEY, a); renderStaffList(); notify("Password cleared."); });
+  $("staffList").querySelectorAll("[data-delete]").forEach(b => b.onclick = () => { const a = getStaff(); a.splice(+b.dataset.delete, 1); write(STAFF_KEY, a); renderStaffList(); notify("Staff account deleted."); });
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function showDashboard() { $("closedWallpaper").style.display = "none"; $("mainContent").style.display = "block"; }
+
+$("saveStaff").onclick = () => {
+  const username = $("staffUsername").value.trim(), password = $("staffPassword").value;
+  if (!username || !password) { notify("Enter both a staff username and a password."); return; }
+  if (username.toLowerCase() === ADMIN_USERNAME.toLowerCase()) { notify("That username is reserved for the administrator."); return; }
+  const list = getStaff(), i = list.findIndex(a => a.username.toLowerCase() === username.toLowerCase());
+  if (i >= 0) { list[i].username = username; list[i].password = password; } else { list.push({ username, password }); }
+  write(STAFF_KEY, list);
+  $("staffUsername").value = "";
+  $("staffPassword").value = "";
+  setPasswordVisibility("staffPassword", "toggleStaffPassword", false);
+  renderStaffList();
+  notify("Staff password saved.");
+};
+$("loginButton").addEventListener("click", login);
+setupPasswordToggle("password", "toggleLoginPassword");
+setupPasswordToggle("staffPassword", "toggleStaffPassword");
+$("password").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("username").addEventListener("keydown", e => { if (e.key === "Enter") $("password").focus(); });
+$("logoutButton").onclick = logout;
+$("backToDashboard").onclick = showDashboard;
+
+// Live-sync when Admin Dashboard updates portals or staff accounts
+function handleExternalSync() {
+  if (!currentUser) return;
+  if (currentUser.role === "staff") {
+    const account = getStaff().find(a => a.username.toLowerCase() === currentUser.username.toLowerCase());
+    if (!account || !account.password) {
+      logout();
+      $("loginError").textContent = "Your access was updated or disabled by the administrator.";
+      return;
+    }
+  }
+  renderAll();
+  notify("Portal settings updated by administrator.");
+}
+window.addEventListener("storage", e => {
+  if ([STAFF_KEY, STATUS_KEY, "pearls_last_sync"].includes(e.key)) handleExternalSync();
+});
+if (bc) bc.onmessage = () => handleExternalSync();
+</script>
+</body>
+</html>

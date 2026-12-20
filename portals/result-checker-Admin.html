@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearls Place Montessori School | Result Manager</title>
+<style>
+:root{--navy:#173b70;--blue:#2864a8;--gold:#e2b64f;--ink:#172235;--muted:#66758a;--line:#cbd5e1;--paper:#fff;--bg:#edf2f8;--green:#16794b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+.app-header{background:linear-gradient(120deg,#173b70,#3479bd);color:#fff;padding:18px max(18px,calc((100% - 1180px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:58px;height:58px;flex:0 0 58px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800;border:3px solid #f1d47c;overflow:hidden}.brand-mark img{width:100%;height:100%;object-fit:contain;background:#fff}.logo-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.logo-controls input{display:none}.logo-controls .btn{padding:7px 10px;font-size:11px}.brand h1{font-size:18px;margin:0;letter-spacing:.5px}.brand p{margin:3px 0 0;font-size:11px;opacity:.85}
+.header-tag{font-size:12px;opacity:.9;text-align:right}
+.container{max-width:1180px;margin:24px auto;padding:0 16px 40px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;font-size:12px;cursor:pointer;background:var(--navy);color:#fff;transition:.2s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn.secondary{background:#e5edf7;color:var(--navy)}.btn.gold{background:#e9bd54;color:#392a08}.btn.danger{background:#a93636}.btn.green{background:var(--green)}
+.notice{padding:11px 14px;border:1px solid #cbdcf0;background:#f5f9ff;border-radius:9px;color:#385475;font-size:12px;margin-bottom:16px}
+.panel{background:#fff;border:1px solid #dce4ee;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px #1c35540a}
+.panel h2{font-size:15px;color:var(--navy);margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid #e5ebf2}
+.form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:11px;font-weight:700;color:#53647a;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:7px;padding:9px 10px;background:#fff;min-width:0;color:#172235}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #c8dcf6;border-color:#3979bb}
+.tables-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.9fr);gap:16px;align-items:start}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th,td{border:1px solid #cbd5e1;padding:7px 6px;text-align:center;vertical-align:middle}
+th{background:#edf3fa;color:#263d5b;font-weight:700}
+td.subject{text-align:left;font-weight:600;min-width:145px}
+.score{width:64px;padding:6px;border:1px solid #cbd5e1;border-radius:5px;text-align:center}
+.total-cell{font-weight:700;color:var(--navy);min-width:48px}
+.grade-cell{font-weight:700;min-width:42px}
+.small-btn{border:0;border-radius:5px;background:#e9eff7;color:#244d7c;padding:5px 8px;cursor:pointer;font-size:11px}
+.remove-btn{background:#fff0f0;color:#a52d2d}
+.behaviour-table td:first-child{text-align:left;font-weight:600;min-width:185px}
+.behaviour-table select{width:65px;padding:5px;border:1px solid #cbd5e1;border-radius:5px}
+.assessment-help{font-size:10px;color:#6c7a8d;margin:9px 0 0}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.metric{background:#f3f7fc;border:1px solid #e0e8f2;border-radius:8px;padding:12px}
+.metric span{display:block;color:#64748b;font-size:10px}.metric strong{display:block;font-size:20px;color:var(--navy);margin-top:4px}
+.comments-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field textarea{min-height:78px;resize:vertical}
+.signature-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.signature{border-top:1px solid #9aa8b9;padding-top:6px;color:#64748b;font-size:10px;margin-top:28px}
+.status{font-size:11px;color:var(--green);font-weight:700;align-self:center}
+.empty{padding:18px;text-align:center;color:#718096;font-size:12px}
+.footer-note{text-align:center;color:#718096;font-size:10px;margin-top:20px}
+@media(max-width:850px){.tables-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.app-header{align-items:flex-start}.header-tag{display:none}.form-grid{grid-template-columns:1fr 1fr}.summary{grid-template-columns:1fr 1fr}.comments-grid,.signature-row{grid-template-columns:1fr}.container{padding:0 10px 25px}.panel{padding:13px}.brand h1{font-size:14px}}
+@page{size:A4 landscape;margin:5mm}
+@media print{
+ body{background:#fff;font-size:8px;line-height:1.15;color:#111}
+ .app-header{background:#fff!important;color:#111;padding:0 0 3px;border-bottom:1px solid #173b70;gap:6px}
+ .brand{gap:6px}
+ .brand-mark{width:26px;height:26px;flex-basis:26px;border:1px solid #173b70;color:#173b70}
+ .brand h1{font-size:11px}
+ .brand p{font-size:8px;margin:1px 0 0}
+ .header-tag{font-size:8px}
+ .container{max-width:none;margin:0;padding:3px 0 0}
+ .toolbar,.notice,.no-print,.footer-note{display:none!important}
+ .panel{box-shadow:none;border:1px solid #999;border-radius:0;padding:4px;margin-bottom:4px;break-inside:avoid;page-break-inside:avoid}
+ .panel h2{font-size:9px;margin-bottom:3px;padding-bottom:2px}
+ .form-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px}
+ .field input,.field select,.field textarea{border:0;border-bottom:1px solid #999;border-radius:0;padding:1px 2px;font-size:8px;background:transparent}
+ .field label{font-size:7px;margin-bottom:0}
+ .tables-grid{grid-template-columns:1.4fr .8fr;gap:4px;break-inside:avoid;page-break-inside:avoid}
+ .table-wrap{overflow:visible}
+ table{font-size:7px;line-height:1.05;table-layout:fixed}
+ th,td{padding:1px 2px;border:1px solid #555}
+ td.subject{min-width:0}
+ .score{width:28px;border:0;border-bottom:1px solid #999;padding:0;font-size:7px}
+ .total-cell,.grade-cell{min-width:0}
+ .behaviour-table td:first-child{min-width:0}
+ .behaviour-table select{appearance:none;border:0;background:transparent;font-size:7px;width:22px;padding:0}
+ .assessment-help{font-size:7px;margin:2px 0 0}
+ .summary{gap:3px}
+ .metric{padding:3px;border:1px solid #999;background:#fff}
+ .metric strong{font-size:10px;margin-top:1px}
+ .metric span{font-size:7px}
+ .comments-grid{grid-template-columns:1fr 1fr;gap:4px}
+ .field textarea{height:22px;min-height:22px}
+ .signature-row{grid-template-columns:1fr 1fr;gap:8px;margin-top:5px}
+ .signature{font-size:7px;padding-top:2px;margin-top:7px}
+ .panel:last-of-type div{font-size:8px!important;line-height:1.2!important}
+ .app-header .brand p{color:#333}
+}
+
+/* PDF DOWNLOAD LAYOUT */
+body.pdf-export {
+    background: #fff !important;
+    font-size: 8px !important;
+    line-height: 1.05 !important;
+    width: 1100px;
+    min-width: 1100px;
+    max-width: 1100px;
+}
+
+body.pdf-export .no-print,
+body.pdf-export .footer-note {
+    display: none !important;
+}
+
+body.pdf-export .app-header {
+    padding: 2px 0 3px;
+    gap: 6px;
+}
+
+body.pdf-export .brand {
+    gap: 6px;
+}
+
+body.pdf-export .brand-mark {
+    width: 26px;
+    height: 26px;
+    flex-basis: 26px;
+}
+
+body.pdf-export .brand h1 {
+    font-size: 10px;
+}
+
+body.pdf-export .brand p,
+body.pdf-export .header-tag {
+    font-size: 7px;
+}
+
+body.pdf-export .container {
+    max-width: none;
+    margin: 0;
+    padding: 3px 0 0;
+}
+
+body.pdf-export .panel {
+    box-shadow: none;
+    border: 1px solid #999;
+    border-radius: 0;
+    padding: 3px;
+    margin-bottom: 3px;
+}
+
+body.pdf-export .panel h2 {
+    font-size: 8px;
+    margin-bottom: 2px;
+    padding-bottom: 2px;
+}
+
+body.pdf-export .form-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px 5px;
+}
+
+body.pdf-export .field input,
+body.pdf-export .field select,
+body.pdf-export .field textarea {
+    border: 0;
+    border-bottom: 1px solid #999;
+    border-radius: 0;
+    padding: 1px 2px;
+    font-size: 7px;
+    background: transparent;
+}
+
+body.pdf-export .field label {
+    font-size: 6px;
+    margin-bottom: 0;
+}
+
+body.pdf-export .tables-grid {
+    grid-template-columns: 1.4fr .8fr;
+    gap: 4px;
+}
+
+body.pdf-export .table-wrap {
+    overflow: visible;
+}
+
+body.pdf-export table {
+    width: 100%;
+    font-size: 6px;
+    line-height: 1.05;
+    table-layout: fixed;
+}
+
+body.pdf-export th,
+body.pdf-export td {
+    padding: 1px 2px;
+    border: 1px solid #555;
+}
+
+body.pdf-export td.subject,
+body.pdf-export .behaviour-table td:first-child {
+    min-width: 0;
+}
+
+body.pdf-export .score {
+    width: 26px;
+    border: 0;
+    border-bottom: 1px solid #999;
+    padding: 0;
+    font-size: 6px;
+}
+
+body.pdf-export .behaviour-table select {
+    appearance: none;
+    width: 22px;
+    border: 0;
+    padding: 0;
+    font-size: 6px;
+    background: transparent;
+}
+
+body.pdf-export .assessment-help {
+    font-size: 6px;
+    margin: 2px 0 0;
+}
+
+body.pdf-export .summary {
+    gap: 3px;
+}
+
+body.pdf-export .metric {
+    padding: 3px;
+    border: 1px solid #999;
+    background: #fff;
+}
+
+body.pdf-export .metric strong {
+    font-size: 9px;
+    margin-top: 1px;
+}
+
+body.pdf-export .metric span {
+    font-size: 6px;
+}
+
+body.pdf-export .comments-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+}
+
+body.pdf-export .comments-grid textarea {
+    display: none;
+}
+
+body.pdf-export .comments-grid .pdf-comment-text {
+    border-bottom: 1px solid #999;
+    padding: 1px 2px;
+    font-size: 6px;
+    line-height: 1.15;
+    min-height: 18px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+body.pdf-export .signature-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+body.pdf-export .signature {
+    font-size: 6px;
+    padding-top: 2px;
+    margin-top: 5px;
+}
+
+body.pdf-export .app-header {
+    color: #111;
+    background: #fff !important;
+    border-bottom: 1px solid #173b70;
+}
+
+body.pdf-export .toolbar,
+body.pdf-export .notice {
+    display: none !important;
+}
+/* Inside body.pdf-export */
+body.pdf-export .panel {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+body.pdf-export .field textarea {
+    display: none !important;
+}
+
+body.pdf-export .pdf-comment-text {
+    display: block !important;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 7.5px;
+    line-height: 1.3;
+    padding: 3px 4px;
+    border-bottom: 1px solid #999;
+    min-height: 22px;
+    color: #172235;
+}
+
+.pdf-comment-text {
+    display: none;
+}
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <img
+    src="../data/logo.jpeg"
+    class="brand-mark"
+    id="schoolLogoPreview"
+    alt="Pearls Place Montessori School Logo"
+    title="School Logo"
+>
+    <div><h1>PEARLS' PLACE MONTESSORI SCHOOL</h1><p>STUDENT ACADEMIC REPORT & ASSESSMENT</p></div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><div class="header-tag">Montessori School in Ibeju-Lekki, Lagos</div><div class="logo-controls no-print"><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></div></div>
+</header>
+
+<main class="container">
+  <div class="toolbar no-print">
+    <button class="btn" onclick="saveResult()">Save Result</button>
+    <button class="btn secondary" onclick="loadResult()">Load Saved Result</button>
+    <button class="btn secondary" onclick="chooseResultsFolder()">Choose / Create Results Folder</button>
+    <button class="btn green" id="saveFolderButton" onclick="saveResultToFolder()">Save to Folder</button>
+    <button class="btn secondary" onclick="loadResultFromFolder()">Load from Folder</button>
+    <button class="btn gold" id="downloadPdfButton" onclick="downloadAsPDF()">Download as PDF</button>
+    <button class="btn secondary" onclick="exportCSV()">Export CSV</button>
+    <button class="btn danger" onclick="clearForm()">Clear Form</button>
+    <span class="status" id="status" aria-live="polite"></span>
+  </div>
+
+  <div class="notice no-print">Enter the student's details and scores. Totals, grades and percentage calculate automatically. Save Result stores records in this browser; choose a folder to save or reload individual result files on your computer.</div>
+
+  <section class="panel">
+    <h2>STUDENT INFORMATION</h2>
+    <div class="form-grid">
+      <div class="field"><label for="studentName">Student's Name</label><input id="studentName" placeholder="Full name"></div>
+      <div class="field"><label for="admission">Admission Number</label><input id="admission" placeholder="Admission number"></div>
+      <div class="field"><label for="className">Class</label><input id="className" placeholder="e.g. Primary 4"></div>
+      <div class="field"><label for="gender">Gender</label><select id="gender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+      <div class="field"><label for="session">Academic Session</label><input id="session" placeholder="e.g. 2026/2027"></div>
+      <div class="field"><label for="term">Term</label><select id="term"><option>First Term</option><option>Second Term</option><option>Third Term</option></select></div>
+      <div class="field"><label for="resumption">Next Term Resumption</label><input id="resumption" type="date"></div>
+      <div class="field"><label for="daysSchool">Times School Opened</label><input id="daysSchool" type="number" min="0" placeholder="e.g. 65"></div>
+      <div class="field"><label for="daysPresent">Times Present</label><input id="daysPresent" type="number" min="0" placeholder="e.g. 60"></div>
+      <div class="field"><label for="daysAbsent">Times Absent</label><input id="daysAbsent" type="number" min="0" placeholder="e.g. 5"></div>
+      <div class="field"><label for="classTeacher">Class Teacher</label><input id="classTeacher" placeholder="Teacher's name"></div>
+      <div class="field"><label for="headTeacher">Head Teacher</label><input id="headTeacher" placeholder="Head teacher's name"></div>
+    </div>
+  </section>
+
+  <div class="tables-grid">
+    <section class="panel">
+      <h2>ACADEMIC PERFORMANCE</h2>
+      <div class="table-wrap">
+        <table id="academicTable">
+          <thead><tr><th>SUBJECT</th><th>CA 1<br>/20</th><th>CA 2<br>/20</th><th>EXAM<br>/60</th><th>TOTAL<br>/100</th><th>GRADE</th><th>REMARK</th><th class="no-print">DEL</th></tr></thead>
+          <tbody id="subjectRows"></tbody>
+          <tfoot><tr><th>TOTAL</th><th id="ca1Sum">0</th><th id="ca2Sum">0</th><th id="examSum">0</th><th id="totalSum">0</th><th colspan="3">Subjects: <span id="subjectCount">0</span></th></tr></tfoot>
+        </table>
+      </div>
+      <div class="toolbar no-print" style="margin:12px 0 0">
+        <button class="btn secondary" onclick="addSubject()">+ Add Subject</button>
+        <select id="subjectToDelete" aria-label="Choose subject to delete" style="max-width:220px;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px"></select>
+        <button class="btn danger" onclick="deleteSelectedSubject()">Delete Selected Subject</button>
+      </div>
+      <p class="assessment-help">Score structure: Continuous Assessment 1 /20, Continuous Assessment 2 /20, and Examination /60.</p>
+    </section>
+
+    <section class="panel">
+      <h2>BEHAVIOURAL / AFFECTIVE ASSESSMENT</h2>
+      <div class="table-wrap">
+        <table class="behaviour-table">
+          <thead><tr><th>TRAIT</th><th>RATING</th></tr></thead>
+          <tbody id="behaviourRows"></tbody>
+        </table>
+      </div>
+      <p class="assessment-help">Rating scale: 5 = Excellent, 4 = Very Good, 3 = Good, 2 = Fair, 1 = Needs Improvement.</p>
+    </section>
+  </div>
+
+  <section class="panel">
+    <h2>RESULT SUMMARY</h2>
+    <div class="summary">
+      <div class="metric"><span>Total Score</span><strong id="summaryTotal">0</strong></div>
+      <div class="metric"><span>Average</span><strong id="average">0%</strong></div>
+      <div class="metric"><span>Overall Grade</span><strong id="overallGrade">—</strong></div>
+      <div class="metric"><span>Subjects Recorded</span><strong id="summaryCount">0</strong></div>
+    </div>
+    <p class="assessment-help">The average is calculated from the subjects with scores entered. Overall grade uses the same grade bands as individual subjects.</p>
+  </section>
+
+  <section class="panel">
+    <h2>TEACHER'S COMMENTS & APPROVAL</h2>
+    <div class="comments-grid">
+      <div class="field"><label for="classComment">Class Teacher's Comment</label><textarea id="classComment" placeholder="Enter class teacher's comment..."></textarea></div>
+      <div class="field"><label for="headComment">Head Teacher's Comment</label><textarea id="headComment" placeholder="Enter head teacher's comment..."></textarea></div>
+    </div>
+    <div class="signature-row">
+      <div class="signature">Class Teacher's Signature / Date</div>
+      <div class="signature">Head Teacher's Signature / Date</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>GRADING KEY</h2>
+    <div style="font-size:10px;line-height:1.9">
+      A: 80–100 — Excellent &nbsp; | &nbsp; B: 70–79 — Very Good &nbsp; | &nbsp; C: 60–69 — Good<br>
+      D: 50–59 — Credit &nbsp; | &nbsp; E: 40–49 — Pass &nbsp; | &nbsp; F: 0–39 — Needs Improvement
+    </div>
+  </section>
+
+  <div class="footer-note">Pearls' Place Montessori School • Student Result Record</div>
+</main>
+
+<script>
+const defaultSubjects = [
+"Mathematics","English Language","Cultural & Creative Arts","Phonics / Literacy",
+"Pre-vocational Studies","History","Basic Science","R.E.","Mathematics (Practical)",
+"C.R.S.","Civic Education","Quantitative Reasoning","Basic Science / Technology",
+"Social Studies","Verbal Reasoning","P.H.E."
+];
+const behaviours = [
+"Punctuality","Honesty","Neatness","Relationship with peers",
+"Relationship with staff","Spirit of cooperation","Self-control",
+"Power of concentration","Initiative","Leadership ability",
+"Sense of responsibility","Manual skills","Participation in games"
+];
+
+const $ = id => document.getElementById(id);
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function grade(score){
+  if(score >= 80) return ["A","Excellent"];
+  if(score >= 70) return ["B","Very Good"];
+  if(score >= 60) return ["C","Good"];
+  if(score >= 50) return ["D","Credit"];
+  if(score >= 40) return ["E","Pass"];
+  return ["F","Needs Improvement"];
+}
+
+function addSubject(name="", ca1="", ca2="", exam=""){
+  const tr=document.createElement("tr");
+  tr.innerHTML=`
+    <td class="subject"><input class="subject-name" aria-label="Subject name" value="${esc(name)}" style="width:100%;min-width:120px;border:0;padding:4px;background:transparent;font-weight:600"></td>
+    <td><input class="score ca1" type="number" min="0" max="20" step="1" value="${ca1}" aria-label="Continuous assessment 1 score"></td>
+    <td><input class="score ca2" type="number" min="0" max="20" step="1" value="${ca2}" aria-label="Continuous assessment 2 score"></td>
+    <td><input class="score exam" type="number" min="0" max="60" step="1" value="${exam}" aria-label="Examination score"></td>
+    <td class="total-cell">—</td><td class="grade-cell">—</td><td class="remark-cell">—</td>
+    <td class="no-print"><button class="small-btn remove-btn" type="button" title="Remove subject" aria-label="Remove subject">×</button></td>`;
+  $("subjectRows").appendChild(tr);
+  tr.querySelectorAll("input").forEach(input=>{
+    input.addEventListener("input",calculate);
+    input.addEventListener("input",saveDraft);
+    input.addEventListener("input",updateSubjectDeleteOptions);
+  });
+  tr.querySelector(".remove-btn").addEventListener("click",()=>{tr.remove();calculate();saveDraft();updateSubjectDeleteOptions();});
+  calculate();
+  updateSubjectDeleteOptions();
+}
+
+function updateSubjectDeleteOptions(){
+  const select=$("subjectToDelete");
+  if(!select)return;
+  const selected=select.value;
+  const rows=[...document.querySelectorAll("#subjectRows tr")];
+  select.innerHTML='<option value="">Select a subject</option>'+rows.map((tr,index)=>{
+    const name=tr.querySelector(".subject-name").value.trim()||"Unnamed Subject";
+    return `<option value="${index}">${esc(name)}</option>`;
+  }).join("");
+  if(selected!==""&&rows[selected])select.value=selected;
+}
+
+function deleteSelectedSubject(){
+  const select=$("subjectToDelete");
+  if(!select||select.value===""){setStatus("Choose a subject to delete.",true);return;}
+  const rows=[...document.querySelectorAll("#subjectRows tr")];
+  const tr=rows[Number(select.value)];
+  if(!tr)return;
+  const name=tr.querySelector(".subject-name").value.trim()||"this subject";
+  if(!confirm(`Delete ${name}?`))return;
+  tr.remove();
+  calculate();
+  saveDraft();
+  updateSubjectDeleteOptions();
+  setStatus(`${name} deleted.`);
+}
+
+function buildBehaviours(){
+  $("behaviourRows").innerHTML=behaviours.map((name,i)=>`
+    <tr><td>${esc(name)}</td><td><select class="rating" aria-label="${esc(name)} rating">
+      <option value="">—</option>
+      <option value="5">5</option><option value="4">4</option>
+      <option value="3">3</option><option value="2">2</option><option value="1">1</option>
+    </select></td></tr>`).join("");
+}
+
+function calculate(){
+  let ca1Sum=0,ca2Sum=0,examSum=0,totalSum=0,count=0;
+  document.querySelectorAll("#subjectRows tr").forEach(tr=>{
+    const ca1Input=tr.querySelector(".ca1"), ca2Input=tr.querySelector(".ca2"), examInput=tr.querySelector(".exam");
+    let ca1=ca1Input.value===""?null:Number(ca1Input.value);
+    let ca2=ca2Input.value===""?null:Number(ca2Input.value);
+    let exam=examInput.value===""?null:Number(examInput.value);
+    ca1Input.setCustomValidity(ca1!==null&&(ca1<0||ca1>20)?"CA 1 must be between 0 and 20.":"");
+    ca2Input.setCustomValidity(ca2!==null&&(ca2<0||ca2>20)?"CA 2 must be between 0 and 20.":"");
+    examInput.setCustomValidity(exam!==null&&(exam<0||exam>60)?"Exam must be between 0 and 60.":"");
+    const totalCell=tr.querySelector(".total-cell"), gradeCell=tr.querySelector(".grade-cell"), remarkCell=tr.querySelector(".remark-cell");
+    if(ca1===null&&ca2===null&&exam===null){totalCell.textContent="—";gradeCell.textContent="—";remarkCell.textContent="—";return;}
+    const total=(ca1||0)+(ca2||0)+(exam||0);
+    const result=grade(total);
+    totalCell.textContent=total;
+    gradeCell.textContent=result[0];
+    remarkCell.textContent=result[1];
+    ca1Sum+=(ca1||0);ca2Sum+=(ca2||0);examSum+=(exam||0);totalSum+=total;count++;
+  });
+  const average=count?totalSum/count:0;
+  $("ca1Sum").textContent=ca1Sum;
+  $("ca2Sum").textContent=ca2Sum;
+  $("examSum").textContent=examSum;
+  $("totalSum").textContent=totalSum;
+  $("subjectCount").textContent=count;
+  $("summaryTotal").textContent=totalSum;
+  $("average").textContent=average.toFixed(1)+"%";
+  $("overallGrade").textContent=count?grade(average)[0]:"—";
+  $("summaryCount").textContent=count;
+}
+
+function getRecord(){
+  const fields=["studentName","admission","className","gender","session","term","resumption","daysSchool","daysPresent","daysAbsent","classTeacher","headTeacher","classComment","headComment"];
+  const data={};
+  fields.forEach(id=>data[id]=$(id).value);
+  data.subjects=[...document.querySelectorAll("#subjectRows tr")].map(tr=>({
+    name:tr.querySelector(".subject-name").value,
+    ca1:tr.querySelector(".ca1").value,
+    ca2:tr.querySelector(".ca2").value,
+    exam:tr.querySelector(".exam").value
+  }));
+  data.behaviours=[...document.querySelectorAll(".rating")].map((el,i)=>({name:behaviours[i],rating:el.value}));
+  return data;
+}
+
+function recordKey(data){
+  return [data.admission.trim().toLowerCase(),data.session,data.term].join("|");
+}
+
+const draftKey="pearlsPlaceCurrentDraft";
+const folderDatabaseName="pearlsPlaceResultFolders";
+let resultsDirectoryHandle=null;
+let loadedResultFileHandle=null;
+let loadedResultDirectoryHandle=null;
+
+function openFolderDatabase(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open(folderDatabaseName,1);
+    request.onupgradeneeded=()=>{
+      if(!request.result.objectStoreNames.contains("folders"))request.result.createObjectStore("folders");
+    };
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error||new Error("Could not open folder storage."));
+  });
+}
+
+async function storeResultsDirectory(handle){
+  const db=await openFolderDatabase();
+  return new Promise((resolve,reject)=>{
+    const transaction=db.transaction("folders","readwrite");
+    transaction.objectStore("folders").put(handle,"results");
+    transaction.oncomplete=()=>{db.close();resolve();};
+    transaction.onerror=()=>{db.close();reject(transaction.error||new Error("Could not store the folder choice."));};
+    transaction.onabort=()=>{db.close();reject(transaction.error||new Error("Could not store the folder choice."));};
+  });
+}
+
+async function restoreResultsDirectory(){
+  const db=await openFolderDatabase();
+  const handle=await new Promise((resolve,reject)=>{
+    const request=db.transaction("folders","readonly").objectStore("folders").get("results");
+    request.onsuccess=()=>resolve(request.result||null);
+    request.onerror=()=>reject(request.error||new Error("Could not restore the folder choice."));
+  });
+  db.close();
+  resultsDirectoryHandle=handle;
+}
+
+async function getWritableResultsDirectory(){
+  if(!resultsDirectoryHandle)throw new Error("Choose a results folder first.");
+  const permission=await resultsDirectoryHandle.requestPermission({mode:"readwrite"});
+  if(permission!=="granted")throw new Error("Folder access was not granted. Choose the folder again to allow access.");
+  return resultsDirectoryHandle;
+}
+
+async function chooseResultsFolder(){
+  if(!window.showDirectoryPicker){
+    setStatus("Folder access is not supported by this browser. Try a current version of Chrome or Edge.",true);
+    return;
+  }
+  try{
+    const handle=await window.showDirectoryPicker({id:"pearls-place-results",mode:"readwrite"});
+    const permission=await handle.requestPermission({mode:"readwrite"});
+    if(permission!=="granted"){setStatus("Folder access was not granted.",true);return;}
+    await storeResultsDirectory(handle);
+    resultsDirectoryHandle=handle;
+    setStatus(`Results folder selected: ${handle.name}`);
+  }catch(error){
+    if(error.name!=="AbortError")setStatus(error.message||"Could not select or remember that folder.",true);
+  }
+}
+
+function validateResultForSaving(data){
+  if(!data.studentName.trim()||!data.admission.trim()){
+    setStatus("Enter the student's name and admission number first.",true);
+    return false;
+  }
+  if(document.querySelector("#subjectRows input:invalid")){
+    setStatus("Please correct scores outside the allowed ranges.",true);
+    return false;
+  }
+  return true;
+}
+
+function resultFileName(data){
+  const safe=value=>String(value||"").trim().replace(/[<>:"/\\|?*\x00-\x1f]/g,"_").replace(/[. ]+$/g,"")||"result";
+  return `${safe(data.admission)}_${safe(data.session)}_${safe(data.term)}.json`;
+}
+
+async function saveResultToFolder(){
+  const data=getRecord();
+  if(!validateResultForSaving(data))return;
+  try{
+    const editingLoadedFile=Boolean(loadedResultFileHandle&&loadedResultDirectoryHandle);
+    let directory,file;
+    if(editingLoadedFile){
+      directory=loadedResultDirectoryHandle;
+      const permission=await directory.requestPermission({mode:"readwrite"});
+      if(permission!=="granted")throw new Error("Folder access was not granted. Choose the folder again to allow access.");
+      file=loadedResultFileHandle;
+    }else{
+      directory=await getWritableResultsDirectory();
+      file=await directory.getFileHandle(resultFileName(data),{create:true});
+    }
+    const writable=await file.createWritable();
+    await writable.write(JSON.stringify(data,null,2));
+    await writable.close();
+    setStatus(editingLoadedFile?`Changes saved to ${file.name}.`:`Result saved to ${directory.name}.`);
+  }catch(error){
+    setStatus(error.message||"Could not save the result to the selected folder.",true);
+  }
+}
+
+async function loadResultFromFolder(){
+  if(!window.showOpenFilePicker){
+    setStatus("Loading from a folder is not supported by this browser. Try a current version of Chrome or Edge.",true);
+    return;
+  }
+  try{
+    const directory=await getWritableResultsDirectory();
+    const [fileHandle]=await window.showOpenFilePicker({
+      id:"pearls-place-result-files",
+      startIn:directory,
+      multiple:false,
+      types:[{description:"Student result JSON",accept:{"application/json":[".json"]}}]
+    });
+    const file=await fileHandle.getFile();
+    const data=JSON.parse(await file.text());
+    if(!data||typeof data!=="object"||!Array.isArray(data.subjects)){
+      throw new Error("That file does not look like a saved student result.");
+    }
+    applyRecord(data);
+    loadedResultFileHandle=fileHandle;
+    loadedResultDirectoryHandle=directory;
+    $("saveFolderButton").textContent="Update Saved File";
+    saveDraft();
+    setStatus(`Result loaded from ${file.name}. Edit it and click Update Saved File to save your changes.`);
+  }catch(error){
+    if(error.name!=="AbortError")setStatus(error.message||"Could not load a result from the selected folder.",true);
+  }
+}
+
+function saveDraft(){
+  try{
+    localStorage.setItem(draftKey,JSON.stringify(getRecord()));
+  }catch(error){
+    setStatus("Could not save the current form automatically.",true);
+  }
+}
+
+function applyRecord(data){
+  if(!data)return;
+  const fields=["studentName","admission","className","gender","session","term","resumption","daysSchool","daysPresent","daysAbsent","classTeacher","headTeacher","classComment","headComment"];
+  fields.forEach(id=>{
+    if($(id)&&typeof data[id]==="string")$(id).value=data[id];
+  });
+  $("subjectRows").innerHTML="";
+  if((data.subjects||[]).length){
+    data.subjects.forEach(s=>addSubject(s.name,s.ca1 ?? s.ca ?? "",s.ca2 ?? "",s.exam));
+  }else{
+    defaultSubjects.forEach(s=>addSubject(s));
+  }
+  (data.behaviours||[]).forEach((b,i)=>{
+    const select=document.querySelectorAll(".rating")[i];
+    if(select)select.value=b.rating;
+  });
+  calculate();
+}
+
+function saveResult(){
+  const data=getRecord();
+  if(!validateResultForSaving(data))return;
+  try{
+    const records=JSON.parse(localStorage.getItem("pearlsPlaceResults")||"{}");
+    records[recordKey(data)]=data;
+    localStorage.setItem("pearlsPlaceResults",JSON.stringify(records));
+    localStorage.setItem(draftKey,JSON.stringify(data));
+    setStatus("Result saved in this browser.");
+  }catch(e){setStatus("Could not save. Browser storage may be unavailable.",true);}
+}
+
+function loadResult(){
+  const admission=$("admission").value.trim().toLowerCase();
+  const session=$("session").value;
+  const term=$("term").value;
+  if(!admission){setStatus("Enter an admission number to find a saved result.",true);return;}
+  const records=JSON.parse(localStorage.getItem("pearlsPlaceResults")||"{}");
+  const data=records[[admission,session,term].join("|")];
+  if(!data){setStatus("No saved result found for those details.",true);return;}
+  loadedResultFileHandle=null;
+  loadedResultDirectoryHandle=null;
+  $("saveFolderButton").textContent="Save to Folder";
+  applyRecord(data);
+  saveDraft();
+  setStatus("Saved result loaded.");
+}
+
+function clearForm(){
+  if(!confirm("Clear the current form? Saved records will not be deleted."))return;
+  document.querySelectorAll("input,textarea").forEach(el=>{if(!el.classList.contains("subject-name")&&!el.classList.contains("score"))el.value="";});
+  $("gender").value="";$("term").value="First Term";
+  loadedResultFileHandle=null;
+  loadedResultDirectoryHandle=null;
+  $("saveFolderButton").textContent="Save to Folder";
+  $("subjectRows").innerHTML="";
+  defaultSubjects.forEach(s=>addSubject(s));
+  document.querySelectorAll(".rating").forEach(el=>el.value="");
+  calculate();
+  localStorage.removeItem(draftKey);
+  setStatus("Form cleared. Saved records remain in this browser.");
+}
+
+
+function exportCSV() {
+    const data = getRecord();
+
+    if (!data.studentName.trim()) {
+        setStatus("Enter the student's name first.", true);
+        return;
+    }
+
+    const rows = [
+        ["Pearls Place Montessori School - Result"],
+        ["Student", data.studentName],
+        ["Admission Number", data.admission],
+        ["Class", data.className],
+        ["Session", data.session],
+        ["Term", data.term],
+        [],
+        ["Subject", "CA 1 / 20", "CA 2 / 20",
+         "Exam / 60", "Total / 100", "Grade", "Remark"]
+    ];
+
+    document.querySelectorAll("#subjectRows tr").forEach(tr => {
+        const name = tr.querySelector(".subject-name").value;
+        const ca1 = tr.querySelector(".ca1").value;
+        const ca2 = tr.querySelector(".ca2").value;
+        const exam = tr.querySelector(".exam").value;
+
+        if (ca1 !== "" || ca2 !== "" || exam !== "") {
+            const total = Number(ca1 || 0) +
+                          Number(ca2 || 0) +
+                          Number(exam || 0);
+
+            const result = grade(total);
+
+            rows.push([
+                name, ca1, ca2, exam,
+                total, result[0], result[1]
+            ]);
+        }
+    });
+
+    rows.push([]);
+    rows.push(["Behavioural Assessment", "Rating"]);
+
+    data.behaviours.forEach(b => {
+        rows.push([b.name, b.rating]);
+    });
+
+    rows.push([]);
+    rows.push(["Class Teacher Comment", data.classComment]);
+    rows.push(["Head Teacher Comment", data.headComment]);
+
+    const csv = rows.map(row =>
+        row.map(value =>
+            '"' + String(value ?? "").replace(/"/g, '""') + '"'
+        ).join(",")
+    ).join("\r\n");
+
+    const blob = new Blob(
+        ["\ufeff" + csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = (data.admission || "student") + "_result.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    setStatus("Excel-compatible CSV downloaded successfully.");
+}
+
+async function downloadAsPDF() {
+    const data = getRecord();
+
+    if (!data.studentName.trim()) {
+        setStatus("Enter the student's name before downloading.", true);
+        return;
+    }
+
+    if (document.querySelector("#subjectRows input:invalid")) {
+        setStatus("Please correct invalid scores before downloading.", true);
+        return;
+    }
+
+    if (typeof html2pdf === "undefined") {
+        setStatus("PDF library unavailable. Check your internet connection and reload.", true);
+        return;
+    }
+
+    const button = $("downloadPdfButton");
+    const originalText = button.textContent;
+
+    const safeName = (data.studentName || "Student")
+        .replace(/[<>:"/\\|?*]/g, "_")
+        .trim();
+
+    const safeAdmission = (data.admission || "Result")
+        .replace(/[<>:"/\\|?*]/g, "_")
+        .trim();
+
+    button.disabled = true;
+    button.textContent = "Generating PDF...";
+    setStatus("Preparing your PDF. Please wait...");
+
+    const commentTextareas = [...document.querySelectorAll(".comments-grid textarea")];
+    const pdfCommentTexts = [];
+    document.body.classList.add("pdf-export");
+
+    try {
+        commentTextareas.forEach(textarea => {
+            const commentText = document.createElement("div");
+            commentText.className = "pdf-comment-text";
+            commentText.textContent = textarea.value;
+            textarea.parentElement.appendChild(commentText);
+            pdfCommentTexts.push(commentText);
+        });
+
+        await html2pdf()
+            .set({
+                margin: [5, 5, 5, 5],
+                filename: `${safeName}_${safeAdmission}_Result.pdf`,
+                image: {
+                    type: "jpeg",
+                    quality: 0.98
+                },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    logging: false,
+                    backgroundColor: "#ffffff",
+                    scrollY: 0
+                },
+                jsPDF: {
+                    unit: "mm",
+                    format: "a4",
+                    orientation: "landscape"
+                },
+                pagebreak: { mode: [] }
+            })
+            .from(document.body)
+            .save();
+
+        setStatus("PDF downloaded successfully.");
+
+    } catch (error) {
+        console.error("PDF download error:", error);
+        setStatus("PDF download failed. Please try again.", true);
+
+    } finally {
+        pdfCommentTexts.forEach(commentText => commentText.remove());
+        document.body.classList.remove("pdf-export");
+        button.disabled = false;
+        button.textContent = originalText;
+    }
+}
+
+
+
+function setStatus(message,error=false){
+  $("status").textContent=message;
+  $("status").style.color=error?"#b42318":"#16794b";
+}
+
+function applyLogo(dataUrl){
+  const preview=$("schoolLogoPreview");
+  if(dataUrl){
+    preview.innerHTML="";
+    const img=document.createElement("img");
+    img.src=dataUrl;img.alt="Pearls Place Montessori School logo";
+    preview.appendChild(img);
+  }else{preview.textContent="PP";}
+}
+
+$("logoFile").addEventListener("change",function(event){
+  const file=event.target.files && event.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith("image/")){setStatus("Please choose an image file.",true);return;}
+  if(file.size>3*1024*1024){setStatus("Please choose a logo smaller than 3 MB.",true);return;}
+  const reader=new FileReader();
+  reader.onload=function(){
+    try{
+      localStorage.setItem("pearlsPlaceSchoolLogo",reader.result);
+      applyLogo(reader.result);
+      setStatus("School logo updated and saved in this browser.");
+    }catch(error){setStatus("Logo could not be saved. Try a smaller image.",true);}
+  };
+  reader.onerror=function(){setStatus("Could not read that image file.",true);};
+  reader.readAsDataURL(file);
+});
+
+function resetLogo(){
+  localStorage.removeItem("pearlsPlaceSchoolLogo");
+  $("logoFile").value="";
+  applyLogo(null);
+  setStatus("Default PP logo restored.");
+}
+
+try{const savedLogo=localStorage.getItem("pearlsPlaceSchoolLogo");if(savedLogo)applyLogo(savedLogo);}catch(error){}
+
+buildBehaviours();
+if("indexedDB" in window){
+  restoreResultsDirectory().catch(()=>setStatus("Could not restore the saved results folder. Choose it again.",true));
+}
+try{
+  const draft=JSON.parse(localStorage.getItem(draftKey)||"null");
+  if(draft){
+    applyRecord(draft);
+  }else{
+    defaultSubjects.forEach(s=>addSubject(s));
+  }
+}catch(error){
+  defaultSubjects.forEach(s=>addSubject(s));
+}
+
+document.querySelectorAll("input,select,textarea").forEach(control=>{
+  control.addEventListener("input",saveDraft);
+  control.addEventListener("change",saveDraft);
+});
+</script>
+</body>
+</html>

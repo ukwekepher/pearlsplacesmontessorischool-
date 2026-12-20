@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearls Place | Administrator Control Dashboard</title>
+<style>
+:root {
+  --navy: #14284b;
+  --blue: #2563a8;
+  --gold: #f6cf65;
+  --rose: #e88ca5;
+  --bg: #f3f7fc;
+  --ink: #1e2f4a;
+  --muted: #64748b;
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-shadow: 0 14px 34px rgba(20, 40, 75, 0.08), 0 2px 10px rgba(232, 140, 165, 0.09);
+  --line: rgba(20, 40, 75, 0.1);
+  --green: #15803d;
+  --red: #b42318;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(252, 224, 232, 0.9) 0%, transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(220, 236, 255, 0.9) 0%, transparent 42%),
+    radial-gradient(circle at 80% 85%, rgba(255, 240, 200, 0.75) 0%, transparent 38%),
+    radial-gradient(circle at 20% 88%, rgba(238, 225, 255, 0.65) 0%, transparent 40%),
+    linear-gradient(135deg, #f9f6fb 0%, #f2f7fd 50%, #fff7f9 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+button, input { font: inherit; }
+button {
+  border: 0;
+  border-radius: 11px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, filter 0.2s ease;
+}
+button:hover { transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+.password-input-wrap { position: relative; }
+.password-input-wrap input { padding-right: 52px; }
+.password-toggle { position: absolute; top: 50%; right: 7px; transform: translateY(-50%); width: 38px; height: 38px; padding: 8px; border-radius: 8px; background: transparent; color: var(--muted); display: grid; place-items: center; transition: none; }
+.password-toggle:hover, .password-toggle:active { transform: translateY(-50%); background: rgba(37, 99, 168, 0.08); box-shadow: none; }
+.password-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.password-toggle .eye-closed { display: none; }
+.password-toggle[aria-pressed="true"] .eye-open { display: none; }
+.password-toggle[aria-pressed="true"] .eye-closed { display: block; }
+
+.primary {
+  background: linear-gradient(135deg, #f8d675 0%, #f1b94e 100%);
+  color: #182f4c;
+  box-shadow: 0 8px 20px rgba(241, 185, 78, 0.32);
+}
+.blue {
+  background: linear-gradient(135deg, #1b4f8c 0%, #2a6db3 100%);
+  color: white;
+  box-shadow: 0 6px 16px rgba(37, 99, 168, 0.22);
+}
+.blue:hover { background: linear-gradient(135deg, #2563a8 0%, #d97693 100%); }
+.soft {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--navy);
+  border: 1px solid rgba(20, 40, 75, 0.1);
+}
+.danger { background: #ffe4e8; color: #9f1239; }
+.green { background: #dcfce7; color: #166534; }
+
+.emoji-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.float-emoji {
+  position: absolute;
+  bottom: -60px;
+  font-size: var(--size, 26px);
+  opacity: 0;
+  filter: drop-shadow(0 6px 12px rgba(20, 40, 75, 0.08));
+  animation: floatUp var(--dur, 18s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+  user-select: none;
+}
+@keyframes floatUp {
+  0%   { transform: translateY(0) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
+  10%  { opacity: var(--op, 0.28); }
+  50%  { transform: translateY(-55vh) translateX(var(--drift, 24px)) rotate(16deg) scale(1); opacity: var(--op, 0.28); }
+  90%  { opacity: var(--op, 0.24); }
+  100% { transform: translateY(-115vh) translateX(calc(var(--drift, 24px) * -0.6)) rotate(-12deg) scale(0.95); opacity: 0; }
+}
+
+.login {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(232, 140, 165, 0.36) 0%, transparent 38%),
+    radial-gradient(circle at 82% 78%, rgba(246, 207, 101, 0.26) 0%, transparent 36%),
+    radial-gradient(circle at 50% 0%, rgba(59, 130, 210, 0.42) 0%, transparent 45%),
+    linear-gradient(135deg, #0b1f3f 0%, #163e6c 55%, #2b355c 100%);
+}
+.login-card {
+  position: relative;
+  width: min(100%, 420px);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+  padding: 34px 30px 28px;
+  box-shadow: 0 28px 80px rgba(7, 18, 38, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  text-align: center;
+  animation: cardIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.login-card::before {
+  content: "✿  ·  ✦  ·  ✿";
+  position: absolute;
+  top: 13px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--rose);
+  opacity: 0.78;
+}
+.logo {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  background: white;
+  border-radius: 50%;
+  padding: 5px;
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 6px rgba(232, 140, 165, 0.22), 0 10px 24px rgba(20, 40, 75, 0.14);
+}
+h1, h2, h3, p { margin-top: 0; }
+.login-card h1 { color: var(--navy); font-size: 23px; margin: 14px 0 6px; letter-spacing: 0.5px; }
+.muted { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.field { text-align: left; margin: 15px 0; }
+.field label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.7px; color: #354b69; margin-bottom: 7px; }
+.field input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid rgba(20, 40, 75, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  outline: none;
+}
+.field input:focus { border-color: var(--rose); box-shadow: 0 0 0 4px rgba(232, 140, 165, 0.18); }
+.login-card .primary { width: 100%; padding: 13px; }
+.error { color: var(--red); font-size: 12px; min-height: 18px; margin-top: 10px; font-weight: 700; }
+
+.shell { display: none; min-height: 100vh; position: relative; z-index: 1; }
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 252px;
+  background: linear-gradient(180deg, rgba(20, 40, 75, 0.92) 0%, rgba(33, 47, 86, 0.92) 100%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-right: 1px solid rgba(246, 207, 101, 0.25);
+  color: white;
+  padding: 22px 16px;
+  z-index: 4;
+  box-shadow: 10px 0 32px rgba(10, 25, 52, 0.12);
+}
+.brand { display: flex; align-items: center; gap: 11px; padding: 0 6px 22px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+.brand img { width: 45px; height: 45px; object-fit: contain; background: white; border-radius: 50%; padding: 3px; border: 2px solid var(--gold); box-shadow: 0 0 0 3px rgba(232, 140, 165, 0.35); }
+.brand strong { font-size: 13px; letter-spacing: 0.4px; }
+.brand small { display: block; color: #e8d5e0; font-size: 10px; margin-top: 4px; }
+.nav { margin-top: 22px; display: grid; gap: 8px; }
+.nav button { background: transparent; color: #edf4fc; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid transparent; }
+.nav button.active, .nav button:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(232, 140, 165, 0.35); }
+.sidebar-foot { position: absolute; bottom: 20px; left: 16px; right: 16px; font-size: 11px; color: #e2d4e4; line-height: 1.55; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+
+.main { margin-left: 252px; min-height: 100vh; }
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  gap: 12px;
+}
+.top h2 { font-size: 17px; margin: 0; color: var(--navy); }
+.top-right { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; color: var(--navy); }
+.content { max-width: 1200px; padding: 28px; margin: auto; }
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 18px 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+}
+.heading h1 { font-size: 24px; color: var(--navy); margin-bottom: 5px; }
+.heading h1::after { content: " ✦"; color: var(--rose); font-size: 0.8em; }
+.heading-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.stat, .panel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 246, 250, 0.6) 100%);
+  backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 19px;
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stat:hover { transform: translateY(-4px); border-color: rgba(232, 140, 165, 0.5); }
+.stat span { font-size: 11.5px; font-weight: 700; letter-spacing: 0.5px; color: var(--muted); }
+.stat strong { display: block; font-size: 29px; color: var(--navy); margin-top: 8px; }
+.stat small { font-size: 11px; color: var(--muted); }
+
+.columns { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+.panel h3 { font-size: 16px; color: var(--navy); margin-bottom: 5px; }
+.portal-row, .staff-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid rgba(20, 40, 75, 0.08); }
+.portal-row:last-child, .staff-row:last-child { border-bottom: 0; }
+.portal-name { font-weight: 700; font-size: 13.5px; color: var(--navy); }
+.portal-file, .staff-sub { font-size: 11px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+.status { font-size: 10px; font-weight: 800; letter-spacing: 0.5px; padding: 6px 10px; border-radius: 20px; white-space: nowrap; }
+.status.open { background: rgba(220, 252, 231, 0.9); color: #166534; }
+.status.closed { background: rgba(255, 228, 232, 0.95); color: #9f1239; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.actions button { font-size: 11px; padding: 8px 10px; }
+
+.account-form { display: grid; gap: 11px; margin-top: 15px; }
+.account-form input { padding: 11px 13px; border: 1px solid rgba(20, 40, 75, 0.14); border-radius: 11px; background: rgba(255, 255, 255, 0.88); width: 100%; outline: none; }
+.account-form input:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(232, 140, 165, 0.18); }
+.account-form .password-input-wrap input { padding-right: 52px; }
+.account-form button { justify-self: start; }
+.account-note { background: rgba(255, 244, 214, 0.85); border: 1px solid rgba(244, 223, 145, 0.9); color: #725b0b; padding: 12px 14px; border-radius: 12px; font-size: 11.5px; line-height: 1.55; margin-top: 15px; }
+.empty { font-size: 12px; color: var(--muted); padding: 12px 0; }
+.hidden { display: none !important; }
+.sync-badge { display: inline-block; font-size: 10px; font-weight: 700; color: #166534; background: #dcfce7; padding: 4px 10px; border-radius: 20px; margin-left: 8px; }
+
+.toast { display: none; position: fixed; right: 20px; bottom: 20px; background: rgba(20, 40, 75, 0.93); color: white; padding: 13px 18px; border-radius: 12px; border: 1px solid rgba(246, 207, 101, 0.42); z-index: 20; box-shadow: 0 12px 32px rgba(0, 20, 46, 0.28); }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 900px) { .sidebar { width: 212px; } .main { margin-left: 212px; } .stats { grid-template-columns: repeat(2, 1fr); } .columns { grid-template-columns: 1fr; } }
+@media (max-width: 650px) { .sidebar { position: static; width: auto; padding: 12px; } .nav { display: flex; overflow-x: auto; margin-top: 10px; } .nav button { white-space: nowrap; font-size: 11px; } .sidebar-foot { display: none; } .main { margin: 0; } .top { height: auto; min-height: 60px; padding: 12px 15px; } .content { padding: 17px 13px 36px; } .heading { flex-direction: column; } .portal-row, .staff-row { align-items: flex-start; flex-direction: column; } .actions { justify-content: flex-start; width: 100%; } .actions button { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .float-emoji, .stat, .panel, .heading, .login-card { animation: none !important; } .float-emoji { display: none; } }
+</style>
+</head>
+<body>
+<div class="emoji-bg" id="emojiBg" aria-hidden="true"></div>
+
+<section class="login" id="loginScreen">
+ <div class="login-card">
+  <img class="logo" src="../data/logo.jpeg" alt="School logo" onerror="this.style.display='none'">
+  <h1>ADMIN CONTROL DASHBOARD</h1>
+  <p class="muted">Pearls Place Montessori School<br>Authorized administrator access only</p>
+  <div class="field"><label>ADMIN USERNAME</label><input id="adminUser" autocomplete="username" placeholder="Administrator username"></div>
+  <div class="field"><label for="adminPass">ADMIN PASSWORD</label><div class="password-input-wrap"><input id="adminPass" type="password" autocomplete="current-password" placeholder="Administrator password"><button type="button" class="password-toggle" id="toggleAdminPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 3.2-.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></button></div></div>
+  <button class="primary" id="signIn">Open Control Dashboard</button>
+  <div class="error" id="loginError"></div>
+ </div>
+</section>
+
+<div class="shell" id="shell">
+ <aside class="sidebar">
+  <div class="brand"><img src="../data/logo.jpeg" alt="School logo" onerror="this.style.display='none'"><div><strong>PEARLS PLACE</strong><small>ADMIN CONTROL CENTRE</small></div></div>
+  <nav class="nav">
+   <button class="active" data-section="overview">📊 &nbsp; Overview</button>
+   <button data-section="portals">🏫 &nbsp; Class portals</button>
+   <button data-section="staff">👩‍🏫 &nbsp; Staff accounts</button>
+  </nav>
+  <div class="sidebar-foot">✿ School Result Management System<br>Live-synced with Staff Portal</div>
+ </aside>
+ <main class="main">
+  <header class="top">
+    <h2 id="pageTitle">Dashboard Overview <span class="sync-badge">● Live Sync</span></h2>
+    <div class="top-right"><span>Signed in: Admin Officer</span><button class="soft" id="logout">Log out</button></div>
+  </header>
+  <div class="content">
+   <section id="overviewSection">
+    <div class="heading">
+      <div><h1>Good day, Administrator</h1><p class="muted">Changes made here update the Staff Portal immediately in the same browser/origin.</p></div>
+      <div class="heading-actions">
+        <a href="pearls-place-staff-portal.html" target="_blank" style="text-decoration:none"><button class="soft" type="button">Open Staff Portal ↗</button></a>
+      </div>
+    </div>
+    <div class="stats">
+     <div class="stat"><span>CLASS PORTALS</span><strong id="totalPortals">8</strong><small>Configured class links</small></div>
+     <div class="stat"><span>PORTALS OPEN</span><strong id="openPortals">8</strong><small>Available to staff</small></div>
+     <div class="stat"><span>PORTALS CLOSED</span><strong id="closedPortals">0</strong><small>Temporarily unavailable</small></div>
+     <div class="stat"><span>STAFF ACCOUNTS</span><strong id="staffCount">0</strong><small>Accounts created</small></div>
+    </div>
+    <div class="columns">
+     <section class="panel"><h3>Class portal status</h3><p class="muted">Open or close each class result portal.</p><div id="overviewPortals"></div></section>
+     <section class="panel"><h3>Staff access summary</h3><p class="muted">Current staff accounts and password status.</p><div id="overviewStaff"></div><button class="blue" data-go="staff" style="margin-top:13px">Manage staff accounts</button></section>
+    </div>
+   </section>
+
+   <section id="portalsSection" class="hidden">
+    <div class="heading">
+      <div><h1>Class Portal Management</h1><p class="muted">A closed portal is immediately locked in the Staff Portal and displays a closed badge.</p></div>
+      <div class="heading-actions">
+        <button class="green" id="openAll">Open all portals</button>
+        <button class="danger" id="closeAll">Close all portals</button>
+      </div>
+    </div>
+    <div class="panel"><div id="portalManager"></div></div>
+   </section>
+
+   <section id="staffSection" class="hidden">
+    <div class="heading"><div><h1>Staff Account Management</h1><p class="muted">Set or replace each staff member's password. Clearing a password disables that account.</p></div></div>
+    <div class="columns">
+     <section class="panel"><h3>Create or update a staff account</h3><p class="muted">The password you type here becomes the staff member's current password.</p>
+      <div class="account-form"><input id="staffUsername" placeholder="Staff username (e.g. Mrs Okeke)"><div class="password-input-wrap"><input id="staffPassword" type="password" autocomplete="new-password" placeholder="Type the password to assign"><button type="button" class="password-toggle" id="toggleStaffPassword" aria-label="Show password" aria-pressed="false" title="Show password"><svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg><svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 3.2-.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></button></div><button class="blue" id="saveStaff">Save staff credentials</button></div>
+      <div class="account-note">When you save a replacement password, the old password stops working immediately. Both this dashboard and the Staff Portal share the same live storage key.</div>
+     </section>
+     <section class="panel"><h3>Registered staff</h3><p class="muted">Clear a password to disable login, or delete the account.</p><div id="staffManager"></div></section>
+    </div>
+   </section>
+  </div>
+ </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_USERNAME = "Admin Officer";
+const ADMIN_PASSWORD = "Yimsas";
+const STAFF_KEY = "pearls_staff_accounts_v2";
+const STATUS_KEY = "pearls_portal_status_v2";
+const SYNC_CHANNEL = "pearls_portal_sync_v2";
+
+const PORTALS = [
+  {name:"Pre-Nursery", file:"prenusery.html", icon:"🧸"},
+  {name:"Nursery", file:"nursery.html", icon:"🌸"},
+  {name:"Reception", file:"reception.html", icon:"🎨"},
+  {name:"Primary One", file:"result-portal-for-one.html", icon:"📘"},
+  {name:"Primary Two", file:"result-portal-two.html", icon:"✏️"},
+  {name:"Primary Three", file:"result-potal-three.html", icon:"🔬"},
+  {name:"Primary Four", file:"result-potal-four.html", icon:"🧮"},
+  {name:"Primary Five", file:"result-portal-five.html", icon:"🎓"}
+];
+
+const $ = id => document.getElementById(id);
+const bc = ("BroadcastChannel" in window) ? new BroadcastChannel(SYNC_CHANNEL) : null;
+
+function broadcastSync() {
+  try {
+    if (bc) bc.postMessage({ type: "updated", ts: Date.now() });
+    localStorage.setItem("pearls_last_sync", String(Date.now()));
+  } catch (e) {}
+}
+
+/* Floating educational emojis */
+(function initEmojis(){
+  const bg = $("emojiBg");
+  const emojis = ["📚","✏️","🎨","🎓","🌟","🌸","🧸","📐","🔬","💡","🦋","📝","✨","🎀"];
+  for(let i = 0; i < 18; i++){
+    const span = document.createElement("span");
+    span.className = "float-emoji";
+    span.textContent = emojis[i % emojis.length];
+    span.style.left = (Math.random() * 96) + "%";
+    span.style.setProperty("--size", (20 + Math.random() * 18) + "px");
+    span.style.setProperty("--dur", (15 + Math.random() * 14) + "s");
+    span.style.setProperty("--delay", (-Math.random() * 22) + "s");
+    span.style.setProperty("--drift", ((Math.random() - 0.5) * 60) + "px");
+    span.style.setProperty("--op", (0.16 + Math.random() * 0.2).toFixed(2));
+    bg.appendChild(span);
+  }
+})();
+
+const read = (key, fb) => { try { return JSON.parse(localStorage.getItem(key)) ?? fb; } catch { return fb; } };
+const write = (key, val) => { localStorage.setItem(key, JSON.stringify(val)); broadcastSync(); };
+const staff = () => read(STAFF_KEY, []);
+function statuses() {
+  const s = read(STATUS_KEY, {});
+  PORTALS.forEach(p => { if (typeof s[p.file] !== "boolean") s[p.file] = true; });
+  return s;
+}
+function saveStatuses(s) { write(STATUS_KEY, s); }
+function safe(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.style.display = "none", 2600);
+}
+function setPasswordVisibility(inputId, buttonId, visible) {
+  const input = $(inputId), button = $(buttonId);
+  input.type = visible ? "text" : "password";
+  button.setAttribute("aria-pressed", String(visible));
+  button.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+  button.title = visible ? "Hide password" : "Show password";
+}
+function setupPasswordToggle(inputId, buttonId) {
+  $(buttonId).addEventListener("click", () => {
+    setPasswordVisibility(inputId, buttonId, $(inputId).type === "password");
+    $(inputId).focus();
+  });
+}
+function enter() {
+  setPasswordVisibility("adminPass", "toggleAdminPassword", false);
+  $("loginScreen").style.display = "none";
+  $("shell").style.display = "block";
+  render();
+  show("overview");
+}
+function login() {
+  if ($("adminUser").value.trim().toLowerCase() === ADMIN_USERNAME.toLowerCase() && $("adminPass").value === ADMIN_PASSWORD) {
+    $("loginError").textContent = "";
+    enter();
+  } else {
+    $("loginError").textContent = "Incorrect administrator username or password.";
+  }
+}
+function show(section) {
+  ["overview","portals","staff"].forEach(s => $(s + "Section").classList.toggle("hidden", s !== section));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.section === section));
+  const title = section === "overview" ? "Dashboard Overview" : section === "portals" ? "Class Portal Management" : "Staff Account Management";
+  $("pageTitle").innerHTML = `${title} <span class="sync-badge">● Live Sync</span>`;
+}
+function render() {
+  const s = statuses(), list = staff(), opened = PORTALS.filter(p => s[p.file]).length;
+  $("totalPortals").textContent = PORTALS.length;
+  $("openPortals").textContent = opened;
+  $("closedPortals").textContent = PORTALS.length - opened;
+  $("staffCount").textContent = list.length;
+
+  const row = p => `<div class="portal-row"><div><div class="portal-name">${p.icon} ${p.name}</div><div class="portal-file">${p.file}</div></div><div class="actions"><span class="status ${s[p.file]?"open":"closed"}">${s[p.file]?"OPEN":"CLOSED"}</span><button class="${s[p.file]?"danger":"green"}" data-toggle="${p.file}" data-value="${!s[p.file]}">${s[p.file]?"Close":"Open"}</button></div></div>`;
+  $("overviewPortals").innerHTML = PORTALS.map(row).join("");
+  $("portalManager").innerHTML = PORTALS.map(row).join("");
+
+  const staffMarkup = list.length
+    ? list.map((a, i) => `<div class="staff-row"><div><div class="portal-name">${safe(a.username)}</div><div class="staff-sub">${a.password ? "Password assigned · Active" : "Password cleared · Login disabled"}</div></div><div class="actions"><button class="soft" data-reset="${i}">Replace password</button><button class="danger" data-clear="${i}">Clear</button><button class="danger" data-delete="${i}">Delete</button></div></div>`).join("")
+    : '<div class="empty">No staff accounts have been created.</div>';
+  $("overviewStaff").innerHTML = list.length
+    ? list.slice(0, 4).map(a => `<div class="staff-row"><div><div class="portal-name">${safe(a.username)}</div><div class="staff-sub">${a.password ? "Active" : "Login disabled"}</div></div><span class="status ${a.password?"open":"closed"}">${a.password?"ACTIVE":"DISABLED"}</span></div>`).join("")
+    : '<div class="empty">No staff accounts yet.</div>';
+  $("staffManager").innerHTML = staffMarkup;
+  bindActions();
+}
+function bindActions() {
+  document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
+    const s = statuses();
+    s[b.dataset.toggle] = b.dataset.value === "true";
+    saveStatuses(s);
+    render();
+    toast(s[b.dataset.toggle] ? "Portal opened & synced to Staff Portal" : "Portal closed & synced to Staff Portal");
+  });
+  document.querySelectorAll("[data-clear]").forEach(b => b.onclick = () => {
+    const a = staff();
+    a[+b.dataset.clear].password = "";
+    write(STAFF_KEY, a);
+    render();
+    toast("Password cleared. Staff login disabled.");
+  });
+  document.querySelectorAll("[data-delete]").forEach(b => b.onclick = () => {
+    const a = staff();
+    a.splice(+b.dataset.delete, 1);
+    write(STAFF_KEY, a);
+    render();
+    toast("Staff account deleted.");
+  });
+  document.querySelectorAll("[data-reset]").forEach(b => b.onclick = () => {
+    const a = staff()[+b.dataset.reset];
+    $("staffUsername").value = a.username;
+    $("staffPassword").focus();
+    show("staff");
+    $("staffPassword").placeholder = "Enter replacement password";
+  });
+  document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+}
+
+$("saveStaff").onclick = () => {
+  const username = $("staffUsername").value.trim(), password = $("staffPassword").value;
+  if (!username || !password) { toast("Enter a username and password."); return; }
+  if (username.toLowerCase() === ADMIN_USERNAME.toLowerCase()) { toast("That username is reserved for the administrator."); return; }
+  const a = staff(), i = a.findIndex(x => x.username.toLowerCase() === username.toLowerCase());
+  if (i >= 0) { a[i] = { username, password }; } else { a.push({ username, password }); }
+  write(STAFF_KEY, a);
+  $("staffUsername").value = "";
+  $("staffPassword").value = "";
+  setPasswordVisibility("staffPassword", "toggleStaffPassword", false);
+  render();
+  toast("Staff credentials saved & synced immediately.");
+};
+$("signIn").onclick = login;
+setupPasswordToggle("adminPass", "toggleAdminPassword");
+setupPasswordToggle("staffPassword", "toggleStaffPassword");
+$("adminPass").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("adminUser").addEventListener("keydown", e => { if (e.key === "Enter") $("adminPass").focus(); });
+$("logout").onclick = () => { $("shell").style.display = "none"; $("loginScreen").style.display = "grid"; $("adminPass").value = ""; setPasswordVisibility("adminPass", "toggleAdminPassword", false); };
+document.querySelectorAll(".nav button").forEach(b => b.onclick = () => show(b.dataset.section));
+$("openAll").onclick = () => {
+  const s = statuses();
+  PORTALS.forEach(p => s[p.file] = true);
+  saveStatuses(s);
+  render();
+  toast("All class portals are now OPEN.");
+};
+$("closeAll").onclick = () => {
+  const s = statuses();
+  PORTALS.forEach(p => s[p.file] = false);
+  saveStatuses(s);
+  render();
+  toast("All class portals are now CLOSED.");
+};
+
+// Listen for external updates (from Staff Portal admin panel or another tab)
+window.addEventListener("storage", e => {
+  if ([STAFF_KEY, STATUS_KEY, "pearls_last_sync"].includes(e.key) && $("shell").style.display === "block") render();
+});
+if (bc) bc.onmessage = () => { if ($("shell").style.display === "block") render(); };
+</script>
+</body>
+</html>
+school-admin-control-dashboard.html
+Displaying school-admin-control-dashboard.html.
