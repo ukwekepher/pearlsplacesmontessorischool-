@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearls' Place Montessori | Academic Progress Report Portal</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<style>
+:root{--navy:#173e70;--blue:#2d72b8;--sky:#eaf3fc;--gold:#e8b94e;--green:#16805a;--red:#b43c3c;--ink:#243247;--muted:#68778a;--line:#d9e1ea;--paper:#fff;--bg:#eef3f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(110deg,#173e70,#347dbd);color:#fff;padding:18px 24px;display:flex;align-items:center;gap:16px;box-shadow:0 3px 14px #173e7022}
+.logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #fff;
+    padding: 2px;
+    flex: none;
+}
+header h1{font-size:20px;margin:0 0 4px;letter-spacing:.3px}header p{margin:0;font-size:11px;opacity:.85;letter-spacing:.7px}.header-right{margin-left:auto;text-align:right;font-size:12px;opacity:.9}
+.wrap{max-width:1440px;margin:22px auto;padding:0 18px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+button,.file-btn{border:0;border-radius:9px;padding:11px 15px;font-weight:700;font-size:12px;cursor:pointer;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,.file-btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.primary{background:var(--navy);color:#fff}.success{background:var(--green);color:#fff}.gold{background:var(--gold);color:#27364a}.soft{background:#e2ebf5;color:#23446d}.danger{background:var(--red);color:#fff}.outline{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.notice{background:#fff;border:1px solid #d5e1ed;border-radius:10px;padding:12px 15px;font-size:12px;color:#53657b;margin-bottom:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:16px;box-shadow:0 5px 20px #203c5b08}
+.section-title{font-size:14px;color:var(--navy);font-weight:800;letter-spacing:.4px;text-transform:uppercase;margin:0 0 15px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.field label{display:block;font-size:11px;font-weight:700;color:#58677a;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #cbd5df;border-radius:8px;padding:10px 11px;font:13px inherit;color:var(--ink);background:#fff;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #9cc8ef;border-color:#4d91cf}
+textarea{min-height:76px;resize:vertical}
+.report-head{display:none;text-align:center;padding:4px 0 8px;border-bottom:2px solid var(--navy);margin-bottom:8px}
+.print-logo{display:none;width:15mm;height:15mm;object-fit:contain;border-radius:50%;background:#fff}
+.report-head-text{flex:1;text-align:center}
+.report-head .school{font-weight:900;font-size:15px;letter-spacing:.5px;color:var(--navy)}
+.report-head .address{font-size:8px;margin:2px 0;color:#53657b}
+.report-head .report-name{font-size:11px;font-weight:900;color:#243b5b;margin-top:3px}
+.report-head .session{font-size:9px;font-weight:700;margin-top:2px;color:#173e70}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:760px}
+th,td{border:1px solid #d7e0e9;padding:8px 7px;text-align:center;vertical-align:middle}
+th{background:#e9f1f9;color:#173e70;font-weight:800}
+td:first-child,th:first-child{text-align:left}
+.category td{background:#173e70;color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.4px;text-align:left}
+.rating-cell{width:12%;font-size:11px}
+td.rating-option-cell{cursor:pointer;user-select:none}
+td.rating-option-cell:hover{background:#f3f8fe}
+.rating-radio{width:17px;height:17px;accent-color:#1c6eaa;cursor:pointer;pointer-events:auto}
+td.rating-selected{background:#dcecff !important}
+.assessment-note{font-size:11px;color:var(--muted);margin:0 0 10px}
+.comments{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px}
+.sign{padding-top:28px;border-bottom:1px solid #6b7786;text-align:center;font-size:11px;font-weight:700;color:#46566b}
+.saved-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.saved-row select{max-width:430px}
+.draft-status{align-self:center;color:#53657b;font-size:11px;padding:0 6px}
+footer{text-align:center;color:#8290a0;font-size:11px;padding:10px 0 30px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.header-right{display:none}}
+@media(max-width:560px){header{padding:14px}.grid,.comments,.signature-grid{grid-template-columns:1fr}.panel{padding:14px}.wrap{padding:0 10px}.report-head .school{font-size:16px}.toolbar button,.toolbar label{flex:1}.toolbar{gap:7px}}
+
+/* PDF / Print Compact Layout */
+.pdf-exporting .no-print,
+.pdf-exporting header,
+.pdf-exporting .toolbar,
+.pdf-exporting .notice,
+.pdf-exporting footer,
+.pdf-exporting .assessment-note{display:none!important}
+.pdf-exporting .report-head{display:flex!important;align-items:center;gap:3mm!important;position:relative!important;padding:1mm 0 2mm!important}
+.pdf-exporting .print-logo{display:block!important;width:13mm!important;height:13mm!important}
+.pdf-exporting .report-head-text{flex:1!important;text-align:center!important}
+.pdf-exporting{background:#fff!important;color:#111!important;font-size:7px!important}
+.pdf-exporting .wrap{max-width:none!important;margin:0!important;padding:2mm!important}
+.pdf-exporting .panel{border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 1.5mm!important;border-radius:0!important}
+.pdf-exporting .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.8mm 2mm!important}
+.pdf-exporting input,
+.pdf-exporting select,
+.pdf-exporting textarea{border:0!important;border-bottom:1px solid #ccc!important;border-radius:0!important;padding:1px 0!important;background:transparent!important;color:#111!important;appearance:none!important;font-size:7px!important;line-height:1.1!important}
+.pdf-exporting .field label{font-size:6px!important;margin-bottom:.3mm!important}
+.pdf-exporting .section-title{font-size:8px!important;margin:0 0 1mm!important;padding-bottom:.4mm!important}
+.pdf-exporting .table-wrap{overflow:visible!important}
+.pdf-exporting table{font-size:6.5px!important;min-width:0!important;table-layout:fixed!important}
+.pdf-exporting th,.pdf-exporting td{padding:1.5px 2px!important;border:1px solid #777!important;line-height:1.05!important}
+.pdf-exporting th{background:#e8edf2!important;font-size:6px!important}
+.pdf-exporting th:first-child,.pdf-exporting td:first-child{width:32%!important}
+.pdf-exporting .category td{background:#173e70!important;color:#fff!important;padding:1.5px 2px!important;font-size:6.5px!important}
+.pdf-exporting td.rating-selected{background:#dcecff!important}
+.pdf-exporting .rating-radio{width:9px!important;height:9px!important;margin:0!important}
+.pdf-exporting .rating-cell{width:13.6%!important}
+.pdf-exporting .comments{gap:2mm!important}
+.pdf-exporting textarea{min-height:8mm!important;height:8mm!important;resize:none!important}
+.pdf-comment-text{display:none}
+.pdf-exporting .comments textarea{display:none!important}
+.pdf-exporting .comments .pdf-comment-text{
+ display:block!important;
+ min-height:8mm;
+ padding:1px 0;
+ border-bottom:1px solid #ccc;
+ font-size:5px!important;
+ line-height:1.1!important;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ word-break:break-word;
+}
+.pdf-exporting .signature-grid{margin-top:3mm!important;gap:8mm!important}
+.pdf-exporting .sign{padding-top:5mm!important;font-size:6px!important}
+
+@page{size:A4 portrait;margin:4mm}
+@media print{
+ @page{size:A4 portrait;margin:4mm}
+ body{background:#fff;color:#111;font-size:7px}
+ header,.toolbar,.notice,.no-print,footer,.assessment-note{display:none!important}
+ .report-head{display:flex!important;align-items:center;gap:3mm!important;position:relative!important;padding:1mm 0 2mm!important}
+ .print-logo{display:block!important;width:13mm!important;height:13mm!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .report-head-text{flex:1!important;text-align:center!important}
+ .wrap{max-width:none;margin:0;padding:0}
+ .panel{border:0;box-shadow:none;padding:0;margin:0 0 1.5mm;border-radius:0;break-inside:avoid}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.8mm 2mm}
+ input,select,textarea{border:0!important;border-bottom:1px solid #ccc!important;border-radius:0!important;padding:1px 0!important;background:transparent!important;color:#111!important;appearance:none;font-size:7px;line-height:1.1}
+ .field label{font-size:6px;margin-bottom:.4mm}
+ .section-title{font-size:8px;margin:0 0 1mm;padding-bottom:.4mm}
+ .table-wrap{overflow:visible}
+ table{font-size:6.5px;min-width:0;table-layout:fixed}
+ th,td{padding:1px 2px;border:1px solid #777;line-height:1.05}
+ th{background:#e8edf2!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:6px}
+ th:first-child,td:first-child{width:32%}
+ .category td{background:#173e70!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:1px 2px;font-size:6.5px}
+ td.rating-selected{background:#dcecff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .rating-radio{-webkit-appearance:checkbox!important;appearance:checkbox!important;width:9px;height:9px;margin:0;accent-color:#1c6eaa;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .rating-cell{width:13.6%}
+ .comments{gap:2mm}
+ textarea{min-height:8mm;height:8mm;resize:none}
+ .signature-grid{margin-top:3mm;gap:8mm}
+ .sign{padding-top:5mm;font-size:6px}
+}
+</style>
+</head>
+<body>
+<header>
+<img src="../data/logo.jpeg" alt="Pearls' Place Montessori School Logo" class="logo" onerror="this.style.display='none'">
+  <div><h1>PEARLS' PLACE MONTESSORI SCHOOL</h1><p>PUPILS ACADEMIC PROGRESS REPORT PORTAL</p></div>
+  <div class="header-right">Montessori School<br>Ibeju-Lekki, Lagos</div>
+</header>
+<div class="wrap" id="reportContainer">
+  <div class="toolbar no-print">
+    <button class="primary" onclick="saveBrowser()">💾 Save in Browser</button>
+    <button class="soft" onclick="loadBrowser()">↻ Load Saved Report</button>
+    <button class="soft" onclick="chooseSaveFolder()">📁 Choose Folder</button>
+    <button class="success" onclick="saveToChosenFolder()">💾 Save to Folder</button>
+    <button class="outline" onclick="downloadBackup()">⬇ Save to Device</button>
+  
+    <button class="soft" onclick="openReportForUpdate()">📂 Open File to Update</button>
+    <button id="updateFileButton" class="gold" onclick="updateDeviceFile()" disabled>↻ Update & Save File</button>
+    <label class="file-btn soft" for="restoreFile">📂 Load from Device</label><input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
+
+    
+    <button class="soft" onclick="exportCSV()">▤ Export CSV</button>
+    <button class="danger" onclick="clearForm()">✕ New / Clear</button>
+    <span id="saveFolderStatus" class="draft-status" role="status" aria-live="polite">No folder selected</span>
+    <span id="updateFileStatus" class="draft-status" role="status" aria-live="polite">No file open for updating</span>
+    <span id="draftStatus" class="draft-status" role="status" aria-live="polite">Automatic saving is on</span>
+  </div>
+  <div class="notice no-print">Your latest changes and ticks are automatically saved in this browser and preserved when saved or uploaded back. Use <b>Download PDF</b> for an instant PDF file, or <b>Print PDF</b> to print directly.</div>
+
+  <div class="report-head">
+    <img src="../data/logo.jpeg" alt="Pearls' Place Montessori School Logo" class="print-logo">
+    <div class="report-head-text">
+      <div class="school">PEARLS' PLACE MONTESSORI SCHOOL</div>
+      <div class="address">Ibeju-Lekki, Lagos</div>
+      <div class="report-name" id="reportTitle">FIRST TERM ACADEMIC PROGRESS REPORT</div>
+      <div class="session" id="sessionHeading">2026/2027 ACADEMIC SESSION</div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2 class="section-title">Pupil Information</h2>
+    <div class="grid">
+      <div class="field"><label>PUPIL NAME</label><input id="pupilName" placeholder="Enter pupil's full name"></div>
+      <div class="field"><label>SEX</label><select id="sex"><option value="">Select sex</option><option>Male</option><option>Female</option></select></div>
+      <div class="field"><label>ADMISSION NUMBER</label><input id="admission" value="PPMS/021/0" placeholder="Admission number"></div>
+      <div class="field"><label>DATE OF BIRTH</label><input id="dob" type="date"></div>
+      <div class="field"><label>AGE</label><input id="age" placeholder="e.g. 3 years"></div>
+      <div class="field"><label>CLASS</label><input id="className" value="PRE-NURSERY" placeholder="Class"></div>
+      <div class="field"><label>TIMES SCHOOL OPENED</label><input id="timesOpened" type="number" min="0" placeholder="Number of school days"></div>
+      <div class="field"><label>NEXT SESSION BEGINS</label><input id="nextSession" placeholder="e.g. 11th January, 2027"></div>
+      <div class="field"><label>CLASS INSTRUCTOR</label><input id="instructor" value="MRS. OKEKE"></div>
+      <div class="field"><label>TIMES PRESENT</label><input id="timesPresent" type="number" min="0" placeholder="Days present"></div>
+      <div class="field"><label>TIMES ABSENT</label><input id="timesAbsent" type="number" min="0" placeholder="Days absent"></div>
+      <div class="field"><label>REPORT TERM</label><select id="term" onchange="updateHeading()"><option>First Term</option><option>Second Term</option><option>Third Term</option></select></div>
+      <div class="field"><label>ACADEMIC SESSION</label><input id="session" value="2026/2027" oninput="updateHeading()"></div>
+      <div class="field"><label>REPORT DATE</label><input id="reportDate" type="date"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Montessori Assessment</h2>
+    <p class="assessment-note">Click any box or cell to tick one rating per statement. Click a ticked box again to clear it.</p>
+    <div class="table-wrap"><table id="assessmentTable">
+      <thead><tr><th style="width:36%">ASSESSMENT AREA / SKILL</th><th class="rating-cell">Excellent at it</th><th class="rating-cell">Good, can be great</th><th class="rating-cell">Average – little effort needed</th><th class="rating-cell">Progressing</th><th class="rating-cell">Minimal Progression</th></tr></thead>
+      <tbody id="assessmentBody"></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">Teacher's Comments & Signatures</h2>
+    <div class="comments">
+      <div class="field"><label>CLASS TEACHER'S COMMENT</label><textarea id="teacherComment" placeholder="Enter class teacher's comment..."></textarea></div>
+      <div class="field"><label>HEAD OF SCHOOL'S COMMENT</label><textarea id="headComment" placeholder="Enter head of school's comment..."></textarea></div>
+    </div>
+    <div class="signature-grid">
+      <div><div class="sign">CLASS TEACHER'S SIGNATURE / DATE</div></div>
+      <div><div class="sign">HEAD OF SCHOOL'S SIGNATURE / DATE</div></div>
+    </div>
+  </section>
+
+  <section class="panel no-print">
+    <h2 class="section-title">Saved Reports on This Browser</h2>
+    <div class="saved-row"><select id="savedList"><option value="">Select a saved pupil report</option></select><button class="soft" onclick="loadSelected()">Load Selected</button><button class="danger" onclick="deleteSelected()">Delete Selected</button></div>
+    <p class="assessment-note" style="margin-top:10px">Browser records remain on this device and browser. Use “Save to Device” to keep a separate backup or transfer a report to another computer.</p>
+  </section>
+  <footer class="no-print">Pearls’ Place Montessori • Student Academic Progress Report Portal</footer>
+</div>
+
+<script>
+
+const sections = [
+  ["Literacy/Verbal Reasoning/ Handwriting ", [
+    "I can sound a - z",
+    "I can spell words with three letters",
+    "I can identify and write upper and lower case letters Aa - Zz",
+    "I can identify the five vowel sounds a, e, i, o, u",
+    "I can write and identify the consonant sounds"
+  ]],
+
+  ["Numeracy/Quantitative Reasoning ", [
+    "I can perform simple addition",
+    "I can count in two's",
+    "I can identify even numbers",
+    "I can perform simple subtraction",
+    "I can count numbers (1 - 100)",
+    "I can identify odd numbers (1 - 50)",
+    "I can count and write in words (1 - 10)"
+  ]],
+
+  ["Nursery Science/Computer/ Food & Nutrition ", [
+    "I can mention the main parts of a computer",
+    "I can define a computer",
+    "I can mention the uses of water",
+    "I can define habitat",
+    "I can mention the five sense organs",
+    "I can define energy"
+  ]],
+
+  ["Physical/ Personal Development/ Health Habits ", [
+    "I can introduce myself",
+    "I can mention simple ways of taking care of my body",
+    "I can mention animals that live both on land and sea",
+    "I can define exercise",
+    "I can give some examples of exercise",
+    "I know the meaning of compost",
+    "I can mention the uses of compost",
+    "I can mention reasons why we eat food"
+  ]],
+
+  ["Social Habits/ Civic/ Creativity ", [
+    "I can draw and colour the Nigerian flag",
+    "I can explain the meaning of public places",
+    "I can say the meaning of responsibility",
+    "I can mention some responsibilities at home",
+    "I can draw and colour different kinds of shapes"
+  ]]
+];
+
+const ratingOptions=["Excellent at it","Good, can be great","Average – little effort needed","Progressing","Minimal Progression"];
+const DRAFT_STORAGE_KEY="pearlsLatestDraft_v1";
+let draftSaveTimer;
+let selectedSaveDirectory=null;
+let updateFileHandle=null;
+
+// Normalize dashes and whitespace so uploaded JSON files ALWAYS match ticks accurately
+function norm(str){
+ return String(str||"").replace(/[\u2010-\u2015\u2212]/g,"-").replace(/\s+/g," ").trim().toLowerCase();
+}
+
+const body=document.getElementById("assessmentBody");
+sections.forEach(([section,items],sIdx)=>{
+ const cat=document.createElement("tr");cat.className="category";cat.innerHTML=`<td colspan="6">${section}</td>`;body.appendChild(cat);
+ items.forEach((item,iIdx)=>{
+  const tr=document.createElement("tr");
+  const td=document.createElement("td");td.textContent=item;tr.appendChild(td);
+  const stableKey=`${section}|${item}`;
+  const groupName=`rating_${sIdx}_${iIdx}`;
+  ratingOptions.forEach((option,oIdx)=>{
+   const cell=document.createElement("td");
+   cell.className="rating-option-cell";
+   const radio=document.createElement("input");
+   radio.type="checkbox";
+   radio.className="rating-radio";
+   radio.name=groupName;
+   radio.dataset.key=stableKey;
+   radio.dataset.normKey=norm(stableKey);
+   radio.dataset.normVal=norm(option);
+   radio.dataset.colIndex=String(oIdx);
+   radio.value=option;
+   radio.setAttribute("aria-label",`${item}: ${option}`);
+   cell.appendChild(radio);
+   tr.appendChild(cell);
+  });
+  body.appendChild(tr);
+ });
+});
+
+function selectRatingCheckbox(checkbox, forceState){
+ const nextState = typeof forceState === "boolean" ? forceState : checkbox.checked;
+ const targetNormKey = checkbox.dataset.normKey;
+ document.querySelectorAll(".rating-radio").forEach(r=>{
+  if(r.dataset.normKey === targetNormKey){
+   r.checked = (r === checkbox) ? nextState : false;
+  }
+ });
+ syncRatingHighlights();
+ scheduleDraftSave();
+}
+
+// Allow clicking anywhere inside the rating cell to toggle the tick cleanly
+body.addEventListener("click",event=>{
+ const cell=event.target.closest("td.rating-option-cell");
+ if(!cell)return;
+ const checkbox=cell.querySelector(".rating-radio");
+ if(!checkbox)return;
+ if(event.target !== checkbox){
+  selectRatingCheckbox(checkbox, !checkbox.checked);
+ }
+});
+
+body.addEventListener("change",event=>{
+ const target=event.target;
+ if(!(target instanceof HTMLInputElement)||!target.classList.contains("rating-radio"))return;
+ selectRatingCheckbox(target, target.checked);
+});
+
+function fields(){
+ return [...document.querySelectorAll("input,select,textarea")]
+  .filter(e=>!e.classList.contains("rating-radio")&&e.id&&e.type!=="file"&&e.id!=="savedList")
+  .reduce((o,e)=>(o[e.id]=e.value,o),{});
+}
+
+function collect(){
+ return {
+  fields:fields(),
+  ratings:[...document.querySelectorAll(".rating-radio:checked")].map(e=>({
+   key:e.dataset.key,
+   value:e.value,
+   colIndex:Number(e.dataset.colIndex)
+  }))
+ };
+}
+
+function apply(data){
+ if(!data)return;
+ Object.entries(data.fields||{}).forEach(([id,v])=>{
+  const e=document.getElementById(id);
+  if(e&&e.type!=="file"&&id!=="savedList")e.value=v;
+ });
+
+ // Clear all ticks first
+ const allCheckboxes=[...document.querySelectorAll(".rating-radio")];
+ allCheckboxes.forEach(e=>e.checked=false);
+
+ // Restore ticks with normalized key + value matching (and column fallback)
+ (data.ratings||[]).forEach(r=>{
+  if(!r||!r.key)return;
+  const nk=norm(r.key);
+  const nv=norm(r.value);
+  let match=allCheckboxes.find(x=>x.dataset.normKey===nk && x.dataset.normVal===nv);
+  if(!match && typeof r.colIndex==="number"){
+   match=allCheckboxes.find(x=>x.dataset.normKey===nk && Number(x.dataset.colIndex)===r.colIndex);
+  }
+  if(match){
+   // Ensure only one checkbox per row is ticked
+   allCheckboxes.forEach(x=>{if(x.dataset.normKey===nk)x.checked=false;});
+   match.checked=true;
+  }
+ });
+
+ syncRatingHighlights();
+ updateHeading();
+ saveDraft();
+}
+
+function syncRatingHighlights(){
+ document.querySelectorAll(".rating-radio").forEach(radio=>{
+  const cell=radio.closest("td");
+  if(cell)cell.classList.toggle("rating-selected",radio.checked);
+ });
+}
+
+function setDraftStatus(message){
+ const status=document.getElementById("draftStatus");
+ if(status)status.textContent=message;
+}
+
+function saveDraft(){
+ try{
+  localStorage.setItem(DRAFT_STORAGE_KEY,JSON.stringify(collect()));
+  setDraftStatus("All changes & ticks saved automatically.");
+ }catch(error){
+  console.error("Could not save the latest report draft.",error);
+  setDraftStatus("Automatic save failed. Use Save in Browser or Save to Device.");
+ }
+}
+
+function restoreDraft(){
+ try{
+  const saved=localStorage.getItem(DRAFT_STORAGE_KEY);
+  if(!saved)return;
+  const data=JSON.parse(saved);
+  if(!data||typeof data!=="object"||!data.fields||typeof data.fields!=="object")throw new Error("Invalid saved draft");
+  apply(data);
+  setDraftStatus("Restored your latest saved report.");
+ }catch(error){
+  console.error("Could not restore the latest report draft.",error);
+  setDraftStatus("Could not restore the last saved report.");
+ }
+}
+
+function scheduleDraftSave(){
+ setDraftStatus("Saving changes…");
+ clearTimeout(draftSaveTimer);
+ draftSaveTimer=setTimeout(saveDraft,250);
+}
+
+function handleDraftEdit(event){
+ const target=event.target;
+ if(!(target instanceof HTMLElement)||!target.matches("input,select,textarea")||target.type==="file"||target.id==="savedList"||target.id==="restoreFile"||target.classList.contains("rating-radio"))return;
+ scheduleDraftSave();
+}
+document.addEventListener("input",handleDraftEdit);
+document.addEventListener("change",handleDraftEdit);
+window.addEventListener("pagehide",()=>{clearTimeout(draftSaveTimer);saveDraft();});
+
+function key(){
+ const f=fields();
+ return [f.admission||"NO-ID",f.session||"SESSION",f.term||"TERM"].join("_");
+}
+function records(){
+ try{return JSON.parse(localStorage.getItem("pearlsReports")||"{}")}catch(e){return {}}
+}
+function saveBrowser(){
+ const d=collect(),k=key(),r=records();
+ r[k]=d;
+ localStorage.setItem("pearlsReports",JSON.stringify(r));
+ saveDraft();
+ refreshSaved(k);
+ alert("Report and all ticks saved in this browser.");
+}
+function refreshSaved(selected=""){
+ const r=records(),s=document.getElementById("savedList");
+ s.innerHTML='<option value="">Select a saved pupil report</option>';
+ Object.keys(r).sort().forEach(k=>{
+  const o=document.createElement("option");
+  o.value=k;
+  o.textContent=(r[k].fields.pupilName||"Unnamed pupil")+" — "+k;
+  s.appendChild(o);
+ });
+ if(selected)s.value=selected;
+}
+function loadBrowser(){
+ const k=key(),r=records();
+ if(!r[k]){alert("No browser-saved report matches this admission number, session and term.");return}
+ apply(r[k]);
+}
+function loadSelected(){
+ const k=document.getElementById("savedList").value;
+ if(!k)return alert("Choose a saved report first.");
+ apply(records()[k]);
+}
+function deleteSelected(){
+ const k=document.getElementById("savedList").value;
+ if(!k)return alert("Choose a saved report first.");
+ if(!confirm("Delete this saved report from this browser?"))return;
+ const r=records();
+ delete r[k];
+ localStorage.setItem("pearlsReports",JSON.stringify(r));
+ refreshSaved();
+ alert("Saved report deleted.");
+}
+
+async function chooseSaveFolder(){
+ if(!window.showDirectoryPicker){
+  document.getElementById("saveFolderStatus").textContent="Folder selection unavailable";
+  alert("Folder selection is not supported in this browser. Use Save to Device to download the report.");
+  return;
+ }
+ try{
+  selectedSaveDirectory=await window.showDirectoryPicker({mode:"readwrite"});
+  document.getElementById("saveFolderStatus").textContent=`Selected folder: ${selectedSaveDirectory.name}`;
+ }catch(error){
+  if(error&&error.name==="AbortError")return;
+  console.error("Could not select a report folder.",error);
+  alert("A folder could not be selected. Please try again.");
+ }
+}
+
+async function saveToChosenFolder(){
+ if(!selectedSaveDirectory){
+  alert("Choose a folder first, then select Save to Folder.");
+  return;
+ }
+ const data=backupData();
+ saveDraft();
+ const filename=reportFilename(data.fields||{},"json");
+ try{
+  const file=await selectedSaveDirectory.getFileHandle(filename,{create:true});
+  const writable=await file.createWritable();
+  await writable.write(new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"}));
+  await writable.close();
+  alert(`Report saved to the selected folder as ${filename}.`);
+ }catch(error){
+  console.error("Could not save report to the selected folder.",error);
+  alert("The report could not be saved to the selected folder. Choose the folder again and retry.");
+ }
+}
+
+async function openReportForUpdate(){
+ if(!window.showOpenFilePicker){
+  alert("Opening a report for direct updating is not supported in this browser. Use Load from Device, then save an updated copy with Save to Device.");
+  return;
+ }
+ try{
+  const [handle]=await window.showOpenFilePicker({
+   multiple:false,
+   types:[{description:"Pearls' Place report backup",accept:{"application/json":[".json"]}}]
+  });
+  const data=JSON.parse(await (await handle.getFile()).text());
+  if(!data||typeof data!=="object"||!data.fields||typeof data.fields!=="object"||(data.ratings!==undefined&&!Array.isArray(data.ratings))){
+   throw new Error("Invalid report backup structure.");
+  }
+  apply(data);
+  updateFileHandle=handle;
+  document.getElementById("updateFileButton").disabled=false;
+  document.getElementById("updateFileStatus").textContent=`Opened for editing: ${handle.name}`;
+  alert("Report opened. Edit it, then click Update & Save File to overwrite this backup.");
+ }catch(error){
+  if(error&&error.name==="AbortError")return;
+  console.error("Could not open the report backup for updating.",error);
+  alert("The report could not be opened for updating. Check the file and allow write access.");
+ }
+}
+
+async function updateDeviceFile(){
+ if(!updateFileHandle){
+  alert("Open a report with Open File to Update first.");
+  return;
+ }
+ try{
+  let permission=await updateFileHandle.queryPermission({mode:"readwrite"});
+  if(permission!=="granted")permission=await updateFileHandle.requestPermission({mode:"readwrite"});
+  if(permission!=="granted")throw new Error("Write permission was not granted.");
+  const writable=await updateFileHandle.createWritable();
+  const data=backupData();
+  saveDraft();
+  await writable.write(new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"}));
+  await writable.close();
+  document.getElementById("updateFileStatus").textContent=`Updated: ${updateFileHandle.name}`;
+  alert(`Updated and saved ${updateFileHandle.name}.`);
+ }catch(error){
+  console.error("Could not update the selected report file.",error);
+  alert("The file could not be updated. Reopen it with Open File to Update and try again.");
+ }
+}
+
+function backupData(){
+ const data=collect();
+ data.version=2;
+ data.savedAt=new Date().toISOString();
+ data.school="Pearls' Place Montessori";
+ return data;
+}
+
+function downloadBackup(){
+ const data=backupData();
+ saveDraft();
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+ const f=data.fields||{};
+ downloadBlob(blob,reportFilename(f,"json"));
+ alert("The report backup was downloaded to your device.");
+}
+
+function restoreBackup(ev){
+ const file=ev.target.files[0];
+ if(!file)return;
+ if(!file.name || !file.name.toLowerCase().endsWith(".json")){
+  ev.target.value="";
+  alert("Please choose a JSON report backup file.");
+  return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!data || typeof data !== "object" || !data.fields || typeof data.fields !== "object"){
+    throw new Error("Invalid report structure");
+   }
+   apply(data);
+   alert("Report and ticks loaded successfully.");
+  }catch(e){alert("This backup file is not a valid Pearls' Place report.");}
+ };
+ reader.onerror=()=>alert("The backup file could not be read.");
+ reader.readAsText(file,"UTF-8");
+ ev.target.value="";
+}
+
+function downloadBlob(blob,name){
+ if(!blob || !name)throw new Error("Download data is missing.");
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=name;
+ a.style.display="none";
+ document.body.appendChild(a);
+ try{a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);}
+}
+
+function reportFilename(f,extension){
+ const pupil=safeName(f.pupilName||"Pupil");
+ const admission=safeName(f.admission||"NoAdmission");
+ const term=safeName(f.term||"Report");
+ const session=safeName(f.session||"Session");
+ return `Pearls_Report_${pupil}_${admission}_${term}_${session}.${extension}`;
+}
+function safeName(s){return String(s).replace(/[^a-z0-9_-]/gi,"_").slice(0,50)}
+
+function createPDFCommentText(){
+ return [...document.querySelectorAll(".comments textarea")].map(textarea=>{
+  const comment=document.createElement("div");
+  comment.className="pdf-comment-text";
+  comment.textContent=textarea.value;
+  textarea.insertAdjacentElement("afterend",comment);
+  return comment;
+ });
+}
+
+// Direct one-click PDF Download with fallback to Print dialog
+async function directDownloadPDF(){
+ saveDraft();
+ updateHeading();
+ const f=fields();
+ const filename=reportFilename(f,"pdf");
+ if(typeof html2pdf === "undefined"){
+  printPDF();
+  return;
+ }
+ const container=document.getElementById("reportContainer");
+ const pdfComments=createPDFCommentText();
+ document.body.classList.add("pdf-exporting");
+ setDraftStatus("Generating PDF file…");
+ let fallbackToPrint=false;
+ try{
+  await html2pdf().set({
+   margin: [4, 4, 4, 4],
+   filename: filename,
+   image: { type: "jpeg", quality: 0.98 },
+   html2canvas: { scale: 2, useCORS: true, logging: false },
+   jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+  }).from(container).save();
+  setDraftStatus("PDF downloaded.");
+ }catch(err){
+  console.error("Direct PDF generation failed, falling back to print:", err);
+  fallbackToPrint=true;
+ }finally{
+  pdfComments.forEach(comment=>comment.remove());
+  document.body.classList.remove("pdf-exporting");
+ }
+ if(fallbackToPrint)printPDF();
+}
+
+function printPDF(){
+ saveDraft();
+ updateHeading();
+ const f=fields();
+ const previousTitle=document.title;
+ document.title=reportFilename(f,"pdf").replace(/\.pdf$/,"");
+ const restoreTitle=()=>{document.title=previousTitle;window.removeEventListener("afterprint",restoreTitle)};
+ window.addEventListener("afterprint",restoreTitle);
+ setTimeout(()=>window.print(),50);
+}
+
+function csvEscape(v){return '"'+String(v??"").replace(/"/g,'""')+'"';}
+function exportCSV(){
+ const d=collect();
+ const rows=[["PEARLS' PLACE MONTESSORI — ACADEMIC PROGRESS REPORT"],["Pupil Name",d.fields.pupilName],["Sex",d.fields.sex],["Admission Number",d.fields.admission],["Date of Birth",d.fields.dob],["Age",d.fields.age],["Class",d.fields.className],["Academic Session",d.fields.session],["Term",d.fields.term],["Times School Opened",d.fields.timesOpened],["Times Present",d.fields.timesPresent],["Times Absent",d.fields.timesAbsent],[],["Assessment Area","Skill","Rating"]];
+ d.ratings.forEach(r=>{const p=r.key.split("|");rows.push([p[0],p[1],r.value])});
+ rows.push([],["Class Teacher's Comment",d.fields.teacherComment],["Head of School's Comment",d.fields.headComment]);
+ const csv=rows.map(row=>row.map(csvEscape).join(",")).join("\r\n");
+ downloadBlob(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),reportFilename(d.fields,"csv"));
+ alert("The CSV file was downloaded to your device.");
+}
+
+function clearForm(){
+ if(!confirm("Clear the current form? Save first if you need to keep this report."))return;
+ document.querySelectorAll("input,textarea").forEach(e=>{
+  if(e.type==="checkbox"||e.type==="file")return;
+  if(e.id==="session")e.value="2026/2027";
+  else if(e.id==="admission")e.value="PPMS/021/0";
+  else if(e.id==="className")e.value="PRE-NURSERY";
+  else if(e.id==="instructor")e.value="MRS. OKEKE";
+  else if(e.id==="reportDate")e.value=new Date().toISOString().slice(0,10);
+  else e.value="";
+ });
+ document.querySelectorAll("select").forEach(e=>{
+  if(e.id!=="savedList")e.selectedIndex=0;
+ });
+ document.querySelectorAll(".rating-radio").forEach(e=>e.checked=false);
+ syncRatingHighlights();
+ updateHeading();
+ saveDraft();
+}
+
+function updateHeading(){
+ const f=document.getElementById("session").value||"2026/2027";
+ const sessionHeading=document.getElementById("sessionHeading");
+ if(sessionHeading)sessionHeading.textContent=f+" ACADEMIC SESSION";
+ const term=document.getElementById("term");
+ const reportTitle=document.getElementById("reportTitle");
+ if(reportTitle&&term)reportTitle.textContent=term.value.toUpperCase()+" ACADEMIC PROGRESS REPORT";
+}
+
+document.getElementById("reportDate").value=new Date().toISOString().slice(0,10);
+restoreDraft();
+updateHeading();
+refreshSaved();
+</script>
+<script src="result-view-loader.js"></script>
+</body>
+</html>
