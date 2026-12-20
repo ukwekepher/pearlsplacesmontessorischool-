@@ -1,0 +1,163 @@
+
+{
+  "studentName": "Izuchukwu Chineye",
+  "admission": "PPMS/21/109",
+  "className": "Primary Two",
+  "gender": "Female",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "100",
+  "daysAbsent": "0",
+  "classTeacher": "May Ndubuisi Ezekiel",
+  "headTeacher": "May Ndubuisi Ezekiel",
+  "classComment": "Chinnyere is an outstanding pupil. She grasps concepts quickly, participates actively in class, and always completes her work neatly and on time.",
+  "headComment": "A Good Result, Keep it up!",
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "ca1": "17",
+      "ca2": "16",
+      "exam": "49"
+    },
+    {
+      "name": "English Language",
+      "ca1": "19",
+      "ca2": "16",
+      "exam": "56"
+    },
+    {
+      "name": "Cultural & Creative Arts",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "60"
+    },
+    {
+      "name": "Pre-vocational Studies",
+      "ca1": "19",
+      "ca2": "20",
+      "exam": "59"
+    },
+    {
+      "name": "History",
+      "ca1": "20",
+      "ca2": "15",
+      "exam": "53"
+    },
+    {
+      "name": "Basic Science",
+      "ca1": "19",
+      "ca2": "17",
+      "exam": "60"
+    },
+    {
+      "name": "I.C.T",
+      "ca1": "20",
+      "ca2": "18",
+      "exam": "60"
+    },
+    {
+      "name": "Yoruba",
+      "ca1": "18",
+      "ca2": "18",
+      "exam": "60"
+    },
+    {
+      "name": "C.R.S.",
+      "ca1": "16",
+      "ca2": "18",
+      "exam": "53"
+    },
+    {
+      "name": "Civic Education",
+      "ca1": "16",
+      "ca2": "18",
+      "exam": "57"
+    },
+    {
+      "name": "Quantitative Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "60"
+    },
+    {
+      "name": "Hand Writing",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "55"
+    },
+    {
+      "name": "Social Studies",
+      "ca1": "18",
+      "ca2": "18",
+      "exam": "60"
+    },
+    {
+      "name": "Verbal Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "58"
+    },
+    {
+      "name": "P.H.E.",
+      "ca1": "16",
+      "ca2": "20",
+      "exam": "59"
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "5"
+    },
+    {
+      "name": "Honesty",
+      "rating": "4"
+    },
+    {
+      "name": "Neatness",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "4"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "4"
+    },
+    {
+      "name": "Self-control",
+      "rating": "4"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "4"
+    },
+    {
+      "name": "Initiative",
+      "rating": "4"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "4"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "4"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "4"
+    }
+  ]
+}

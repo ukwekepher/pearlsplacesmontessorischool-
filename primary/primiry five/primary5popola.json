@@ -1,0 +1,162 @@
+{
+  "studentName": "POPOOLA AISHA",
+  "admission": "PPMS/21/115",
+  "className": "GRADE 5",
+  "gender": "Female",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "100",
+  "daysAbsent": "0",
+  "classTeacher": "Miss Vera",
+  "headTeacher": "May Ndubuisi Ezekiel",
+  "classComment": "AISHA is a cooperative and well-behaved pupil who works harmoniously with others and responds very well to correction. However, she needs to improve her concentration, which will lead to greater academic performance, especially in Mathematics.",
+  "headComment": "A Good Result, keep it up!",
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "50"
+    },
+    {
+      "name": "English Language",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "50"
+    },
+    {
+      "name": "Cultural & Creative Arts",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "Pre-vocational Studies",
+      "ca1": "20",
+      "ca2": "18",
+      "exam": "55"
+    },
+    {
+      "name": "History",
+      "ca1": "12",
+      "ca2": "12",
+      "exam": "48"
+    },
+    {
+      "name": "Basic Science",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "50"
+    },
+    {
+      "name": "I.C.T",
+      "ca1": "18",
+      "ca2": "15",
+      "exam": "50"
+    },
+    {
+      "name": "Yoruba",
+      "ca1": "12",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "C.R.S.",
+      "ca1": "18",
+      "ca2": "18",
+      "exam": "50"
+    },
+    {
+      "name": "Civic Education",
+      "ca1": "20",
+      "ca2": "15",
+      "exam": "55"
+    },
+    {
+      "name": "Quantitative Reasoning",
+      "ca1": "15",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "Hand Writing",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "58"
+    },
+    {
+      "name": "Social Studies",
+      "ca1": "12",
+      "ca2": "12",
+      "exam": "55"
+    },
+    {
+      "name": "Verbal Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "60"
+    },
+    {
+      "name": "P.H.E.",
+      "ca1": "18",
+      "ca2": "18",
+      "exam": "50"
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "4"
+    },
+    {
+      "name": "Honesty",
+      "rating": "4"
+    },
+    {
+      "name": "Neatness",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "4"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "4"
+    },
+    {
+      "name": "Self-control",
+      "rating": "4"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "4"
+    },
+    {
+      "name": "Initiative",
+      "rating": "4"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "4"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "4"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "4"
+    }
+  ]
+}

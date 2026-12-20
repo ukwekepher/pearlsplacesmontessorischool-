@@ -1,0 +1,168 @@
+{
+  "studentName": "\tANUCHI MARVELOUS",
+  "admission": "PPMS/21/167",
+  "className": "primary 5",
+  "gender": "Female",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "100",
+  "daysAbsent": "",
+  "classTeacher": "Miss Vera",
+  "headTeacher": "May Ndubuisi Ezekiel",
+  "classComment": "MARVELOUS is an emerging pupil whose abilities are beginning to shine. More practice will bring greater improvement.",
+  "headComment": "A Result Keep it up!",
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "English Language",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Cultural & Creative Arts",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Phonics / Literacy",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Pre-vocational Studies",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "History",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Basic Science",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "R.E.",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Mathematics (Practical)",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "C.R.S.",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Civic Education",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Quantitative Reasoning",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Basic Science / Technology",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Social Studies",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "Verbal Reasoning",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    },
+    {
+      "name": "P.H.E.",
+      "ca1": "",
+      "ca2": "",
+      "exam": ""
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "4"
+    },
+    {
+      "name": "Honesty",
+      "rating": "4"
+    },
+    {
+      "name": "Neatness",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "4"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "4"
+    },
+    {
+      "name": "Self-control",
+      "rating": "4"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "4"
+    },
+    {
+      "name": "Initiative",
+      "rating": "4"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "4"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "4"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "4"
+    }
+  ]
+}

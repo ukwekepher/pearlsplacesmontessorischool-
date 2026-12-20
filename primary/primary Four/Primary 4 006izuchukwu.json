@@ -1,0 +1,162 @@
+{
+  "studentName": "AMARACHI IZUCHUKWU",
+  "admission": "PPMS/21/072",
+  "className": "Primary4",
+  "gender": "Female",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "98",
+  "daysAbsent": "2",
+  "classTeacher": " Miss Vera",
+  "headTeacher": "May Ndubuisi Ezekiel",
+  "classComment": "AMARACHI is a brilliant, determined, and focused pupil who shows admirable perseverance and a genuine passion for learning. And she approaches tasks in class activities with confidence. Please keep it up!",
+  "headComment": "A good result, keep it up.",
+  "subjects": [
+    {
+      "name": "MATHEMATICS",
+      "ca1": "15",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "ENGLISH",
+      "ca1": "20",
+      "ca2": "18",
+      "exam": "50"
+    },
+    {
+      "name": "CCA",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "58"
+    },
+    {
+      "name": "PVS",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "HISTORY",
+      "ca1": "20",
+      "ca2": "18",
+      "exam": "55"
+    },
+    {
+      "name": "BASIC SCIENCE",
+      "ca1": "20",
+      "ca2": "18",
+      "exam": "50"
+    },
+    {
+      "name": "ICT",
+      "ca1": "20",
+      "ca2": "18",
+      "exam": "50"
+    },
+    {
+      "name": "YORUBA",
+      "ca1": "12",
+      "ca2": "20",
+      "exam": "58"
+    },
+    {
+      "name": "CRS",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "60"
+    },
+    {
+      "name": "CIVIC EDUCATION",
+      "ca1": "20",
+      "ca2": "18",
+      "exam": "58"
+    },
+    {
+      "name": "QUANTITATIVE REASONING",
+      "ca1": "18",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "SOCIAL STUDIES",
+      "ca1": "18",
+      "ca2": "20",
+      "exam": "58"
+    },
+    {
+      "name": "VERBAL REASONING",
+      "ca1": "18",
+      "ca2": "20",
+      "exam": "55"
+    },
+    {
+      "name": "HANDWRITING",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "55"
+    },
+    {
+      "name": "PHE",
+      "ca1": "18",
+      "ca2": "20",
+      "exam": "50"
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "4"
+    },
+    {
+      "name": "Honesty",
+      "rating": "4"
+    },
+    {
+      "name": "Neatness",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "3"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "4"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "3"
+    },
+    {
+      "name": "Self-control",
+      "rating": "4"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "4"
+    },
+    {
+      "name": "Initiative",
+      "rating": "4"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "4"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "4"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "4"
+    }
+  ]
+}

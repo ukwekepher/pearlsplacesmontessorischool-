@@ -1,0 +1,162 @@
+{
+  "studentName": "OGHENEOVO TREASURE",
+  "admission": "PPMS/21/159",
+  "className": "GRADE 4",
+  "gender": "Female",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "99",
+  "daysAbsent": "1",
+  "classTeacher": " Miss Vera",
+  "headTeacher": "May Ndubuisi Ezekiel ",
+  "classComment": "TREASURE is improving steadily, but she needs to ask questions more often and practise regularly at home, especially in Mathematics.",
+  "headComment": " A Good Result. Keep it up!",
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "ca1": "12",
+      "ca2": "12",
+      "exam": "47"
+    },
+    {
+      "name": "English Language",
+      "ca1": "14",
+      "ca2": "12",
+      "exam": "48"
+    },
+    {
+      "name": "Cultural & Creative Arts",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "40"
+    },
+    {
+      "name": "Pre-vocational Studies",
+      "ca1": "18",
+      "ca2": "15",
+      "exam": "50"
+    },
+    {
+      "name": "History",
+      "ca1": "20",
+      "ca2": "15",
+      "exam": "45"
+    },
+    {
+      "name": "Basic Science",
+      "ca1": "15",
+      "ca2": "12",
+      "exam": "45"
+    },
+    {
+      "name": "I.C.T",
+      "ca1": "12",
+      "ca2": "15",
+      "exam": "45"
+    },
+    {
+      "name": "Hand Writing",
+      "ca1": "14",
+      "ca2": "15",
+      "exam": "56"
+    },
+    {
+      "name": "C.R.S.",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "45"
+    },
+    {
+      "name": "Civic Education",
+      "ca1": "15",
+      "ca2": "12",
+      "exam": "50"
+    },
+    {
+      "name": "Quantitative Reasoning",
+      "ca1": "18",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "Yoruba",
+      "ca1": "12",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "Social Studies",
+      "ca1": "12",
+      "ca2": "12",
+      "exam": "50"
+    },
+    {
+      "name": "Verbal Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "58"
+    },
+    {
+      "name": "P.H.E.",
+      "ca1": "12",
+      "ca2": "12",
+      "exam": "45"
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "4"
+    },
+    {
+      "name": "Honesty",
+      "rating": "3"
+    },
+    {
+      "name": "Neatness",
+      "rating": "3"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "3"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "3"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "3"
+    },
+    {
+      "name": "Self-control",
+      "rating": "3"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "3"
+    },
+    {
+      "name": "Initiative",
+      "rating": "4"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "3"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "4"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "4"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "studentName": "Anuchi Princess",
+  "admission": "PPMS/21/168",
+  "className": "Primary 2",
+  "gender": "Female",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "97",
+  "daysAbsent": "3",
+  "classTeacher": "May Ndubuisi Ezekiel",
+  "headTeacher": "May Ndubuisi Ezekiel",
+  "classComment": "Princess is an intelligent pupil who shows enthusiasm and interest in classroom activities. She needs to focus on her spelling and number work, with daily practice during the holidays.",
+  "headComment": "A Good Result. Keep it up!",
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "ca1": "15",
+      "ca2": "14",
+      "exam": "54"
+    },
+    {
+      "name": "English Language",
+      "ca1": "15",
+      "ca2": "20",
+      "exam": "54"
+    },
+    {
+      "name": "Cultural & Creative Arts",
+      "ca1": "18",
+      "ca2": "16",
+      "exam": "56"
+    },
+    {
+      "name": "Pre-vocational Studies",
+      "ca1": "20",
+      "ca2": "18",
+      "exam": "58"
+    },
+    {
+      "name": "History",
+      "ca1": "15",
+      "ca2": "16",
+      "exam": "51"
+    },
+    {
+      "name": "Basic Science",
+      "ca1": "19",
+      "ca2": "18",
+      "exam": "51"
+    },
+    {
+      "name": "I.C.T",
+      "ca1": "20",
+      "ca2": "17",
+      "exam": "58"
+    },
+    {
+      "name": "Hand Writing",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "54"
+    },
+    {
+      "name": "C.R.S.",
+      "ca1": "18",
+      "ca2": "16",
+      "exam": "54"
+    },
+    {
+      "name": "Civic Education",
+      "ca1": "18",
+      "ca2": "14",
+      "exam": "55"
+    },
+    {
+      "name": "Quantitative Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "56"
+    },
+    {
+      "name": "Yoruba",
+      "ca1": "13",
+      "ca2": "14",
+      "exam": "56"
+    },
+    {
+      "name": "Social Studies",
+      "ca1": "17",
+      "ca2": "17",
+      "exam": "56"
+    },
+    {
+      "name": "Verbal Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "54"
+    },
+    {
+      "name": "P.H.E.",
+      "ca1": "16",
+      "ca2": "17",
+      "exam": "58"
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "5"
+    },
+    {
+      "name": "Honesty",
+      "rating": "4"
+    },
+    {
+      "name": "Neatness",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "5"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "5"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "4"
+    },
+    {
+      "name": "Self-control",
+      "rating": "5"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "4"
+    },
+    {
+      "name": "Initiative",
+      "rating": "4"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "4"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "4"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "3"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "studentName": "Asuquo David",
+  "admission": "PPMS/21/172",
+  "className": "Primary 2",
+  "gender": "Male",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "100",
+  "daysAbsent": "0",
+  "classTeacher": "May Ndubuisi Ezekiel",
+  "headTeacher": "May Ndubuisi Ezekiel",
+  "classComment": "David is an intelligent pupil with great potential, but he needs to be monitored closely when reading. He should be encouraged to put more effort into his handwriting.",
+  "headComment": "A Good Result, keep it up!",
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "ca1": "20",
+      "ca2": "14",
+      "exam": "41"
+    },
+    {
+      "name": "English Language",
+      "ca1": "17",
+      "ca2": "19",
+      "exam": "55"
+    },
+    {
+      "name": "Cultural & Creative Arts",
+      "ca1": "17",
+      "ca2": "16",
+      "exam": "48"
+    },
+    {
+      "name": "Pre-vocational Studies",
+      "ca1": "18",
+      "ca2": "18",
+      "exam": "56"
+    },
+    {
+      "name": "History",
+      "ca1": "17",
+      "ca2": "18",
+      "exam": "40"
+    },
+    {
+      "name": "Basic Science",
+      "ca1": "19",
+      "ca2": "18",
+      "exam": "45"
+    },
+    {
+      "name": "I.C.T",
+      "ca1": "20",
+      "ca2": "16",
+      "exam": "54"
+    },
+    {
+      "name": "Hand Writing",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "50"
+    },
+    {
+      "name": "C.R.S.",
+      "ca1": "17",
+      "ca2": "17",
+      "exam": "55"
+    },
+    {
+      "name": "Civic Education",
+      "ca1": "17",
+      "ca2": "15",
+      "exam": "53"
+    },
+    {
+      "name": "Quantitative Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "49"
+    },
+    {
+      "name": "Yoruba",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "46"
+    },
+    {
+      "name": "Social Studies",
+      "ca1": "17",
+      "ca2": "20",
+      "exam": "56"
+    },
+    {
+      "name": "Verbal Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "57"
+    },
+    {
+      "name": "P.H.E.",
+      "ca1": "16",
+      "ca2": "20",
+      "exam": "51"
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "5"
+    },
+    {
+      "name": "Honesty",
+      "rating": "3"
+    },
+    {
+      "name": "Neatness",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "2"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "4"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "3"
+    },
+    {
+      "name": "Self-control",
+      "rating": "4"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "3"
+    },
+    {
+      "name": "Initiative",
+      "rating": "3"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "4"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "2"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "3"
+    }
+  ]
+}

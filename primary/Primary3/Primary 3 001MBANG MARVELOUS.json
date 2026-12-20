@@ -1,0 +1,162 @@
+{
+  "studentName": "MBANG MARVELOUS",
+  "admission": "PPMS/21/032",
+  "className": "Primary3",
+  "gender": "Female",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "98",
+  "daysAbsent": "2",
+  "classTeacher": "May Ndubuisi Ezekiel ",
+  "headTeacher": "May Ndubuisi Ezekiel ",
+  "classComment": "Marvelous is a smart and cheerful girl. She actively participates in classroom activities. She demonstrates a good attitude towards learning and has great potential for improvement.",
+  "headComment": "A good result, keep it up!\n",
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "ca1": "16",
+      "ca2": "20",
+      "exam": "41"
+    },
+    {
+      "name": "English Language",
+      "ca1": "14",
+      "ca2": "16",
+      "exam": "52"
+    },
+    {
+      "name": "Cultural & Creative Arts",
+      "ca1": "16",
+      "ca2": "20",
+      "exam": "30"
+    },
+    {
+      "name": "Pre-vocational Studies",
+      "ca1": "14",
+      "ca2": "15",
+      "exam": "49"
+    },
+    {
+      "name": "History",
+      "ca1": "16",
+      "ca2": "20",
+      "exam": "49"
+    },
+    {
+      "name": "Basic Science",
+      "ca1": "18",
+      "ca2": "10",
+      "exam": "53"
+    },
+    {
+      "name": "I.C.T",
+      "ca1": "16",
+      "ca2": "18",
+      "exam": "58"
+    },
+    {
+      "name": "Hand Writing",
+      "ca1": "18",
+      "ca2": "17",
+      "exam": "50"
+    },
+    {
+      "name": "C.R.S.",
+      "ca1": "15",
+      "ca2": "14",
+      "exam": "52"
+    },
+    {
+      "name": "Civic Education",
+      "ca1": "14",
+      "ca2": "16",
+      "exam": "52"
+    },
+    {
+      "name": "Quantitative Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "Yoruba",
+      "ca1": "12",
+      "ca2": "16",
+      "exam": "39"
+    },
+    {
+      "name": "Social Studies",
+      "ca1": "14",
+      "ca2": "11",
+      "exam": "55"
+    },
+    {
+      "name": "Verbal Reasoning",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "51"
+    },
+    {
+      "name": "P.H.E.",
+      "ca1": "16",
+      "ca2": "11",
+      "exam": "52"
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "4"
+    },
+    {
+      "name": "Honesty",
+      "rating": "4"
+    },
+    {
+      "name": "Neatness",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "4"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "4"
+    },
+    {
+      "name": "Self-control",
+      "rating": "4"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "4"
+    },
+    {
+      "name": "Initiative",
+      "rating": "4"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "4"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "4"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "4"
+    }
+  ]
+}

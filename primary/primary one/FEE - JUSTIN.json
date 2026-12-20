@@ -1,0 +1,162 @@
+{
+  "studentName": "FEE - JUSTIN",
+  "admission": "PPMS / 21 / 062",
+  "className": "Primary One",
+  "gender": "Male",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "96",
+  "daysAbsent": "4",
+  "classTeacher": "Mrs Faith Ngama",
+  "headTeacher": "May Ndubuisi Ezekiel",
+  "classComment": "JUSTIN is a bright, hardworking pupil, and he has shown noticeable improvement this term. However, he should be consistently supervised during homework.",
+  "headComment": "A Good Result. Keep It up!",
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "ca1": "10",
+      "ca2": "16",
+      "exam": "55"
+    },
+    {
+      "name": "English Language",
+      "ca1": "10",
+      "ca2": "20",
+      "exam": "55"
+    },
+    {
+      "name": "Cultural & Creative Arts",
+      "ca1": "14",
+      "ca2": "14",
+      "exam": "54"
+    },
+    {
+      "name": "Pre-vocational Studies",
+      "ca1": "16",
+      "ca2": "20",
+      "exam": "56"
+    },
+    {
+      "name": "History",
+      "ca1": "10",
+      "ca2": "14",
+      "exam": "50"
+    },
+    {
+      "name": "Basic Science",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "60"
+    },
+    {
+      "name": "I.C.T",
+      "ca1": "10",
+      "ca2": "18",
+      "exam": "60"
+    },
+    {
+      "name": "Hand Writing",
+      "ca1": "10",
+      "ca2": "10",
+      "exam": "40"
+    },
+    {
+      "name": "C.R.S.",
+      "ca1": "16",
+      "ca2": "12",
+      "exam": "59"
+    },
+    {
+      "name": "Civic Education",
+      "ca1": "15",
+      "ca2": "15",
+      "exam": "55"
+    },
+    {
+      "name": "Quantitative Reasoning",
+      "ca1": "10",
+      "ca2": "18",
+      "exam": "53"
+    },
+    {
+      "name": "Yoruba",
+      "ca1": "15",
+      "ca2": "18",
+      "exam": "52"
+    },
+    {
+      "name": "Social Studies",
+      "ca1": "12",
+      "ca2": "18",
+      "exam": "60"
+    },
+    {
+      "name": "Verbal Reasoning",
+      "ca1": "20",
+      "ca2": "14",
+      "exam": "57"
+    },
+    {
+      "name": "P.H.E.",
+      "ca1": "12",
+      "ca2": "16",
+      "exam": "60"
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "4"
+    },
+    {
+      "name": "Honesty",
+      "rating": "4"
+    },
+    {
+      "name": "Neatness",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "4"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "4"
+    },
+    {
+      "name": "Self-control",
+      "rating": "4"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "4"
+    },
+    {
+      "name": "Initiative",
+      "rating": "4"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "4"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "4"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "4"
+    }
+  ]
+}

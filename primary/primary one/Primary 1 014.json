@@ -1,0 +1,162 @@
+{
+  "studentName": "AKACHUKWU ADACHUKWU MUNACHIMSO",
+  "admission": "PPMS / 21 / 186",
+  "className": "Primary One",
+  "gender": "Female",
+  "session": "2026/2027",
+  "term": "First Term",
+  "resumption": "2027-01-11",
+  "daysSchool": "100",
+  "daysPresent": "96",
+  "daysAbsent": "4",
+  "classTeacher": "Mrs Faith Ngama",
+  "headTeacher": "May Ndubuisi Ezekiel",
+  "classComment": "Adachukwu is an active participant in class activities, she takes the thought and feelings of others into account before speaking, she should practice more during the holiday to improve her reading skills.",
+  "headComment": "A Good Result, keep it up!",
+  "subjects": [
+    {
+      "name": "Mathematics",
+      "ca1": "14",
+      "ca2": "16",
+      "exam": "54"
+    },
+    {
+      "name": "English Language",
+      "ca1": "16",
+      "ca2": "20",
+      "exam": "59"
+    },
+    {
+      "name": "Cultural & Creative Arts",
+      "ca1": "16",
+      "ca2": "18",
+      "exam": "60"
+    },
+    {
+      "name": "Pre-vocational Studies",
+      "ca1": "14",
+      "ca2": "20",
+      "exam": "58"
+    },
+    {
+      "name": "History",
+      "ca1": "12",
+      "ca2": "14",
+      "exam": "60"
+    },
+    {
+      "name": "Basic Science",
+      "ca1": "18",
+      "ca2": "15",
+      "exam": "60"
+    },
+    {
+      "name": "I.C.T",
+      "ca1": "14",
+      "ca2": "19",
+      "exam": "60"
+    },
+    {
+      "name": "Hand Writing",
+      "ca1": "15",
+      "ca2": "10",
+      "exam": "50"
+    },
+    {
+      "name": "C.R.S.",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "60"
+    },
+    {
+      "name": "Civic Education",
+      "ca1": "20",
+      "ca2": "14",
+      "exam": "60"
+    },
+    {
+      "name": "Quantitative Reasoning",
+      "ca1": "19",
+      "ca2": "20",
+      "exam": "56"
+    },
+    {
+      "name": "Yoruba",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "50"
+    },
+    {
+      "name": "Social Studies",
+      "ca1": "20",
+      "ca2": "20",
+      "exam": "60"
+    },
+    {
+      "name": "Verbal Reasoning",
+      "ca1": "19",
+      "ca2": "20",
+      "exam": "58"
+    },
+    {
+      "name": "P.H.E.",
+      "ca1": "18",
+      "ca2": "18",
+      "exam": "60"
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "Punctuality",
+      "rating": "4"
+    },
+    {
+      "name": "Honesty",
+      "rating": "4"
+    },
+    {
+      "name": "Neatness",
+      "rating": "4"
+    },
+    {
+      "name": "Relationship with peers",
+      "rating": "5"
+    },
+    {
+      "name": "Relationship with staff",
+      "rating": "4"
+    },
+    {
+      "name": "Spirit of cooperation",
+      "rating": "4"
+    },
+    {
+      "name": "Self-control",
+      "rating": "4"
+    },
+    {
+      "name": "Power of concentration",
+      "rating": "4"
+    },
+    {
+      "name": "Initiative",
+      "rating": "4"
+    },
+    {
+      "name": "Leadership ability",
+      "rating": "4"
+    },
+    {
+      "name": "Sense of responsibility",
+      "rating": "4"
+    },
+    {
+      "name": "Manual skills",
+      "rating": "4"
+    },
+    {
+      "name": "Participation in games",
+      "rating": "4"
+    }
+  ]
+}
