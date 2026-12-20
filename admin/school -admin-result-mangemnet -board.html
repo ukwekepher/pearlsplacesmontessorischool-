@@ -1,0 +1,1086 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>pearls Place Montessori School | Admin Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#f4f7fb;display:flex;min-height:100vh;color:#333;}
+.sidebar{width:260px;background:#0d47a1;color:#fff;min-height:100vh;position:fixed;left:0;top:0;overflow:auto;box-shadow:3px 0 15px rgba(0,0,0,.15);}
+.logo{text-align:center;padding:25px 15px;border-bottom:1px solid rgba(255,255,255,.15);}
+.logo img{width:90px;height:90px;border-radius:50%;background:#fff;padding:6px;margin-bottom:12px;}
+.logo h2{font-size:17px;font-weight:600;line-height:1.4;}
+.logo span{display:block;margin-top:8px;color:#ffd54f;font-size:14px;}
+.sidebar ul{list-style:none;margin-top:20px;}
+.sidebar ul li{padding:18px 25px;cursor:pointer;transition:.3s;display:flex;align-items:center;gap:12px;font-size:15px;}
+.sidebar ul li:hover,.sidebar ul li.active{background:#1565c0;border-left:5px solid #ffd54f;}
+.sidebar i{width:20px;text-align:center;}
+.main{margin-left:260px;width:calc(100% - 260px);padding:30px;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;flex-wrap:wrap;}
+.topbar h1{color:#0d47a1;font-size:28px;}
+.admin{background:#fff;padding:10px 18px;border-radius:40px;box-shadow:0 5px 15px rgba(0,0,0,.08);font-weight:600;}
+.admin i{color:#f9a825;margin-right:8px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:30px;}
+.card{background:#fff;border-radius:15px;padding:25px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.08);transition:.3s;}
+.card:hover{transform:translateY(-6px);}
+.card i{font-size:40px;color:#0d47a1;margin-bottom:15px;}
+.card h2{color:#f9a825;font-size:34px;margin-bottom:8px;}
+.card p{color:#666;}
+.searchBox{position:relative;margin-bottom:25px;}
+.searchBox input{width:100%;padding:15px 50px 15px 18px;border:none;border-radius:50px;background:#fff;font-size:15px;box-shadow:0 5px 15px rgba(0,0,0,.08);outline:none;}
+.searchBox i{position:absolute;right:20px;top:17px;color:#0d47a1;}
+.table-container{background:#fff;border-radius:15px;overflow:auto;box-shadow:0 5px 15px rgba(0,0,0,.08);}
+table{width:100%;border-collapse:collapse;min-width:900px;}
+thead{background:#0d47a1;color:#fff;}
+thead th{padding:18px;text-align:left;font-size:15px;}
+tbody td{padding:16px;border-bottom:1px solid #eee;font-size:14px;}
+tbody tr:hover{background:#f5f9ff;}
+.view-btn,.download-btn{text-decoration:none;color:#fff;padding:9px 16px;border-radius:8px;display:inline-block;transition:.3s;font-size:14px;border:none;cursor:pointer;font-family:inherit;}
+.view-btn{background:#0d47a1;}
+.view-btn:hover{background:#1565c0;}
+.download-btn{background:#f9a825;}
+.download-btn:hover{background:#f57f17;}
+.view-btn i,.download-btn i{margin-right:6px;}
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-thumb{background:#0d47a1;border-radius:20px;}
+@media(max-width:900px){
+.sidebar{position:relative;width:100%;min-height:auto;}
+.main{margin-left:0;width:100%;}
+.topbar{gap:15px;}
+.cards{grid-template-columns:1fr;}
+body{display:block;}
+}
+@media(max-width:600px){
+.topbar h1{font-size:22px;}
+.logo h2{font-size:15px;}
+.searchBox input{font-size:14px;}
+thead th,tbody td{padding:12px;font-size:13px;}
+.view-btn,.download-btn{padding:8px 12px;font-size:12px;}
+}
+
+/* Dashboard upgrades */
+.class-summary {
+    margin: 25px 0 30px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    color: #0d47a1;
+    font-size: 21px;
+}
+
+.class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 15px;
+}
+
+.class-card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 12px;
+    border-left: 4px solid #0d47a1;
+    box-shadow: 0 5px 15px rgba(0,0,0,.06);
+}
+
+.class-card h3 {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.class-card strong {
+    font-size: 28px;
+    color: #0d47a1;
+}
+
+.class-card small {
+    display: block;
+    margin-top: 5px;
+    color: #888;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.toolbar input,
+.toolbar select {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px 15px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    background: #fff;
+    font-family: inherit;
+    outline: none;
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: #0d47a1;
+}
+
+.action-btn {
+    border: none;
+    padding: 12px 17px;
+    border-radius: 8px;
+    background: #0d47a1;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.action-btn:hover {
+    opacity: .88;
+}
+
+.export-btn {
+    background: #16834a;
+}
+
+.print-btn {
+    background: #555;
+}
+
+.result-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-ready {
+    color: #16834a;
+    background: #e5f7ed;
+}
+
+.status-missing {
+    color: #b42318;
+    background: #fdebea;
+}
+
+.table-heading {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.table-heading h2 {
+    color: #0d47a1;
+    font-size: 19px;
+}
+
+.record-count {
+    color: #777;
+    font-size: 13px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 30px !important;
+    color: #777;
+}
+
+@media(max-width:600px) {
+    .main {
+        padding: 15px;
+    }
+
+    .class-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .class-card {
+        padding: 13px;
+    }
+
+    .class-card strong {
+        font-size: 23px;
+    }
+
+    .toolbar > * {
+        width: 100%;
+    }
+}
+
+@media print {
+    .sidebar,
+    .toolbar,
+    .admin,
+    .view-btn,
+    .download-btn {
+        display: none !important;
+    }
+
+    .main {
+        margin: 0;
+        width: 100%;
+        padding: 10px;
+    }
+
+    body {
+        display: block;
+        background: white;
+    }
+
+    .card,
+    .class-card,
+    .table-container {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    table {
+        min-width: 100%;
+    }
+}
+
+
+
+.admin-control {
+    margin: 30px 0;
+}
+
+.admin-control .section-heading p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.admin-control-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.control-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.06);
+    border-top: 4px solid #0d47a1;
+}
+
+.control-card > i {
+    font-size: 27px;
+    color: #0d47a1;
+    margin-bottom: 13px;
+}
+
+.control-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.control-card p {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.7;
+    min-height: 42px;
+}
+
+.control-card button {
+    margin-top: 15px;
+    background: #0d47a1;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.management-area {
+    background: #fff;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+.management-area .action-btn {
+    margin-top: 15px;
+}
+
+.edit-record,
+.delete-record {
+    border: none;
+    color: white;
+    padding: 8px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.edit-record {
+    background: #0d47a1;
+}
+
+.delete-record {
+    background: #c62828;
+}
+
+.student-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.student-modal-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 13px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.student-modal-content label {
+    display: block;
+    font-size: 13px;
+    margin: 13px 0 6px;
+    font-weight: 600;
+}
+
+.student-modal-content input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    font-family: inherit;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.close-modal {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    .student-modal-content {
+        padding: 18px;
+    }
+
+    .management-area {
+        padding: 12px;
+    }
+}
+
+
+</style>
+</head>
+<body>
+<div class="sidebar">
+    <div class="logo">
+        <img src="../data/logo.jpeg" alt="Pearls Place Montessori School logo">
+        <h2>pearls Place Montessori School</h2>
+        <span>Admin Officer</span>
+    </div>
+    <ul>
+        <li onclick="window.location='../ad.html'"><i class="fa-solid fa-house"></i>General Dashboard</li>
+         <li onclick="window.location='../portals/controler.html'"><i class="fa-solid fa-house"></i>Controller Dashboard</li>
+        <li onclick="window.location='../index.html'"><i class="fa-solid fa-globe"></i>Website</li>
+        <li onclick="window.location='Admin-nursery.html'"><i class="fa-solid fa-right-from-bracket"></i>Nursery-School-Portal</li>
+        <li onclick="window.location='admin-prenusery.html'"><i class="fa-solid fa-right-from-bracket"></i>Pre-Nursery-School-Portal</li>
+        <li onclick="window.location='admin-reception.html'"><i class="fa-solid fa-right-from-bracket"></i>Reception-School-Portal</li>
+        <li onclick="window.location='school -admin-result-mangemnet -board.html'"><i class="fa-solid fa-right-from-bracket"></i>Primary-School-Portal</li>
+        <li onclick="window.location='Adnin-entry.html'"><i class="fa-solid fa-right-from-bracket"></i>Logout</li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Result Management System</h1>
+        <div class="admin">
+            <i class="fa-solid fa-user-shield"></i>
+            Admin Officer
+        </div>
+    </div>
+
+    <!-- Overall statistics -->
+    <div class="cards">
+        <div class="card">
+            <i class="fa-solid fa-user-graduate"></i>
+            <h2 id="totalStudents">0</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-file-circle-check"></i>
+            <h2 id="totalResults">0</h2>
+            <p>Available Results</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-key"></i>
+            <h2 id="totalPins">0</h2>
+            <p>Available PINs</p>
+        </div>
+
+        <div class="card">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <h2 id="missingResults">0</h2>
+            <p>Missing Result Records</p>
+        </div>
+    </div>
+
+    <!-- Class totals -->
+    <section class="class-summary">
+        <div class="section-heading">
+            <h2><i class="fa-solid fa-chart-column"></i> Class Enrolment Summary</h2>
+        </div>
+
+        <div class="class-grid" id="classSummary">
+            <!-- Automatically generated -->
+        </div>
+    </section>
+
+    <!-- Search and actions -->
+    <div class="toolbar">
+        <input
+            type="search"
+            id="search"
+            placeholder="Search name, admission number or PIN..."
+        >
+
+        <select id="classFilter">
+            <option value="">All Classes</option>
+        </select>
+
+        <button class="action-btn export-btn" onclick="exportCSV()">
+            <i class="fa-solid fa-file-csv"></i> Export CSV
+        </button>
+
+        <button class="action-btn print-btn" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> Print
+        </button>
+    </div>
+
+    <!-- Student records -->
+    <div class="table-container">
+        <div class="table-heading">
+            <h2>Student Records</h2>
+            <span class="record-count" id="recordCount">0 records</span>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Student Name</th>
+                    <th>Admission No.</th>
+                    <th>Class</th>
+                    <th>PIN</th>
+                    <th>Result Status</th>
+                    <th>View Result</th>
+                    <th>Download</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+
+
+
+<!-- ADD / EDIT STUDENT FORM -->
+<div class="student-modal" id="studentModal">
+
+    <div class="student-modal-content">
+
+        <div class="section-heading">
+            <h2 id="formTitle">Add New Student</h2>
+            <button class="close-modal" onclick="closeStudentForm()">×</button>
+        </div>
+
+        <form id="studentForm">
+
+            <input type="hidden" id="editIndex">
+
+            <label>Student Name</label>
+            <input type="text" id="studentName" required>
+
+            <label>Admission Number</label>
+            <input type="text" id="studentAdmission" required>
+
+            <label>Class</label>
+            <input type="text" id="studentClass" required
+                placeholder="Example: Primary 2">
+
+            <label>Result Checker PIN</label>
+            <input type="text" id="studentPin" maxlength="20">
+
+            <label>Result JSON File Path</label>
+            <input type="text" id="studentFile"
+                placeholder="results/student-name.json">
+
+            <div class="modal-actions">
+                <button type="submit" class="action-btn">
+                    Save Student Record
+                </button>
+
+                <button type="button" class="action-btn print-btn"
+                    onclick="closeStudentForm()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+</div>
+<script>
+// result records and their unique Result Checker PINs.
+const students = [ 
+  { "name": "ADEYE MIALIK", "class": "GRADE 5", "pin": "3KSRQJKM", "admission": "PPMS/21/036", "file": "../primary/primiry five/Primary 5 007ADEYE.json" },
+  { "name": "POPOOLA AISHA", "class": "GRADE 5", "pin": "YJGC45BQ", "admission": "PPMS/21/115", "file": "../primary/primiry five/primary5popola.json" },
+  { "name": "IZUCHUKWU CHIDIMMA", "class": "GRADE 5", "pin": "B2XDHHMW", "admission": "PPMS/21/073", "file": "../primary/primiry five/Primary 5 001chimmamada.json" },
+  { "name": "ELIJAH ANNABELLA", "class": "GRADE 5", "pin": "LVP2BLM4", "admission": "PPMS/21/109", "file": "../primary/primiry five/Primary 5 002elijah.json" },
+  { "name": "ASSOU JOSEPH", "class": "GRADE 5", "pin": "PJX8DLHC", "admission": "PPMS/21/147", "file": "../primary/primiry five/Primary 5 003ASSOU.json" },
+  { "name": "OGHENEOVO PEACE", "class": "GRADE 5", "pin": "6GYTUPVV", "admission": "PPMS/21/158", "file": "../primary/primiry five/Primary 5 004peace.json" },
+  { "name": "ABIMBOLA NIFEMI", "class": "GRADE 5", "pin": "8JMGRV45", "admission": "PPMS/21/049", "file": "../primary/primiry five/Primary 5 005 NIFEMI.json" },
+  { "name": "ANUCHI MARVELOUS", "class": "GRADE 5", "pin": "RSVH2QP9", "admission": "PPMS/21/167", "file": "../primary/primiry five/Primary 5 006ANUCHI.json" },
+
+  { "name": "MBANG MARVELOUS", "class": "Primary 3", "pin": "8JDF4VKS", "admission": "PPMS/21/032", "file": "../primary/Primary3/Primary 3 001MBANG MARVELOUS.json" },
+  { "name": "EGBULEM FRANKLIN", "class": "Primary 3", "pin": "6TWB2NPG", "admission": "PPMS/21/066", "file": "../primary/Primary3/Primary 3 002EGBULEM FRANKLIN.json" },
+  { "name": "NZEGWU CHINOYEREM", "class": "Primary 3", "pin": "4M7KQ2TX", "admission": "PPMS/21/133", "file": "../primary/Primary3/Primary 3 004NZEGWU CHINOYEREM.json" },
+  { "name": "CHUKWUDI EMMANUEL", "class": "Primary 3", "pin": "9RVP6JHA", "admission": "PPMS/21/163", "file": "../primary/Primary3/Primary 3 005CHUKWUDI EMMANUEL.json" },
+  { "name": "NWAWUO FAITH", "class": "Primary 3", "pin": "2XG8M5LC", "admission": "PPMS/21/179", "file": "../primary/Primary3/Primary 3 006NWAWUO FAITH.json" },
+  { "name": "OLUWATOYIN DESIRE", "class": "Primary 3", "pin": "7HKN3WQF", "admission": "PPMS/21/189", "file": "../primary/Primary3/Primary 3 007OLUWATOYIN DESIRE.json" },
+  { "name": "EZEKIEL DOMINION", "class": "Primary 3", "pin": "5CYP9RTA", "admission": "PPMS/21/003", "file": "../primary/Primary3/Primary 3 008EZEKIEL DOMINION.json" },
+
+  { "name": "WISDOM JEREMIAH", "class": "Primary 2", "pin": "Q9M4X7KP", "admission": "PPMS/21/043", "file": "../primary/Primary Two/Primary 2- WISDOM-JEREMIAH.json" },
+  { "name": "MICHAEL DIVINE KEMIPERETE", "class": "Primary 2", "pin": "R3V8N2TY", "admission": "PPMS/21/069", "file": "../primary/Primary Two/Primary Two 004.json" },
+  { "name": "NJOKU OBUMNEME", "class": "Primary 2", "pin": "K7W5Z9BH", "admission": "PPMS/21/079", "file": "../primary/Primary Two/Primary Two 005.json" },
+  { "name": "Nzeghu Chisom", "class": "Primary 2", "pin": "F4C8J6LM", "admission": "PPMS/21/134", "file": "../primary/Primary Two/Primary Two Ntzegbu-Chisom.json" },
+  { "name": "Salako Gold", "class": "Primary 2", "pin": "T2Y9D5NQ", "admission": "PPMS/21/110", "file": "../primary/Primary Two/Primary Two Salako Gold.json" },
+  { "name": "Izuchukwu Chineye", "class": "Primary 2", "pin": "H6P3W8VX", "admission": "PPMS/21/109", "file": "../primary/Primary Two/Primary TwoIzuchukwu Chienye.json" },
+  { "name": "Asuquo David", "class": "Primary 2", "pin": "M8B4R7SC", "admission": "PPMS/21/172", "file": "../primary/Primary Two/Primary2 david.json" },
+  { "name": "Okeke Victory", "class": "Primary 2", "pin": "N5K9G2JF", "admission": "PPMS/21/057", "file": "../primary/Primary Two/Primary2 Victory.json" },
+  { "name": "Hiannon Daniel", "class": "Primary 2", "pin": "V7L3Q6ZP", "admission": "PPMS/21/151", "file": "../primary/Primary Two/Primary2-Hiannon-Daniel.json" },
+  { "name": "Adeyemi Yusuf", "class": "Primary 2", "pin": "X4D9T2WR", "admission": "PPMS/21/035", "file": "../primary/Primary Two/Primary 2 001.json" },
+  { "name": "Anuchi Princess", "class": "Primary 2", "pin": "E6B9R4KV", "admission": "PPMS/21/168", "file": "../primary/Primary Two/Primary 2 010.json" },
+
+  { "name": "ODIETE - ABIGAIL", "class": "Primary One", "pin": "C7R2M9KP", "admission": "PPMS/21/131", "file": "../primary/primary one/Primary One009Odi.json" },
+  { "name": "OTE GBOYE - IREMIDE", "class": "Primary One", "pin": "W5J8T3LV", "admission": "PPMS/21/153", "file": "../primary/primary one/Primary One010.json" },
+  { "name": "BAYODE - ALVIN", "class": "Primary One", "pin": "G9N4Y6BX", "admission": "PPMS/21/166", "file": "../primary/primary one/Primary One011.json" },
+  { "name": "ADEGBOYE - SEMILANU", "class": "Primary One", "pin": "D3Q7Z2HM", "admission": "PPMS/21/190", "file": "../primary/primary one/Primary One015ADEGBOYE - SEMILANU.json" },
+  { "name": "CHRISTOPHER - PRIVILEGE", "class": "Primary One", "pin": "Y2V6N9TC", "admission": "PPMS/21/103", "file": "../primary/primary one/Primary One-chris.json" },
+  { "name": "OJAJUNI - DANIEL", "class": "Primary One", "pin": "J4L8W5ZQ", "admission": "PPMS/21/041", "file": "../primary/primary one/Primary1 Dan.json" },
+  { "name": "ABIMBOLA - IREOLUWA", "class": "Primary One", "pin": "K6B3R9XP", "admission": "PPMS/21/064", "file": "../primary/primary one/ABIMBOLA - IREOLUWA.json" },
+  { "name": "FEE - JUSTIN", "class": "Primary One", "pin": "Z7T2M8DV", "admission": "PPMS/21/062", "file": "../primary/primary one/FEE - JUSTIN.json" },
+  { "name": "POOPOLA - HAMOD", "class": "Primary One", "pin": "P9H5G3LW", "admission": "PPMS/21/116", "file": "../primary/primary one/POOPOLA - HAMOD.json" },
+  { "name": "EBIATE - MICHEAL DAVID", "class": "Primary One", "pin": "A4Q8M2VT", "admission": "PPMS/21/070", "file": "../primary/primary one/Primary One007EBIATE.json" },
+  { "name": "AMOSUN - AMEEDAH", "class": "Primary One", "pin": "L6R9Z3KN", "admission": "PPMS/21/038", "file": "../primary/primary one/Primary One002AMOSUN.json" },
+  { "name": "AKACHUKWU ADACHUKWU MUNACHIMSO", "class": "Primary One", "pin": "F8C3M7VQ", "admission": "PPMS/21/186", "file": "../primary/primary one/Primary 1 014.json" },
+  { "name": "BATHELOMEW - GREATNESS", "class": "Primary One", "pin": "H2Y9T5KP", "admission": "PPMS/21/171", "file": "../primary/primary one/Primary 1 bat.json" },
+
+  { "name": "NJOKU OSINACHI", "class": "Primary 4", "pin": "R7M2X9QL", "admission": "PPMS/21/078", "file": "../primary/primary Four/Primary 4 007Osimachi.json" },
+  { "name": "OGHENEOVO TREASURE", "class": "Primary 4", "pin": "W4K8P3ND", "admission": "PPMS/21/159", "file": "../primary/primary Four/Primary 4 008teasure.json" },
+  { "name": "IDORENYIN ETIM ANITA", "class": "Primary 4", "pin": "C9T5J2BV", "admission": "PPMS/21/022", "file": "../primary/primary Four/primary 4 001IDORENYIN.json" },
+  { "name": "AMOSUN AHMAD", "class": "Primary 4", "pin": "Q2V9L6KP", "admission": "PPMS/21/037", "file": "../primary/primary Four/Primary 4 004amosun.json" },
+  { "name": "ADELEYE AISHAT", "class": "Primary 4", "pin": "B8D4W7SZ", "admission": "PPMS/21/098", "file": "../primary/primary Four/Primary 4 005aishat.json" },
+  { "name": "ODIETE JOEL", "class": "Primary 4", "pin": "S3K7V9MN", "admission": "PPMS/21/130", "file": "../primary/primary Four/Primary 4 012Joel.json" },
+  { "name": "YAHAYA CLETUS", "class": "Primary 4", "pin": "D9P4J6WR", "admission": "PPMS/21/145", "file": "../primary/primary Four/Primary 4 013cletus.json" },
+  { "name": "FIKAYO SALAKO", "class": "Primary 4", "pin": "L5Y2T8QF", "admission": "PPMS/21/11", "file": "../primary/primary Four/Primary 4 010SALAKO.json" },
+  { "name": "ADEGBOYEGA SEMILOGO", "class": "Primary 4", "pin": "Z6H3C9BX", "admission": "PPMS/21/191", "file": "../primary/primary Four/Primary 4 011semilogo.json" },
+  { "name": "IDORENYIN BENITA", "class": "Primary 4", "pin": "G3Z7Y6FH", "admission": "PPMS/21/023", "file": "../primary/primary Four/Primary 4 002.json" },
+  { "name": "ADEYEMI MALIK", "class": "Primary 4", "pin": "M5N8R4TC", "admission": "PPMS/21/036", "file": "../primary/primary Four/Primary 4 003.json" },
+  { "name": "AMARACHI IZUCHUKWU", "class": "Primary4", "pin": "T6J3H9VX", "admission": "PPMS/21/072", "file": "../primary/primary Four/Primary 4 006izuchukwu.json" },
+
+  { "name": "EGBULEM - BRIGHT CHIMUIYA", "class": "Reception", "pin": "P4R8M2XK", "admission": "PPMS/21/088", "file": "../Pre-School/Reception/Reception007.json" },
+  { "name": "INYAKA - JEREMY UNIMIKE", "class": "Reception", "pin": "N7T3W9LV", "admission": "PPMS/21/086", "file": "../Pre-School/Reception/Reception008INYAKA - JEREMY UNIMIKE.json" },
+  { "name": "MOSES - PERCULIAR", "class": "Reception", "pin": "K2V6J5QZ", "admission": "PPMS/21/097", "file": "../Pre-School/Reception/Reception009.json" },
+  { "name": "NJOKU - ANDREW", "class": "Reception", "pin": "H9D4C8BY", "admission": "PPMS/21/076", "file": "../Pre-School/Reception/Reception010njoku-andrew.json" },
+  { "name": "ADESUYI - BLESSED MIKE", "class": "Reception", "pin": "F3M7S2WP", "admission": "PPMS/21/193", "file": "../Pre-School/Reception/Reception001.json" },
+  { "name": "AKACHUKWU - CHISIMDI", "class": "Reception", "pin": "J6Q9R4NT", "admission": "PPMS/21/187", "file": "../Pre-School/Reception/Reception002.json" },
+  { "name": "ASSOU - RAPHAEL", "class": "Reception", "pin": "V8K5G3HC", "admission": "PPMS/21/148", "file": "../Pre-School/Reception/Reception003.json" },
+  { "name": "CHUKUEBUKA - INCREASE", "class": "Reception", "pin": "X2B7L9MD", "admission": "PPMS/21/175", "file": "../Pre-School/Reception/Reception004.json" },
+  { "name": "CHUKWUDI - DANIEL", "class": "Reception", "pin": "G4W8P6YR", "admission": "PPMS/21/164", "file": "../Pre-School/Reception/Reception005.json" },
+  { "name": "DANIEL - ISAAC", "class": "Reception", "pin": "E9C4R7TX", "admission": "PPMS/21/112", "file": "../Pre-School/Reception/Receptiondaniel.json" },
+  { "name": "NZEGWU - CHIAMANDA", "class": "Reception", "pin": "M2P8K5VL", "admission": "PPMS/21/135", "file": "../Pre-School/Reception/Reception011NZEGWU - CHIAMANDA.json" },
+  { "name": "OFOHA - NATHANIEL", "class": "Reception", "pin": "Q6J3W9HF", "admission": "PPMS/21/080", "file": "../Pre-School/Reception/Reception012.json" },
+  { "name": "OFOHA - NELSON", "class": "Reception", "pin": "Y5D8N2CZ", "admission": "PPMS/21/081", "file": "../Pre-School/Reception/Reception013ofoha-nelson.json" },
+  { "name": "OGHENEOVO - EMMANUEL", "class": "Reception", "pin": "S7B4G6KP", "admission": "PPMS/21/160", "file": "../Pre-School/Reception/Reception014.json" },
+  { "name": "OKEKE - PRAISE", "class": "Reception", "pin": "A3L9T5WR", "admission": "PPMS/21/144", "file": "../Pre-School/Reception/Reception015.json" },
+  { "name": "OLAYINKA - DARASIMI", "class": "Reception", "pin": "R8V2M7QN", "admission": "PPMS/21/093", "file": "../Pre-School/Reception/Reception016.json" },
+  { "name": "CHUKWUDI-DANIEL", "class": "Reception", "pin": "N3K7R2VX", "admission": "PPMS/21/076", "file": "../Pre-School/Reception/receptionchukudi-Daniel.json" },
+  { "name": "YAHAYA - CHRISTOPHER", "class": "Reception", "pin": "T9P4M8QZ", "admission": "PPMS/21/145", "file": "../Pre-School/Reception/Reception017.json" },
+
+  { "name": "CHUKWUEBUKA - HANIEL", "class": "PRE-NURSERY", "pin": "W7C3K9PM", "admission": "PPMS/21/182", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY006.json" },
+  { "name": "JUDITH - UCHE NNEOMA", "class": "PRE-NURSERY", "pin": "D5R8V2XL", "admission": "PPMS/21/169", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY008nneoma.json" },
+  { "name": "ADEOYE - PHEBE", "class": "PRE-NURSERY", "pin": "H4J9N6TQ", "admission": "PPMS/21/149", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY001.json" },
+  { "name": "ADEYEMI - ADEMOLA", "class": "PRE-NURSERY", "pin": "B6Y2M8SZ", "admission": "PPMS/21/178", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY002.json" },
+  { "name": "AKINBO - EXCEL", "class": "PRE-NURSERY", "pin": "P9G4W7KV", "admission": "PPMS/21/184", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY003excel.json" },
+  { "name": "ASUQUO - MIRACLE", "class": "PRE-NURSERY", "pin": "L3T7F5CN", "admission": "PPMS/21/174", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY004.json" },
+  { "name": "CHUKWUDI - DAVID", "class": "PRE-NURSERY", "pin": "J8Q5X2HR", "admission": "PPMS/21/165", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY005.json" },
+  { "name": "OLORUNMOLA - EZEKIEL", "class": "PRE-NURSERY", "pin": "K4M9R2VX", "admission": "PPMS/21/185", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY011.json" },
+  { "name": "WISDOM - DIVINE", "class": "PRE-NURSERY", "pin": "N6T8W3QL", "admission": "PPMS/21/183", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY012.json" },
+  { "name": "MICHEAL - DESTINY TIBIERI", "class": "PRE-NURSERY", "pin": "V2P7C5YZ", "admission": "PPMS/21/142", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY009.json" },
+  { "name": "NWAWUO - TREASURE", "class": "PRE-NURSERY", "pin": "R9H3B6ND", "admission": "PPMS/21/180", "file": "../Pre-School/Pre-Nursery/PRE-NURSERY010treasure.json" },
+
+  { "name": "ADELEYE - ALIYAH", "class": "NURSERY ", "pin": "Q5M9R3LK", "admission": "PPMS/21/099", "file": "../Pre-School/Nursery/NURSERY002Adeleke.json" },
+  { "name": "JAYESOLA - FAITH", "class": "NURSERY", "pin": "C8W4T6PN", "admission": "PPMS/021/0", "file": "../Pre-School/Nursery/Nursery003Faith.json" },
+  { "name": "FAVOUR - ASUQUO", "class": "NURSERY ", "pin": "Z2K7V9HX", "admission": "PPMS/21/173", "file": "../Pre-School/Nursery/nursery005asuquo.json" },
+  { "name": "JERRY - JETHRO", "class": "NURSERY", "pin": "G6B3Y8FD", "admission": "PPMS/21/162", "file": "../Pre-School/Nursery/nurery jectro.json" },
+  { "name": "CHRISTOPHER - PERFECT", "class": "NURSERY", "pin": "M4N8J2QT", "admission": "PPMS/21/104", "file": "../Pre-School/Nursery/nursery perfect.json" },
+  { "name": "Olanrewaju Tiwatope", "class": "NURSERY", "pin": "X9P5S7ZV", "admission": "PPMS/21/092", "file": "../Pre-School/Nursery/nursery tiwatope.json" }
+];
+
+let orderedStudents = [];
+let filteredStudents = [];
+
+/* Standardise class names so Primary4 and Primary 4
+   are counted as the same class. */
+function normalizeClass(value) {
+    let name = String(value || "").trim().toUpperCase();
+
+    name = name.replace(/\s+/g, " ");
+
+    const aliases = {
+        "PRIMARY1": "PRIMARY ONE",
+        "PRIMARY 1": "PRIMARY ONE",
+        "PRIMARY2": "PRIMARY 2",
+        "PRIMARY3": "PRIMARY 3",
+        "PRIMARY4": "PRIMARY 4",
+        "GRADE 4": "GRADE 4",
+        "GRADE 5": "GRADE 5",
+        "NURSERY ONE": "NURSERY ONE EMERALD"
+    };
+
+    return aliases[name] || name;
+}
+
+/* Sort classes in school order. */
+function classRank(className) {
+    const order = [
+        "PRE-NURSERY",
+        "NURSERY",
+        "NURSERY ONE EMERALD",
+        "RECEPTION",
+        "PRIMARY ONE",
+        "PRIMARY 2",
+        "PRIMARY 3",
+        "PRIMARY 4",
+        "GRADE 4",
+        "GRADE 5"
+    ];
+
+    const index = order.indexOf(className);
+    return index === -1 ? 99 : index;
+}
+
+/* Load and prepare records. */
+function loadStudents() {
+
+    /*
+      Do not deduplicate by admission number alone.
+      Different students can have conflicting admission numbers.
+      Use the result file or PIN to identify duplicate records.
+    */
+    const uniqueStudents = new Map();
+
+    students.forEach(student => {
+        const key = student.file
+            ? String(student.file).toLowerCase().trim()
+            : `${student.name}|${student.class}|${student.pin}`.toLowerCase();
+
+        if (!uniqueStudents.has(key)) {
+            uniqueStudents.set(key, {
+                ...student,
+                normalizedClass: normalizeClass(student.class)
+            });
+        }
+    });
+
+    orderedStudents = [...uniqueStudents.values()].sort((a, b) => {
+
+        const difference =
+            classRank(a.normalizedClass) -
+            classRank(b.normalizedClass);
+
+        if (difference !== 0) return difference;
+
+        return a.name.localeCompare(b.name);
+    });
+
+    updateStatistics();
+    buildClassSummary();
+    buildClassFilter();
+
+    filteredStudents = [...orderedStudents];
+
+    displayStudents(filteredStudents);
+}
+
+/* Overall dashboard figures. */
+function updateStatistics() {
+
+    const total = orderedStudents.length;
+
+    const results = orderedStudents.filter(
+        student => student.file
+    ).length;
+
+    const pins = orderedStudents.filter(
+        student => student.pin
+    ).length;
+
+    document.getElementById("totalStudents").textContent = total;
+    document.getElementById("totalResults").textContent = results;
+    document.getElementById("totalPins").textContent = pins;
+
+    document.getElementById("missingResults").textContent =
+        total - results;
+}
+
+/* Generate class-by-class student totals. */
+function buildClassSummary() {
+
+    const summary = {};
+
+    orderedStudents.forEach(student => {
+        const className = student.normalizedClass;
+
+        if (!summary[className]) {
+            summary[className] = 0;
+        }
+
+        summary[className]++;
+    });
+
+    const container = document.getElementById("classSummary");
+    container.innerHTML = "";
+
+    Object.entries(summary)
+        .sort((a, b) => classRank(a[0]) - classRank(b[0]))
+        .forEach(([className, total]) => {
+
+            const card = document.createElement("div");
+            card.className = "class-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = className;
+
+            const number = document.createElement("strong");
+            number.textContent = total;
+
+            const description = document.createElement("small");
+            description.textContent =
+                total === 1 ? "1 student registered" :
+                `${total} students registered`;
+
+            card.append(heading, number, description);
+
+            card.addEventListener("click", () => {
+                document.getElementById("classFilter").value = className;
+                applyFilters();
+            });
+
+            card.style.cursor = "pointer";
+            container.appendChild(card);
+        });
+}
+
+/* Populate the class filter. */
+function buildClassFilter() {
+
+    const select = document.getElementById("classFilter");
+    const currentValue = select.value;
+
+    select.innerHTML = '<option value="">All Classes</option>';
+
+    const classes = [...new Set(
+        orderedStudents.map(student => student.normalizedClass)
+    )];
+
+    classes.sort((a, b) => classRank(a) - classRank(b));
+
+    classes.forEach(className => {
+        const option = document.createElement("option");
+        option.value = className;
+        option.textContent = className;
+        select.appendChild(option);
+    });
+
+    if (classes.includes(currentValue)) {
+        select.value = currentValue;
+    }
+}
+
+/* Display student records. */
+function displayStudents(list) {
+
+    const table = document.getElementById("studentTable");
+    table.innerHTML = "";
+
+    document.getElementById("recordCount").textContent =
+        `${list.length} record${list.length === 1 ? "" : "s"}`;
+
+    if (list.length === 0) {
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" class="empty-state">
+                    No student records found.
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    list.forEach((student, index) => {
+
+        const row = document.createElement("tr");
+
+        function addCell(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value || "—";
+            row.appendChild(cell);
+            return cell;
+        }
+
+        addCell(index + 1);
+        addCell(student.name);
+        addCell(student.admission);
+        addCell(student.normalizedClass);
+        addCell(student.pin);
+
+        const statusCell = document.createElement("td");
+
+        const status = document.createElement("span");
+
+        status.className = student.file
+            ? "result-status status-ready"
+            : "result-status status-missing";
+
+        status.textContent = student.file
+            ? "Registered"
+            : "No Result File";
+
+        statusCell.appendChild(status);
+        row.appendChild(statusCell);
+
+        const viewCell = document.createElement("td");
+
+        if (student.file) {
+            const viewButton = document.createElement("button");
+            viewButton.className = "view-btn";
+            viewButton.innerHTML =
+                '<i class="fa-solid fa-eye"></i> View';
+
+            viewButton.addEventListener("click", () => {
+                openResult(student);
+            });
+
+            viewCell.appendChild(viewButton);
+        } else {
+            viewCell.textContent = "—";
+        }
+
+        row.appendChild(viewCell);
+
+        const downloadCell = document.createElement("td");
+
+        if (student.file) {
+            const downloadButton = document.createElement("button");
+            downloadButton.className = "download-btn";
+            downloadButton.type = "button";
+            downloadButton.innerHTML =
+                '<i class="fa-solid fa-download"></i> Download';
+            downloadButton.addEventListener("click", () => {
+                openResult(student, "download");
+            });
+            downloadCell.appendChild(downloadButton);
+        } else {
+            downloadCell.textContent = "—";
+        }
+
+        row.appendChild(downloadCell);
+        table.appendChild(row);
+    });
+}
+
+/* Search and filter together. */
+function applyFilters() {
+
+    const keyword = document
+        .getElementById("search")
+        .value.trim().toLowerCase();
+
+    const selectedClass =
+        document.getElementById("classFilter").value;
+
+    filteredStudents = orderedStudents.filter(student => {
+
+        const matchesSearch =
+            String(student.name || "").toLowerCase().includes(keyword) ||
+            String(student.class || "").toLowerCase().includes(keyword) ||
+            String(student.pin || "").toLowerCase().includes(keyword) ||
+            String(student.admission || "").toLowerCase().includes(keyword);
+
+        const matchesClass =
+            !selectedClass ||
+            student.normalizedClass === selectedClass;
+
+        return matchesSearch && matchesClass;
+    });
+
+    displayStudents(filteredStudents);
+}
+
+function searchStudent() {
+    applyFilters();
+}
+
+/* Open individual result. */
+function openResult(student, action = "view") {
+    if (!student || !student.file) {
+        alert("No result file is available for this student.");
+        return;
+    }
+
+    const portalByClass = {
+        "PRE-NURSERY": "../portals/prenusery.html",
+        "NURSERY": "../portals/nursery.html",
+        "NURSERY ONE EMERALD": "../portals/nursery.html",
+        "RECEPTION": "../portals/reception.html",
+        "PRIMARY ONE": "../portals/result-portal-for-one .html",
+        "PRIMARY 2": "../portals/result-portal-two.html",
+        "PRIMARY 3": "../portals/result-potal-three.html",
+        "PRIMARY 4": "../portals/result-potal-four.html",
+        "GRADE 4": "../portals/result-potal-four.html",
+        "GRADE 5": "../portals/result-portal-five.html"
+    };
+    const portalPath = portalByClass[student.normalizedClass || normalizeClass(student.class)];
+
+    if (!portalPath) {
+        alert("No result portal is configured for this student's class.");
+        return;
+    }
+
+    const resultWindow = window.open("about:blank", "_blank");
+    if (!resultWindow) {
+        alert("The result portal was blocked by the browser. Allow pop-ups and try again.");
+        return;
+    }
+
+    resultWindow.name = JSON.stringify({
+        type: "pearls-place-result-view",
+        file: student.file,
+        action
+    });
+    resultWindow.location.href = new URL(portalPath, window.location.href).href;
+}
+
+/* Export the currently displayed records. */
+function exportCSV() {
+
+    if (!filteredStudents.length) {
+        alert("There are no records to export.");
+        return;
+    }
+
+    const headers = [
+        "Student Name",
+        "Admission Number",
+        "Class",
+        "Result PIN",
+        "Result File"
+    ];
+
+    const rows = filteredStudents.map(student => [
+        student.name,
+        student.admission,
+        student.normalizedClass,
+        student.pin,
+        student.file
+    ]);
+
+    const escapeCSV = value =>
+        `"${String(value || "").replace(/"/g, '""')}"`;
+
+    const csv = [
+        headers,
+        ...rows
+    ].map(row => row.map(escapeCSV).join(",")).join("\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Pearls_Place_Student_Records.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+}
+
+/* Events */
+document.addEventListener("DOMContentLoaded", () => {
+
+    loadStudents();
+
+    document.getElementById("search")
+        .addEventListener("input", searchStudent);
+
+    document.getElementById("classFilter")
+        .addEventListener("change", applyFilters);
+});
+
+
+
+document.addEventListener("DOMContentLoaded", loadStudents);
+</script>
+</body>
+</html>

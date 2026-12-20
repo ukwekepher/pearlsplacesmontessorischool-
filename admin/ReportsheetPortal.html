@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d47a1">
+  <title>Pearls Place Montessori School | Result Checker</title>
+  <link rel="stylesheet" href="../reportsheetportal.css">
+  <style>
+    :root{--blue:#0d47a1;--gold:#f9a825;--ink:#17243a;--muted:#667085}
+    *{box-sizing:border-box}
+    body{font-family:Arial,sans-serif;background:#f3f6fb;color:var(--ink);margin:0;min-height:100vh}
+    .container{width:min(680px,calc(100% - 30px));margin:42px auto;padding:0}
+    .back-btn{display:inline-block;margin-bottom:18px;color:var(--blue);text-decoration:none;font-weight:700}
+    .portal-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 14px 38px rgba(16,40,80,.12)}
+    .portal-head{background:linear-gradient(135deg,#0d47a1,#1565c0);color:#fff;padding:30px 26px;text-align:center}
+    .portal-head .mark{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:25px;font-weight:800;margin:0 auto 14px}
+    .portal-head h1{font-size:clamp(22px,4vw,29px);margin:0 0 8px}
+    .portal-head p{margin:0;color:#eaf2ff;line-height:1.6;font-size:14px}
+    .portal-body{padding:28px}
+    .note{background:#fff8e5;border-left:4px solid var(--gold);padding:13px 15px;border-radius:8px;color:#654b0b;line-height:1.6;font-size:13px;margin:0 0 24px}
+    label{display:block;font-weight:700;margin-bottom:9px}
+    input{width:100%;padding:15px 16px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;outline:none;letter-spacing:1px;text-transform:uppercase}
+    input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(13,71,161,.12)}
+    .pin-input-wrap{position:relative}
+    .pin-input-wrap input{padding-right:54px}
+    .pin-visibility-toggle{position:absolute;top:50%;right:9px;transform:translateY(-50%);width:38px;height:38px;margin:0;padding:8px;border:0;border-radius:8px;background:transparent;color:var(--muted);display:grid;place-items:center}
+    .pin-visibility-toggle:hover{background:#eef3fa;color:var(--blue)}
+    .pin-visibility-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .pin-visibility-toggle .eye-closed{display:none}
+    .pin-visibility-toggle[aria-pressed="true"] .eye-open{display:none}
+    .pin-visibility-toggle[aria-pressed="true"] .eye-closed{display:block}
+    button{width:100%;border:0;border-radius:10px;padding:15px 18px;margin-top:14px;background:var(--gold);color:#1d2939;font-weight:800;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+    button:hover{background:#f4a900}
+    button:disabled{opacity:.65;cursor:wait}
+    #feedback{display:none;margin-top:16px;padding:12px 14px;border-radius:9px;font-size:14px;line-height:1.5}
+    #feedback.error{display:block;background:#fff0f0;color:#a32121}
+    #feedback.info{display:block;background:#eef5ff;color:#174a8b}
+    .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+
+    /* Loader overlay */
+    .loader-backdrop{position:fixed;inset:0;background:rgba(13,27,54,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:999;padding:20px}
+    .loader-backdrop.active{display:flex}
+    .loader-box{background:#fff;border-radius:16px;padding:28px 32px;text-align:center;max-width:340px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+    .spinner{width:46px;height:46px;border:4px solid #dce6f7;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .loader-title{font-weight:800;font-size:16px;margin:0 0 6px;color:var(--ink)}
+    .loader-sub{font-size:13px;color:var(--muted);margin:0}
+
+    /* Export-only modal */
+    .action-modal{position:fixed;inset:0;background:rgba(13,27,54,.72);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+    .action-modal.active{display:flex}
+    .action-card{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+    .action-card h2{margin:0 0 6px;font-size:20px;color:var(--blue)}
+    .action-meta{font-size:13px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+    .action-grid{display:grid;gap:10px}
+    .btn-download{background:var(--blue);color:#fff;margin-top:0}
+    .btn-download:hover{background:#09367b}
+    .btn-save{background:var(--gold);color:#1d2939;margin-top:0}
+    .btn-print{background:#eef3fa;color:var(--ink);border:1px solid #cbd5e1;margin-top:0}
+    .btn-print:hover{background:#dfe8f5}
+    .btn-close{background:transparent;color:var(--muted);font-size:13px;padding:10px;margin-top:6px}
+    .btn-close:hover{background:#f3f6fb;color:var(--ink)}
+
+    @media(max-width:520px){
+      .container{width:calc(100% - 24px);margin:16px auto}
+      .portal-body{padding:18px}
+      .portal-head{padding:22px 16px}
+      .note{font-size:12px;margin-bottom:20px}
+      .back-btn{min-height:44px;display:inline-flex;align-items:center}
+      .pin-visibility-toggle{width:44px;height:44px;right:5px}
+      .pin-input-wrap input{padding-right:56px}
+      .action-modal{align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;padding:12px}
+      .action-card{margin:auto;padding:20px;border-radius:14px}
+      #pdfPreviewModal .action-card{padding:16px!important}
+      #pdfPreviewTitle{font-size:clamp(16px,4vw,20px)!important;line-height:1.3}
+      #pdfPreviewFrameWrap{height:min(52vh,460px)!important}
+    }
+    @media(max-height:560px){
+      .action-modal{align-items:flex-start;overflow-y:auto}
+      #pdfPreviewFrameWrap{height:42vh!important}
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a href="../index.html" class="back-btn">← Back to Home</a>
+    <section class="portal-card">
+      <header class="portal-head">
+        <div class="mark">PP</div>
+        <h1>Pearls Place Montessori School</h1>
+        <p>Student Result Checker Portal</p>
+      </header>
+      <div class="portal-body">
+        <p class="note"><strong>Important:</strong> Enter the Result Checker PIN issued to you by the school. After verification, only report download, save, and print options will be available.</p>
+        <form id="checkerForm">
+          <label for="code">Result Checker PIN</label>
+          <div class="pin-input-wrap">
+            <input type="password" id="code" name="code" placeholder="Enter your PIN" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+            <button type="button" class="pin-visibility-toggle" id="togglePinVisibility" aria-label="Show PIN" aria-pressed="false" title="Show PIN">
+              <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18"></path><path d="M10.6 5.2A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a14.8 14.8 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.7 10.7 0 0 0 3.2-.5"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg>
+            </button>
+          </div>
+          <button type="submit" id="checkButton">
+            <span id="btnText">Check My Result</span>
+          </button>
+        </form>
+        <div id="feedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+    <p class="foot">For assistance, please contact the school administration.</p>
+  </main>
+
+  <!-- Loading Overlay -->
+  <div id="loaderBackdrop" class="loader-backdrop" aria-hidden="true">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <p class="loader-title">Verifying &amp; Preparing Report</p>
+      <p class="loader-sub" id="loaderSub">Please wait a moment…</p>
+    </div>
+  </div>
+
+  <!-- Download / Save / Print Only Modal -->
+  <div id="actionModal" class="action-modal" role="dialog" aria-modal="true" aria-labelledby="actionTitle">
+    <div class="action-card">
+      <h2 id="actionTitle">Report Ready</h2>
+      <p class="action-meta" id="actionMeta"></p>
+      <div class="action-grid">
+        <button type="button" id="downloadPdfBtn" class="btn-download">Download Report as PDF</button>
+        <button type="button" id="printReportBtn" class="btn-print">Print Report as PDF</button>
+      </div>
+      <button type="button" id="closeModalBtn" class="btn-close">Check Another PIN</button>
+    </div>
+  </div>
+
+<!-- PDF Preview & Portal Access Modal -->
+  <div id="pdfPreviewModal" class="action-modal" role="dialog" aria-modal="true" aria-labelledby="pdfPreviewTitle">
+    <div class="action-card" style="max-width:780px;width:100%;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+        <div>
+          <h2 id="pdfPreviewTitle" style="margin:0;">Download Successful — PDF Preview</h2>
+          <p id="pdfPreviewMeta" class="action-meta" style="margin:2px 0 0;"></p>
+        </div>
+        <button type="button" id="closePdfPreviewBtn" class="btn-close" style="width:auto;margin:0;">Close</button>
+      </div>
+      <div id="pdfPreviewFrameWrap" style="width:100%;height:460px;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;background:#f8fafc;">
+        <iframe id="pdfPreviewFrame" title="Downloaded PDF Preview" style="width:100%;height:100%;border:0;"></iframe>
+      </div>
+      <div class="action-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:14px;">
+        <button type="button" id="accessPortalBtn" class="btn-download">Access Result Portal</button>
+        <button type="button" id="reDownloadPdfBtn" class="btn-save">Download PDF Again</button>
+        <button type="button" id="printPdfBtn" class="btn-print">Print Report</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const students = [
+ {name:"ADEYE MIALIK",class:"GRADE 5",pin:"3KSRQJKM",admission:"PPMS/21/036",file:"../primary/primiry five/Primary 5 007ADEYE.json"},
+ {name:"POPOOLA AISHA",class:"GRADE 5",pin:"YJGC45BQ",admission:"PPMS/21/115",file:"../primary/primiry five/primary5popola.json"},
+ {name:"IZUCHUKWU CHIDIMMA",class:"GRADE 5",pin:"B2XDHHMW",admission:"PPMS/21/073",file:"../primary/primiry five/Primary 5 001chimmamada.json"},
+ {name:"ELIJAH ANNABELLA",class:"GRADE 5",pin:"LVP2BLM4",admission:"PPMS/21/109",file:"../primary/primiry five/Primary 5 002elijah.json"},
+ {name:"ASSOU JOSEPH",class:"GRADE 5",pin:"PJX8DLHC",admission:"PPMS/21/147",file:"../primary/primiry five/Primary 5 003ASSOU.json"},
+ {name:"OGHENEOVO PEACE",class:"GRADE 5",pin:"6GYTUPVV",admission:"PPMS/21/158",file:"../primary/primiry five/Primary 5 004peace.json"},
+ {name:"ABIMBOLA NIFEMI",class:"GRADE 5",pin:"8JMGRV45",admission:"PPMS/21/049",file:"../primary/primiry five/Primary 5 005 NIFEMI.json"},
+ {name:"ANUCHI MARVELOUS",class:"GRADE 5",pin:"RSVH2QP9",admission:"PPMS/21/167",file:"../primary/primiry five/Primary 5 006ANUCHI.json"},
+ {name:"MBANG MARVELOUS",class:"Primary 3",pin:"8JDF4VKS",admission:"PPMS/21/032",file:"../primary/Primary3/Primary 3 001MBANG MARVELOUS.json"},
+ {name:"EGBULEM FRANKLIN",class:"Primary 3",pin:"6TWB2NPG",admission:"PPMS/21/066",file:"../primary/Primary3/Primary 3 002EGBULEM FRANKLIN.json"},
+ {name:"NZEGWU CHINOYEREM",class:"Primary 3",pin:"4M7KQ2TX",admission:"PPMS/21/133",file:"../primary/Primary3/Primary 3 004NZEGWU CHINOYEREM.json"},
+ {name:"CHUKWUDI EMMANUEL",class:"Primary 3",pin:"9RVP6JHA",admission:"PPMS/21/163",file:"../primary/Primary3/Primary 3 005CHUKWUDI EMMANUEL.json"},
+ {name:"NWAWUO FAITH",class:"Primary 3",pin:"2XG8M5LC",admission:"PPMS/21/179",file:"../primary/Primary3/Primary 3 006NWAWUO FAITH.json"},
+ {name:"OLUWATOYIN DESIRE",class:"Primary 3",pin:"7HKN3WQF",admission:"PPMS/21/189",file:"../primary/Primary3/Primary 3 007OLUWATOYIN DESIRE.json"},
+ {name:"EZEKIEL DOMINION",class:"Primary 3",pin:"5CYP9RTA",admission:"PPMS/21/003",file:"../primary/Primary3/Primary 3 008EZEKIEL DOMINION.json"},
+ {name:"WISDOM JEREMIAH",class:"Primary 2",pin:"Q9M4X7KP",admission:"PPMS/21/043",file:"../primary/Primary Two/Primary 2- WISDOM-JEREMIAH.json"},
+ {name:"MICHAEL DIVINE KEMIPERETE",class:"Primary 2",pin:"R3V8N2TY",admission:"PPMS/21/069",file:"../primary/Primary Two/Primary Two 004.json"},
+ {name:"NJOKU OBUMNEME",class:"Primary 2",pin:"K7W5Z9BH",admission:"PPMS/21/079",file:"../primary/Primary Two/Primary Two 005.json"},
+ {name:"Nzeghu Chisom",class:"Primary 2",pin:"F4C8J6LM",admission:"PPMS/21/134",file:"../primary/Primary Two/Primary Two Ntzegbu-Chisom.json"},
+ {name:"Salako Gold",class:"Primary 2",pin:"T2Y9D5NQ",admission:"PPMS/21/110",file:"../primary/Primary Two/Primary Two Salako Gold.json"},
+ {name:"Izuchukwu Chineye",class:"Primary 2",pin:"H6P3W8VX",admission:"PPMS/21/109",file:"../primary/Primary Two/Primary TwoIzuchukwu Chienye.json"},
+ {name:"Asuquo David",class:"Primary 2",pin:"M8B4R7SC",admission:"PPMS/21/172",file:"../primary/Primary Two/Primary2 david.json"},
+ {name:"Okeke Victory",class:"Primary 2",pin:"N5K9G2JF",admission:"PPMS/21/057",file:"../primary/Primary Two/Primary2 Victory.json"},
+ {name:"Hiannon Daniel",class:"Primary 2",pin:"V7L3Q6ZP",admission:"PPMS/21/151",file:"../primary/Primary Two/Primary2-Hiannon-Daniel.json"},
+ {name:"Adeyemi Yusuf",class:"Primary 2",pin:"X4D9T2WR",admission:"PPMS/21/035",file:"../primary/Primary Two/Primary 2 001.json"},
+ {name:"Anuchi Princess",class:"Primary 2",pin:"E6B9R4KV",admission:"PPMS/21/168",file:"../primary/Primary Two/Primary 2 010.json"},
+ {name:"ODIETE - ABIGAIL",class:"Primary One",pin:"C7R2M9KP",admission:"PPMS/21/131",file:"../primary/primary one/Primary One009Odi.json"},
+ {name:"OTE GBOYE - IREMIDE",class:"Primary One",pin:"W5J8T3LV",admission:"PPMS/21/153",file:"../primary/primary one/Primary One010.json"},
+ {name:"BAYODE - ALVIN",class:"Primary One",pin:"G9N4Y6BX",admission:"PPMS/21/166",file:"../primary/primary one/Primary One011.json"},
+ {name:"ADEGBOYE - SEMILANU",class:"Primary One",pin:"D3Q7Z2HM",admission:"PPMS/21/190",file:"../primary/primary one/Primary One015ADEGBOYE - SEMILANU.json"},
+ {name:"CHRISTOPHER - PRIVILEGE",class:"Primary One",pin:"Y2V6N9TC",admission:"PPMS/21/103",file:"../primary/primary one/Primary One-chris.json"},
+ {name:"OJAJUNI - DANIEL",class:"Primary One",pin:"J4L8W5ZQ",admission:"PPMS/21/041",file:"../primary/primary one/Primary1 Dan.json"},
+ {name:"ABIMBOLA - IREOLUWA",class:"Primary One",pin:"K6B3R9XP",admission:"PPMS/21/064",file:"../primary/primary one/ABIMBOLA - IREOLUWA.json"},
+ {name:"FEE - JUSTIN",class:"Primary One",pin:"Z7T2M8DV",admission:"PPMS/21/062",file:"../primary/primary one/FEE - JUSTIN.json"},
+ {name:"POOPOLA - HAMOD",class:"Primary One",pin:"P9H5G3LW",admission:"PPMS/21/116",file:"../primary/primary one/POOPOLA - HAMOD.json"},
+ {name:"EBIATE - MICHEAL DAVID",class:"Primary One",pin:"A4Q8M2VT",admission:"PPMS/21/070",file:"../primary/primary one/Primary One007EBIATE.json"},
+ {name:"AMOSUN - AMEEDAH",class:"Primary One",pin:"L6R9Z3KN",admission:"PPMS/21/038",file:"../primary/primary one/Primary One002AMOSUN.json"},
+ {name:"AKACHUKWU ADACHUKWU MUNACHIMSO",class:"Primary One",pin:"F8C3M7VQ",admission:"PPMS/21/186",file:"../primary/primary one/Primary 1 014.json"},
+ {name:"BATHELOMEW - GREATNESS",class:"Primary One",pin:"H2Y9T5KP",admission:"PPMS/21/171",file:"../primary/primary one/Primary 1 bat.json"},
+ {name:"NJOKU OSINACHI",class:"Primary 4",pin:"R7M2X9QL",admission:"PPMS/21/078",file:"../primary/primary Four/Primary 4 007Osimachi.json"},
+ {name:"OGHENEOVO TREASURE",class:"Primary 4",pin:"W4K8P3ND",admission:"PPMS/21/159",file:"../primary/primary Four/Primary 4 008teasure.json"},
+ {name:"IDORENYIN ETIM ANITA",class:"Primary 4",pin:"C9T5J2BV",admission:"PPMS/21/022",file:"../primary/primary Four/primary 4 001IDORENYIN.json"},
+ {name:"AMOSUN AHMAD",class:"Primary 4",pin:"Q2V9L6KP",admission:"PPMS/21/037",file:"../primary/primary Four/Primary 4 004amosun.json"},
+ {name:"ADELEYE AISHAT",class:"Primary 4",pin:"B8D4W7SZ",admission:"PPMS/21/098",file:"../primary/primary Four/Primary 4 005aishat.json"},
+ {name:"ODIETE JOEL",class:"Primary 4",pin:"S3K7V9MN",admission:"PPMS/21/130",file:"../primary/primary Four/Primary 4 012Joel.json"},
+ {name:"YAHAYA CLETUS",class:"Primary 4",pin:"D9P4J6WR",admission:"PPMS/21/145",file:"../primary/primary Four/Primary 4 013cletus.json"},
+ {name:"FIKAYO SALAKO",class:"Primary 4",pin:"L5Y2T8QF",admission:"PPMS/21/11",file:"../primary/primary Four/Primary 4 010SALAKO.json"},
+ {name:"ADEGBOYEGA SEMILOGO",class:"Primary 4",pin:"Z6H3C9BX",admission:"PPMS/21/191",file:"../primary/primary Four/Primary 4 011semilogo.json"},
+ {name:"IDORENYIN BENITA",class:"Primary 4",pin:"G3Z7Y6FH",admission:"PPMS/21/023",file:"../primary/primary Four/Primary 4 002.json"},
+ {name:"ADEYEMI MALIK",class:"Primary 4",pin:"M5N8R4TC",admission:"PPMS/21/036",file:"../primary/primary Four/Primary 4 003.json"},
+ {name:"AMARACHI IZUCHUKWU",class:"Primary4",pin:"T6J3H9VX",admission:"PPMS/21/072",file:"../primary/primary Four/Primary 4 006izuchukwu.json"},
+ {name:"EGBULEM - BRIGHT CHIMUIYA",class:"Reception",pin:"P4R8M2XK",admission:"PPMS/21/088",file:"../Pre-School/Reception/Reception007.json"},
+ {name:"INYAKA - JEREMY UNIMIKE",class:"Reception",pin:"N7T3W9LV",admission:"PPMS/21/086",file:"../Pre-School/Reception/Reception008INYAKA - JEREMY UNIMIKE.json"},
+ {name:"MOSES - PERCULIAR",class:"Reception",pin:"K2V6J5QZ",admission:"PPMS/21/097",file:"../Pre-School/Reception/Reception009.json"},
+ {name:"NJOKU - ANDREW",class:"Reception",pin:"H9D4C8BY",admission:"PPMS/21/076",file:"../Pre-School/Reception/Reception010njoku-andrew.json"},
+ {name:"ADESUYI - BLESSED MIKE",class:"Reception",pin:"F3M7S2WP",admission:"PPMS/21/193",file:"../Pre-School/Reception/Reception001.json"},
+ {name:"AKACHUKWU - CHISIMDI",class:"Reception",pin:"J6Q9R4NT",admission:"PPMS/21/187",file:"../Pre-School/Reception/Reception002.json"},
+ {name:"ASSOU - RAPHAEL",class:"Reception",pin:"V8K5G3HC",admission:"PPMS/21/148",file:"../Pre-School/Reception/Reception003.json"},
+ {name:"CHUKUEBUKA - INCREASE",class:"Reception",pin:"X2B7L9MD",admission:"PPMS/21/175",file:"../Pre-School/Reception/Reception004.json"},
+ {name:"CHUKWUDI - DANIEL",class:"Reception",pin:"G4W8P6YR",admission:"PPMS/21/164",file:"../Pre-School/Reception/Reception005.json"},
+ {name:"DANIEL - ISAAC",class:"Reception",pin:"E9C4R7TX",admission:"PPMS/21/112",file:"../Pre-School/Reception/Receptiondaniel.json"},
+ {name:"NZEGWU - CHIAMANDA",class:"Reception",pin:"M2P8K5VL",admission:"PPMS/21/135",file:"../Pre-School/Reception/Reception011NZEGWU - CHIAMANDA.json"},
+ {name:"OFOHA - NATHANIEL",class:"Reception",pin:"Q6J3W9HF",admission:"PPMS/21/080",file:"../Pre-School/Reception/Reception012.json"},
+ {name:"OFOHA - NELSON",class:"Reception",pin:"Y5D8N2CZ",admission:"PPMS/21/081",file:"../Pre-School/Reception/Reception013ofoha-nelson.json"},
+ {name:"OGHENEOVO - EMMANUEL",class:"Reception",pin:"S7B4G6KP",admission:"PPMS/21/160",file:"../Pre-School/Reception/Reception014.json"},
+ {name:"OKEKE - PRAISE",class:"Reception",pin:"A3L9T5WR",admission:"PPMS/21/144",file:"../Pre-School/Reception/Reception015.json"},
+ {name:"OLAYINKA - DARASIMI",class:"Reception",pin:"R8V2M7QN",admission:"PPMS/21/093",file:"../Pre-School/Reception/Reception016.json"},
+ {name:"CHUKWUDI-DANIEL",class:"Reception",pin:"N3K7R2VX",admission:"PPMS/21/076",file:"../Pre-School/Reception/receptionchukudi-Daniel.json"},
+ {name:"YAHAYA - CHRISTOPHER",class:"Reception",pin:"T9P4M8QZ",admission:"PPMS/21/145",file:"../Pre-School/Reception/Reception017.json"},
+ {name:"CHUKWUEBUKA - HANIEL",class:"PRE-NURSERY",pin:"W7C3K9PM",admission:"PPMS/21/182",file:"../Pre-School/Pre-Nursery/PRE-NURSERY006.json"},
+ {name:"JUDITH - UCHE NNEOMA",class:"PRE-NURSERY",pin:"D5R8V2XL",admission:"PPMS/21/169",file:"../Pre-School/Pre-Nursery/PRE-NURSERY008nneoma.json"},
+ {name:"ADEOYE - PHEBE",class:"PRE-NURSERY",pin:"H4J9N6TQ",admission:"PPMS/21/149",file:"../Pre-School/Pre-Nursery/PRE-NURSERY001.json"},
+ {name:"ADEYEMI - ADEMOLA",class:"PRE-NURSERY",pin:"B6Y2M8SZ",admission:"PPMS/21/178",file:"../Pre-School/Pre-Nursery/PRE-NURSERY002.json"},
+ {name:"AKINBO - EXCEL",class:"PRE-NURSERY",pin:"P9G4W7KV",admission:"PPMS/21/184",file:"../Pre-School/Pre-Nursery/PRE-NURSERY003excel.json"},
+ {name:"ASUQUO - MIRACLE",class:"PRE-NURSERY",pin:"L3T7F5CN",admission:"PPMS/21/174",file:"../Pre-School/Pre-Nursery/PRE-NURSERY004.json"},
+ {name:"CHUKWUDI - DAVID",class:"PRE-NURSERY",pin:"J8Q5X2HR",admission:"PPMS/21/165",file:"../Pre-School/Pre-Nursery/PRE-NURSERY005.json"},
+ {name:"OLORUNMOLA - EZEKIEL",class:"PRE-NURSERY",pin:"K4M9R2VX",admission:"PPMS/21/185",file:"../Pre-School/Pre-Nursery/PRE-NURSERY011.json"},
+ {name:"WISDOM - DIVINE",class:"PRE-NURSERY",pin:"N6T8W3QL",admission:"PPMS/21/183",file:"../Pre-School/Pre-Nursery/PRE-NURSERY012.json"},
+ {name:"MICHEAL - DESTINY TIBIERI",class:"PRE-NURSERY",pin:"V2P7C5YZ",admission:"PPMS/21/142",file:"../Pre-School/Pre-Nursery/PRE-NURSERY009.json"},
+ {name:"NWAWUO - TREASURE",class:"PRE-NURSERY",pin:"R9H3B6ND",admission:"PPMS/21/180",file:"../Pre-School/Pre-Nursery/PRE-NURSERY010treasure.json"},
+ {name:"ADELEYE - ALIYAH",class:"NURSERY",pin:"Q5M9R3LK",admission:"PPMS/21/099",file:"../Pre-School/Nursery/NURSERY002Adeleke.json"},
+ {name:"JAYESOLA - FAITH",class:"NURSERY",pin:"C8W4T6PN",admission:"PPMS/021/0",file:"../Pre-School/Nursery/Nursery003Faith.json"},
+ {name:"FAVOUR - ASUQUO",class:"NURSERY",pin:"Z2K7V9HX",admission:"PPMS/21/173",file:"../Pre-School/Nursery/nursery005asuquo.json"},
+ {name:"JERRY - JETHRO",class:"NURSERY",pin:"G6B3Y8FD",admission:"PPMS/21/162",file:"../Pre-School/Nursery/nurery jectro.json"},
+ {name:"CHRISTOPHER - PERFECT",class:"NURSERY",pin:"M4N8J2QT",admission:"PPMS/21/104",file:"../Pre-School/Nursery/nursery perfect.json"},
+ {name:"Olanrewaju Tiwatope",class:"NURSERY",pin:"X9P5S7ZV",admission:"PPMS/21/092",file:"../Pre-School/Nursery/nursery tiwatope.json"}
+];
+
+let activeStudent = null;
+let activeReportData = null;
+
+document.getElementById('togglePinVisibility').addEventListener('click', function(){
+  const pinInput=document.getElementById('code');
+  const isVisible=pinInput.type==='text';
+  pinInput.type=isVisible?'password':'text';
+  this.setAttribute('aria-pressed',String(!isVisible));
+  this.setAttribute('aria-label',isVisible?'Show PIN':'Hide PIN');
+  this.title=isVisible?'Show PIN':'Hide PIN';
+  pinInput.focus();
+});
+
+function normalizeClass(value){
+  let name=String(value||'').trim().toUpperCase().replace(/\s+/g,' ');
+  const aliases={'PRIMARY1':'PRIMARY ONE','PRIMARY 1':'PRIMARY ONE','PRIMARY2':'PRIMARY 2','PRIMARY3':'PRIMARY 3','PRIMARY4':'PRIMARY 4'};
+  return aliases[name]||name;
+}
+function portalFor(student){
+  const cls=normalizeClass(student.class);
+  const portals={
+    'PRE-NURSERY':'../portals/prenusery.html',
+    'NURSERY':'../portals/nursery.html',
+    'RECEPTION':'../portals/reception.html',
+    'PRIMARY ONE':'../portals/result-portal-for-one.html',
+    'PRIMARY 2':'../portals/result-portal-two.html',
+    'PRIMARY 3':'../portals/result-potal-three.html',
+    'PRIMARY 4':'../portals/result-potal-four.html',
+    'GRADE 4':'../portals/result-potal-four.html',
+    'GRADE 5':'../portals/result-portal-five.html'
+  };
+  return portals[cls]||'';
+}
+function showMessage(message,type='error'){
+  const box=document.getElementById('feedback');
+  box.textContent=message;
+  box.className=type;
+}
+function setLoading(isLoading, subText='Please wait a moment…'){
+  const backdrop=document.getElementById('loaderBackdrop');
+  const btn=document.getElementById('checkButton');
+  document.getElementById('loaderSub').textContent=subText;
+  backdrop.classList.toggle('active', isLoading);
+  backdrop.setAttribute('aria-hidden', String(!isLoading));
+  btn.disabled=isLoading;
+}
+function openExportWindow(student, action){
+  const portal=portalFor(student);
+  if(!portal){
+    showMessage('The result portal for this class has not been configured. Please contact the school administration.');
+    return;
+  }
+  const win=window.open('about:blank','_blank');
+  if(!win){
+    showMessage('Your browser blocked the export window. Please allow pop-ups and try again.');
+    return;
+  }
+  win.name=JSON.stringify({
+    type:'pearls-place-result-view',
+    file:student.file,
+    action:action, // 'save' or 'print'
+    returnUrl:window.location.href,
+    exportOnly:true
+  });
+  const url=new URL(portal, window.location.href);
+  url.searchParams.set('export', action);
+  win.location.href=url.href;
+
+  if(action === 'download' || action === 'print' || action === 'save'){
+    resetToChecker();
+  }
+}
+function resetToChecker(){
+  document.getElementById('actionModal').classList.remove('active');
+  const pdfPreview=document.getElementById('pdfPreviewModal');
+  if(pdfPreview) pdfPreview.classList.remove('active');
+  const pinInput=document.getElementById('code');
+  pinInput.value='';
+  pinInput.type='password';
+  const visibilityToggle=document.getElementById('togglePinVisibility');
+  visibilityToggle.setAttribute('aria-pressed','false');
+  visibilityToggle.setAttribute('aria-label','Show PIN');
+  visibilityToggle.title='Show PIN';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('feedback').className='';
+  activeStudent=null;
+  activeReportData=null;
+  pinInput.focus();
+}
+document.getElementById('checkerForm').addEventListener('submit', async function(event){
+  event.preventDefault();
+  const pin=document.getElementById('code').value.trim().toUpperCase();
+  const student=students.find(item=>String(item.pin||'').trim().toUpperCase()===pin);
+
+  if(!student){
+    showMessage('Invalid PIN. Please check the code and try again, or contact the school administration.');
+    return;
+  }
+  if(!student.file){
+    showMessage('A result file has not yet been assigned to this PIN. Please contact the school administration.');
+    return;
+  }
+
+  setLoading(true, `Loading report for ${student.name}…`);
+  showMessage('Verifying PIN and fetching report…', 'info');
+
+  try{
+    const response=await fetch(encodeURI(student.file), {cache:'no-store'});
+    if(!response.ok) throw new Error('Failed to fetch report JSON');
+    activeReportData=await response.json();
+    activeStudent=student;
+
+    await new Promise(resolve=>setTimeout(resolve, 650));
+
+    document.getElementById('actionTitle').textContent=student.name;
+    document.getElementById('actionMeta').textContent=`${student.class} • Admission: ${student.admission} — Choose Download PDF or Print Report.`;
+    document.getElementById('actionModal').classList.add('active');
+    showMessage('Report verified. Select Download PDF or Print below.', 'info');
+  }catch(err){
+    showMessage('Could not load the report file. Please try again or contact the school administration.');
+  }finally{
+    setLoading(false);
+  }
+});
+
+document.getElementById('downloadPdfBtn').addEventListener('click', ()=>{
+  if(activeStudent) openExportWindow(activeStudent, 'download');
+});
+document.getElementById('printReportBtn').addEventListener('click', ()=>{
+  if(activeStudent) openExportWindow(activeStudent, 'print');
+});
+document.getElementById('closeModalBtn').addEventListener('click', ()=>{
+  resetToChecker();
+});
+
+</script>
+</body>
+</html>
